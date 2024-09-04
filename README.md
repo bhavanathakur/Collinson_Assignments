@@ -1,0 +1,2 @@
+# EET_eInspection_Android_Automation
+eInspection Test automation project
