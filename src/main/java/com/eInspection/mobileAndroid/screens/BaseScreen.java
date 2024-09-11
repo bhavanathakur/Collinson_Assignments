@@ -1,7 +1,10 @@
 package com.eInspection.mobileAndroid.screens;
 
 
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.utils.ExcelReader;
+import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.google.common.collect.ImmutableMap;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
@@ -22,6 +25,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
 import java.io.*;
+import java.net.MalformedURLException;
 import java.net.URL;
 import java.time.Duration;
 import java.util.Collections;
@@ -32,25 +36,29 @@ public class BaseScreen {
     public static AndroidDriver driver;
     public static AppiumDriverLocalService appiumService;
     public static Properties prop;
+    public static Properties cust;
     public static String deviceName;
     public static String customerName;
     public static String environment;
     public static String timeZone;
     static ExcelReader reader;
+    public static String failureMessage;
 
 
     public BaseScreen() {
         try {
             prop = new Properties();
+            cust = new Properties();
+
             FileInputStream ip = new FileInputStream(Constants.ConfigFile_Path);
             prop.load(ip);
-            //ClientChanges
-//            deviceName = System.getProperty("device", prop.getProperty("device"));
-//            timeZone = System.getProperty("timezone", prop.getProperty("timezone"));
-//            customerName = System.getProperty("customer", prop.getProperty("customer"));
-            //MobiusoChanges
-            customerName = "Proxima";
 
+            FileInputStream cu = new FileInputStream(Constants.Customer_Path);
+            cust.load(cu);
+
+            customerName = "Proxima";
+            deviceName = "Test Device";
+            // customerName = System.getProperty("customer", prop.getProperty("customer"));
 
         } catch (FileNotFoundException e) {
             e.printStackTrace();
@@ -76,16 +84,17 @@ public class BaseScreen {
         options.setApp(Constants.Apk_Path);
         options.setCapability("autoGrantPermissions", "true");
         options.setCapability("ignoreHiddenApiPolicyError", true);
-//        options.setCapability("permissions", "android.permission.WRITE_EXTERNAL_STORAGE");
         options.setCapability("–session-override", true);
-        // options.setCapability("appActivity", "com.eemphasys.eservice.UI.Activities.SplashScreen");
-        //  options.setCapability("appPackage", "com.eemphasys.eservice");
         options.setCapability("appWaitActivity", "com.eemphasys.einspectionplus.view.activity.Login");
         options.setCapability("appWaitPackage", "com.eemphasys.einspectionplus");
         options.setCapability("ignoreHiddenApiPolicyError", true);
         options.setCapability("user", "10");
 
-        driver = new AndroidDriver(new URL(" http://127.0.0.1:4723/"), options);
+try{
+        driver = new AndroidDriver(new URL(" http://127.0.0.1:4723/"), options);}
+catch (MalformedURLException e) {
+    e.printStackTrace(); // Or handle the exception in a meaningful way
+}
 
         if (driver == null) {
             System.out.println("Driver is null");
@@ -99,13 +108,24 @@ public class BaseScreen {
         ((JavascriptExecutor) driver).executeScript("mobile: longClickGesture", ImmutableMap.of("elementId", ((RemoteWebElement) element).getId(), "duration", 5000));
     }
 
-    public void clickOn(WebElement element) {
+//    public void clickOn(WebElement element) {
+//        try {
+//            element.click();
+//        } catch (Exception e) {
+////            addLog(Status.FAIL, Constants.ErrorMessage);
+//            throw e;
+//        }
+//    }
+
+    public void clickOn(WebElement element,String elementName) throws Exception {
         try {
             element.click();
         } catch (Exception e) {
-//            addLog(Status.FAIL, Constants.ErrorMessage);
+            failureMessage = elementName + Constants.ErrorMessage;
+            addLog(Status.FAIL,failureMessage);
             throw e;
         }
+
     }
 
     public void sendKeysWithKeyPress(WebElement element, String keys, Enum key) {
@@ -118,15 +138,24 @@ public class BaseScreen {
 
     }
 
-    public void sendKeys(WebElement element, String keys) {
+//    public void sendKeys(WebElement element, String keys) {
+//        try {
+//            element.sendKeys(keys);
+//        } catch (Exception e) {
+////            addLog(Status.FAIL, Constants.ErrorMessage);
+//            throw e;
+//        }
+//    }
+
+    public void sendKeys(WebElement element, String keys,String elementName) throws Exception {
         try {
             element.sendKeys(keys);
         } catch (Exception e) {
-//            addLog(Status.FAIL, Constants.ErrorMessage);
+            failureMessage = elementName + Constants.ErrorMessage;
+            addLog(Status.FAIL,failureMessage);
             throw e;
         }
     }
-
     public void scrollToText(String text) {
         try {
             driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector()).scrollIntoView(text(\"" + text + "\"));"));
@@ -137,22 +166,37 @@ public class BaseScreen {
     }
 
     @SneakyThrows
-    public void scrollGesture(String text) {
+    public void scrollGesture(String text) throws Exception{
         try {
             driver.findElement(AppiumBy.androidUIAutomator(
                     "new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"" + text + "\"));"
             ));
             waitFor(2000);
         } catch (Exception e) {
-//            addLog(Status.FAIL, Constants.ErrorMessage);
             throw e;
         }
-
-
     }
 
     @SneakyThrows
-    public void waitFor(int timeInmiliSeconds) {
+    public void scrollGestureByElement(WebElement element, String elementName) throws Exception {
+        try {
+            // Scroll to the WebElement using UiScrollable
+            driver.findElement(AppiumBy.androidUIAutomator(
+                    "new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().resourceId(\""
+                            + element.getAttribute("resourceId") + "\"));"
+            ));
+            waitFor(2000);
+        } catch (Exception e) {
+            // Log failure message and throw the exception
+            failureMessage = elementName + Constants.ErrorMessage;
+            addLog(Status.FAIL, failureMessage);
+            throw e;
+        }
+    }
+
+
+    @SneakyThrows
+    public void waitFor(int timeInmiliSeconds) throws Exception{
         try {
             Thread.sleep(timeInmiliSeconds);
         } catch (Exception e) {
@@ -202,22 +246,22 @@ public class BaseScreen {
 
     }
 
-    public void dragAndDrop(WebElement element, int startX, int startY, int endX, int endY) {
-
-        try {
-            Actions actions = new Actions(driver);
-            waitFor(5000);
-
-            actions.moveToElement(element, startX, startY)
-                    .clickAndHold()
-                    .moveByOffset(endX - startX, endY - startY)
-                    .release()
-                    .perform();
-        } catch (Exception e) {
-//            addLog(Status.FAIL, Constants.ErrorMessage);
-            throw e;
-        }
-    }
+//    public void dragAndDrop(WebElement element, int startX, int startY, int endX, int endY) {
+//
+//        try {
+//            Actions actions = new Actions(driver);
+//            waitFor(5000);
+//
+//            actions.moveToElement(element, startX, startY)
+//                    .clickAndHold()
+//                    .moveByOffset(endX - startX, endY - startY)
+//                    .release()
+//                    .perform();
+//        } catch (Exception e) {
+////            addLog(Status.FAIL, Constants.ErrorMessage);
+//            throw e;
+//        }
+//    }
 
     public String getRandomString() {
         return RandomStringUtils.random(6, "ABCDEFGHI123456789JKLMNOPQRSTUVWXYZ");
@@ -254,6 +298,15 @@ public class BaseScreen {
 //    public void addLog(Status status, String message) {
 //        ExtentReportListener.getTest().log(status, message);
 //    }
+
+    public void addLog(Status status, String message) {
+        ExtentTest test = ExtentReportListener.getTest();
+        if (test != null) {
+            test.log(status, message);
+        } else {
+            System.out.println("ExtentTest is not initialized: " + message);
+        }
+    }
 
     public void assertion(String actual, String expected, String passMessage, String failMessage) {
         if (actual.equals(expected)) {
@@ -304,6 +357,8 @@ public class BaseScreen {
             ));
         }
     }
+
+    //public void addLog(Status status, String message){ ExtentReportListener.getTest().log(status ,message );}
 
 
 }

@@ -1,0 +1,58 @@
+package com.eInspection.mobileAndroid.screens;
+
+public class ElementsName extends BaseScreen{
+
+
+    //LoginPage
+    public static String Show_Password_Btn = "Click Show Password Button on Login Screen";
+    public static String Forgot_Password_Btn = "Click Forgot Password Button on Login Screen";
+    public static String SignIn_Btn = "Click SignIn Button on Login Screen";
+    public static String Trouble_SignInBtn = "Click Trouble SignIn Button on Login Screen";
+    public static String Enter_Username_TextBox = "Enter Enter Username TextBox on Login Screen";
+    public static String Enter_Password_TextBox = "Enter Enter Password TextBox on Login Screen";
+
+    //SettingsStartScreen
+    public static String Settings_Btn = "Enter Settings Btn on Settings Start Screen";
+    public static String Save_Btn = "Enter Save Btn on Settings Start Screen";
+    public static String Test_Connections_Btn = "Enter Test Connections Btn on Settings Start Screen";
+    public static String Popup_Yes_Btn = "Enter Popup Yes Btn on Settings Start Screen";
+    public static String Popup_No_Btn = "Enter Popup No Btn on Settings Start Screen";
+    public static String Enter_Tenant_Code_TextBox = "Enter Tenant Code TextBox on Settings Start Screen";
+    public static String Enter_Service_URL_TextBox = "Enter Service URL TextBox on Settings Start Screen";
+
+
+    //AddEquipmentPage
+    public static String Customer_Name = "Enter Customer Name on Add Equipment Screen";
+    public static String Customer_Option = "Select Customer Option on Add Equipment Screen";
+    public static String Model_Name = "Enter Model Name on Add Equipment Screen";
+    public static String Model_Option = "Select Model Option on Add Equipment Screen";
+    public static String Serial_Number = "Enter Serial Number on Add Equipment Screen";
+    public static String Customer_Unit_Number = "Enter Customer Unit Number on Add Equipment Screen";
+    public static String Line_Of_Business = "Click Line Of Business on Add Equipment Screen";
+    public static String Line_Of_Business_Option = "Click Line Of Business Option on Add Equipment Screen";
+    public static String Add_Equipment_Button = "Click Add Equipment Button on Add Equipment Screen";
+
+
+    //HamburgerMenuPage
+    public static String Hamburger_Menu = "Click Hamburger Menu on Hamburger Menu Screen";
+    public static String Add_Equipment_Tab = "Click Add Equipment Tab on Hamburger Menu Screen";
+    public static String In_Progress_Tab = "Click In Progress Tab on Hamburger Menu Screen";
+    public static String Cycle_Count_Tab = "Click Cycle Count Tab on Hamburger Menu Screen";
+
+
+    //HomePage
+    public static String Serial_Search_Tab = "Click Serial Search Tab on Home Screen";
+
+    public static String Search = "Click search on Home Screen";
+    public static String Add_New_Equipment_Radio_Button = "Click Add New Equipment Radio Button on Home Screen";
+
+
+
+
+
+
+
+
+
+
+}

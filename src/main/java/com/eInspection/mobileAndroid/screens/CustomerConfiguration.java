@@ -8,9 +8,18 @@ public class CustomerConfiguration extends BaseScreen {
     static String serviceURL;
     static String environment;
     static String tenant_code;
+    static String ad_login_username;
+    static String ad_login_password;
     static String version;
     static ExcelReader reader;
     public String abc;
+    static String serialNumber;
+    static String customerUnitNumber;
+    static String customerNameEquipment;
+    static String modelName;
+    static String modelOption;
+    static String lineOfBusiness;
+
 
     public CustomerConfiguration() {
         reader = new ExcelReader(Constants.CustomerDetailsFile);
@@ -31,5 +40,53 @@ public class CustomerConfiguration extends BaseScreen {
     public String getTenant_code() {
         this.tenant_code = reader.getCellData(customerName, "tenant_code*", 2);
         return tenant_code;
+    }
+
+    public String getADLoginUsername() {
+        this.ad_login_username = reader.getCellData(customerName, "ad_login_username*", 2);
+        return ad_login_username;
+    }
+
+    public String getADLoginPassword() {
+        this.ad_login_password = reader.getCellData(customerName, "ad_login_password*", 2);
+        return ad_login_password;
+    }
+
+    public String getSerialNumber() {
+        this.serialNumber = reader.getCellData(customerName, "serial_number", 2);
+        return serialNumber;
+    }
+
+    public String getCustomerUnitNumber() {
+        this.customerUnitNumber = reader.getCellData(customerName, "customer_unit_number", 2);
+        return customerUnitNumber;
+    }
+
+    public void setSerialNumber() {
+        reader.setCellData(customerName, "serial_number", 2, getRandomString());
+    }
+
+    public void setCustomerUnitNumber() {
+        reader.setCellData(customerName, "customer_unit_number", 2, getRandomString());
+    }
+
+    public String getCustomerNameEquipment() {
+        this.customerNameEquipment = reader.getCellData(customerName, "customer_name_equipment*", 2);
+        return customerNameEquipment;
+    }
+
+    public String getModelName() {
+        this.modelName = reader.getCellData(customerName, "model_name*", 2);
+        return modelName;
+    }
+
+    public String getModelOption() {
+        this.modelOption = reader.getCellData(customerName, "model_option*", 2);
+        return modelOption;
+    }
+
+    public String getLineOfBusiness() {
+        this.lineOfBusiness = reader.getCellData(customerName, "line_of_business*", 2);
+        return lineOfBusiness;
     }
 }

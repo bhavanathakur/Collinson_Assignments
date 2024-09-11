@@ -1,9 +1,9 @@
 package com.eInspection.mobileAndroid.screens;
 
 
+import com.aventstack.extentreports.Status;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.PageFactory;
 
 public class LoginScreen extends BaseScreen {
 
@@ -12,40 +12,46 @@ public class LoginScreen extends BaseScreen {
         super();
     }
 
-    public void clickShowPasswordBtn() {
+    public void clickShowPasswordBtn() throws Exception {
         WebElement showPasswordBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/text_input_end_icon"));
         waitForElement(showPasswordBtn);
-        clickOn(showPasswordBtn);
+        clickOn(showPasswordBtn,ElementsName.Show_Password_Btn);
+        addLog(Status.INFO,"Clicked Show Password button");
     }
 
-    public void clickForgotPasswordBtn() {
+    public void clickForgotPasswordBtn() throws Exception {
         WebElement forgotPasswordBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/forgotPass"));
         waitForElement(forgotPasswordBtn);
-        clickOn(forgotPasswordBtn);
+        clickOn(forgotPasswordBtn,ElementsName.Forgot_Password_Btn);
+        addLog(Status.INFO,"Clicked Forgot Password button");
     }
 
-    public void clickSignInBtn() {
+    public void clickSignInBtn() throws Exception {
         WebElement signInBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/signInBtn"));
         waitForElement(signInBtn);
-        clickOn(signInBtn);
+        clickOn(signInBtn,ElementsName.SignIn_Btn);
+        addLog(Status.INFO,"Clicked SignIn button");
     }
 
-    public void clickTroubleSignInBtn() {
+    public void clickTroubleSignInBtn() throws Exception {
         WebElement troubleSignInBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/troubleSign"));
         waitForElement(troubleSignInBtn);
-        clickOn(troubleSignInBtn);
+        clickOn(troubleSignInBtn,ElementsName.Trouble_SignInBtn);
+        addLog(Status.INFO,"Clicked Trouble SignIn button");
     }
 
-    public void enterUsername() {
+    public void enterUsername(String username) throws Exception {
         WebElement enterUsernameTextBox = driver.findElement(By.id("com.eemphasys.einspectionplus:id/username"));
         waitForElement(enterUsernameTextBox);
-        sendKeys(enterUsernameTextBox, Constants.Login_USERNAME);
+        sendKeys(enterUsernameTextBox, username,ElementsName.Enter_Username_TextBox);
+        addLog(Status.INFO,"Entered Enter Username");
     }
 
-    public void enterPassword() {
+    public void enterPassword(String password) throws Exception {
         WebElement enterPasswordTextBox = driver.findElement(By.id("com.eemphasys.einspectionplus:id/password"));
         waitForElement(enterPasswordTextBox);
-        sendKeys(enterPasswordTextBox, Constants.Login_PASSWORD);
+        sendKeys(enterPasswordTextBox, password,ElementsName.Enter_Password_TextBox);
+        addLog(Status.INFO,"Entered Password");
     }
 
     public String getAppVersion() {
@@ -53,6 +59,15 @@ public class LoginScreen extends BaseScreen {
         waitForElement(appVersion);
         System.out.println(appVersion);
         return appVersion.getText();
-
     }
+
+    public void performLogin(String username, String password) throws Exception {
+        enterUsername(username);
+        waitFor(3000);
+        enterPassword(password);
+        waitFor(3000);
+        clickSignInBtn();
+        waitFor(5000);
+    }
+
 }
