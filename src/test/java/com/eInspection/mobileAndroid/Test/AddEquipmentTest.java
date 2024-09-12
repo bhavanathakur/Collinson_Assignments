@@ -45,7 +45,7 @@ public class AddEquipmentTest extends BaseScreen {
     }
 
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC03:-Verify Add new Equipment Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC02:-Verify Add new Equipment Test")
     public void verifyAddEquipmentTest() throws Exception {
         addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -55,7 +55,7 @@ public class AddEquipmentTest extends BaseScreen {
         settingsStartScreen.appSetting();
         softAssert.assertEquals(loginScreen.getAppVersion(), customerConfiguration.getVersion());
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-        waitFor(6000);
+        waitFor(8000);
         softAssert.assertEquals(homeScreen.getScreenTitle(), prop.getProperty("verify_home"));
         assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
         waitFor(10000);
@@ -76,7 +76,7 @@ public class AddEquipmentTest extends BaseScreen {
 
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 1, description = "TC04:-Verify add new equipment with random serial number test started")
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 1, description = "TC03:-Verify add new equipment with random serial number test started")
     public void verifyAddEquipmentWithRandomSerialNumberTest() throws Exception {
         addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_RANDOM_SERIAL_NUMBER_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -89,7 +89,6 @@ public class AddEquipmentTest extends BaseScreen {
         waitFor(6000);
         softAssert.assertEquals(homeScreen.getScreenTitle(), prop.getProperty("verify_home"));
         assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
-
         waitFor(10000);
 
         //Add new equipment
