@@ -24,6 +24,8 @@ public class CheckinActivityTest extends BaseScreen {
     HomeScreen homeScreen;
     HamburgerMenuScreen hamburgerMenuScreen;
     AddEquipmentScreen addEquipmentScreen;
+    EquipmentDetailScreen equipmentDetailScreen;
+    ActionScreen actionScreen;
     LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
     LogDescription.LoginTestLogs loginTestLogs;
 
@@ -41,12 +43,14 @@ public class CheckinActivityTest extends BaseScreen {
         homeScreen = new HomeScreen();
         hamburgerMenuScreen = new HamburgerMenuScreen();
         addEquipmentScreen = new AddEquipmentScreen();
+        equipmentDetailScreen = new EquipmentDetailScreen();
+        actionScreen = new ActionScreen();
         addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
     }
 
-
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC07:-Verify Checkin Activity Test")
+    //retryAnalyzer = RetryAnalyzer.class,
+    @Test(priority = 0, description = "TC07:-Verify Checkin Activity Test")
     public void verifyCheckinActivityTest() throws Exception {
         addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -65,6 +69,11 @@ public class CheckinActivityTest extends BaseScreen {
         homeScreen.clickUnitSearch();
         homeScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         homeScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+        equipmentDetailScreen.clickActionButton();
+        actionScreen.clickCheckinTab();
+
+
+
 
 
 

@@ -1,0 +1,23 @@
+package com.eInspection.mobileAndroid.screens;
+
+import com.aventstack.extentreports.Status;
+import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
+
+public class EquipmentDetailScreen extends BaseScreen{
+
+    public EquipmentDetailScreen() {
+        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+    }
+
+
+  public void clickActionButton() throws Exception{
+    WebElement actionButton = driver.findElement(By.id(cust.getProperty("actionButton")));
+    waitForElement(actionButton);
+    clickOn(actionButton,ElementsName.Action_button);
+    addLog(Status.INFO,"Clicked on action button");
+    waitFor(3000);
+    }
+}

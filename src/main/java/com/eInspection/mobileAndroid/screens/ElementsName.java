@@ -52,9 +52,16 @@ public class ElementsName extends BaseScreen{
     public static String Searched_Unit_Number =  "Searched Unit Number on Home Screen";
 
 
+//EquipmentDetailScreen
+    public static String Action_button = "Action button on Equipment Detail Screen";
 
 
+//ActionScreen
 
+    public static String Checkin_Tab = "Checkin tab on Action Screen";
+
+    public static String Inspection_Tab = "Inspection tab on Action Screen";
+    public static String Checkout_Tab = "Checkout tab on Action Screen";
 
 
 
