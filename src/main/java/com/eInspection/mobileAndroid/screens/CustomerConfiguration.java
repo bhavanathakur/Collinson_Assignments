@@ -19,7 +19,7 @@ public class CustomerConfiguration extends BaseScreen {
     static String modelName;
     static String modelOption;
     static String lineOfBusiness;
-
+    static String unitNumber;
 
     public CustomerConfiguration() {
         reader = new ExcelReader(Constants.CustomerDetailsFile);
@@ -88,5 +88,14 @@ public class CustomerConfiguration extends BaseScreen {
     public String getLineOfBusiness() {
         this.lineOfBusiness = reader.getCellData(customerName, "line_of_business*", 2);
         return lineOfBusiness;
+    }
+
+    public void setUnitNumber(String unitNumber) {
+        reader.setCellData(customerName, "unit_number", 2, unitNumber);
+    }
+
+    public String getUnitNumber() {
+        this.unitNumber = reader.getCellData(customerName, "unit_number", 2);
+        return unitNumber;
     }
 }

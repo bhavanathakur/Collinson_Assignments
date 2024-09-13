@@ -52,4 +52,29 @@ public class HomeScreen extends BaseScreen {
         addLog(Status.INFO,"Clicked add New Equipment Radio Button");
         waitFor(4000);
     }
+
+    public void clickUnitSearch() throws Exception {
+        WebElement unitSearchTab = driver.findElement(By.xpath(cust.getProperty("unitSearchTab")));
+        waitForElement(unitSearchTab);
+        clickOn(unitSearchTab,ElementsName.Unit_Search_Tab);
+        addLog(Status.INFO,"Clicked Unit Search tab");
+        waitFor(2000);
+    }
+
+    public void enterUnitSearchText(String unitSearchText) throws Exception {
+        WebElement unitSearch = driver.findElement(By.id(cust.getProperty("search")));
+        waitForElement(unitSearch);
+        clickOn(unitSearch,ElementsName.Unit_Search_Text);
+        sendKeys(unitSearch,unitSearchText,ElementsName.Unit_Search_Text);
+        addLog(Status.INFO,"Entered Unit Search Text");
+        waitFor(4000);
+    }
+
+    public void clickSearchedUnitNumber(String searchedUnit) throws Exception{
+        String xpathTemplate = cust.getProperty("searchedUnitNumber");
+        WebElement searchedUnitNumber = driver.findElement(By.xpath(String.format(xpathTemplate, searchedUnit)));
+        waitForElement(searchedUnitNumber);
+        clickOn(searchedUnitNumber, ElementsName.Searched_Unit_Number);
+        waitFor(4000);
+    }
 }

@@ -73,7 +73,10 @@ public class AddEquipmentTest extends BaseScreen {
         addEquipmentScreen.selectLineOfBusiness(customerConfiguration.getLineOfBusiness());
         addEquipmentScreen.clickAddEquipmentButton();
         waitFor(8000);
-
+        customerConfiguration.setUnitNumber(addEquipmentScreen.getUnitNumberText());
+        waitFor(4000);
+        addLog(Status.INFO,"Unit number is: "+customerConfiguration.getUnitNumber());
+        waitFor(2000);
     }
 
     @Test(retryAnalyzer = RetryAnalyzer.class,priority = 1, description = "TC03:-Verify add new equipment with random serial number test started")
@@ -103,6 +106,10 @@ public class AddEquipmentTest extends BaseScreen {
         addEquipmentScreen.selectLineOfBusiness(customerConfiguration.getLineOfBusiness());
         addEquipmentScreen.clickAddEquipmentButton();
         waitFor(8000);
+        customerConfiguration.setUnitNumber(addEquipmentScreen.getUnitNumberText());
+        waitFor(4000);
+        addLog(Status.INFO,"Unit number is: "+customerConfiguration.getUnitNumber());
+        waitFor(2000);
     }
 
     @AfterMethod(alwaysRun = true)

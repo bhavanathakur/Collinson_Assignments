@@ -15,7 +15,8 @@ public class LogDescription {
         public final String APP_VERSION_SUCCESS = "Successfully verified application version";
         public final String APP_VERSION_FAILED = "Failed to verify application version";
 
-
     }
+
+
 
 }

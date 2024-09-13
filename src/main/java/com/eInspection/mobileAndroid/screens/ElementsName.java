@@ -31,6 +31,7 @@ public class ElementsName extends BaseScreen{
     public static String Line_Of_Business = "Click Line Of Business on Add Equipment Screen";
     public static String Line_Of_Business_Option = "Click Line Of Business Option on Add Equipment Screen";
     public static String Add_Equipment_Button = "Click Add Equipment Button on Add Equipment Screen";
+    public static String Unit_Number = "Unit Number on Add Equipment Screen";
 
 
     //HamburgerMenuPage
@@ -46,7 +47,9 @@ public class ElementsName extends BaseScreen{
     public static String Search = "Click search on Home Screen";
     public static String Add_New_Equipment_Radio_Button = "Click Add New Equipment Radio Button on Home Screen";
 
-
+    public static String Unit_Search_Tab = "Unit Search Tab on Home Screen";
+    public static String Unit_Search_Text = "Unit Search Text on Home Screen";
+    public static String Searched_Unit_Number =  "Searched Unit Number on Home Screen";
 
 
 

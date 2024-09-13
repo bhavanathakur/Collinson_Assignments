@@ -92,4 +92,10 @@ public class AddEquipmentScreen extends BaseScreen {
         addLog(Status.INFO,"Clicked Add Equipment Button");
         waitFor(5000);
     }
+
+    public String getUnitNumberText() throws Exception{
+        WebElement unitNumber = driver.findElement(By.id(cust.getProperty("unit_number")));
+        waitForElement(unitNumber);
+        return unitNumber.getText();
+    }
 }
