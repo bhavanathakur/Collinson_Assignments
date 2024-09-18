@@ -5,6 +5,7 @@ import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
+
 public class HamburgerMenuScreen extends BaseScreen {
 
     public HamburgerMenuScreen() {
@@ -15,28 +16,28 @@ public class HamburgerMenuScreen extends BaseScreen {
     public void clickHamburgerMenu() throws Exception {
         WebElement hamburgerMenu = driver.findElement(By.id(cust.getProperty("hamburgerMenu"))); //"com.eemphasys.einspectionplus:id/btnHomeDashboard"
         waitForElement(hamburgerMenu);
-        clickOn(hamburgerMenu,ElementsName.Hamburger_Menu);
+        clickOn(hamburgerMenu, ElementsName.Hamburger_Menu);
         waitFor(3000);
     }
 
     public void clickAddEquipmentTab() throws Exception {
         WebElement addEquipmentTab = driver.findElement(By.xpath(cust.getProperty("addEquipmentTab")));
         waitForElement(addEquipmentTab);
-        clickOn(addEquipmentTab,ElementsName.Add_Equipment_Tab);
+        clickOn(addEquipmentTab, ElementsName.Add_Equipment_Tab);
         waitFor(5000);
     }
 
     public void clickInProgressTab() throws Exception {
         WebElement inProgressTab = driver.findElement(By.id(cust.getProperty("inProgressTab")));
         waitForElement(inProgressTab);
-        clickOn(inProgressTab,ElementsName.In_Progress_Tab);
+        clickOn(inProgressTab, ElementsName.In_Progress_Tab);
         waitFor(3000);
     }
 
     public void clickCycleCountTab() throws Exception {
-        WebElement cycleCountTab = driver.findElement(By.id("cycleCountTab"));
+        WebElement cycleCountTab = driver.findElement(By.id(cust.getProperty("cycleCountTab")));
         waitForElement(cycleCountTab);
-        clickOn(cycleCountTab,ElementsName.Cycle_Count_Tab);
+        clickOn(cycleCountTab, ElementsName.Cycle_Count_Tab);
         waitFor(3000);
     }
 

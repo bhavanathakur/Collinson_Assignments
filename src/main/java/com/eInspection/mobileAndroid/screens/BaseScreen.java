@@ -40,9 +40,9 @@ public class BaseScreen {
     public static String deviceName;
     public static String customerName;
     public static String environment;
-    public static String timeZone;
-    static ExcelReader reader;
+    
     public static String failureMessage;
+    static ExcelReader reader;
 
 
     public BaseScreen() {
@@ -57,7 +57,8 @@ public class BaseScreen {
             cust.load(cu);
 
             customerName = "Proxima";
-            deviceName = "Test Device";
+//            deviceName = "Test Device";
+            deviceName = "estAndroid";
             // customerName = System.getProperty("customer", prop.getProperty("customer"));
 
         } catch (FileNotFoundException e) {
@@ -90,11 +91,11 @@ public class BaseScreen {
         options.setCapability("ignoreHiddenApiPolicyError", true);
         options.setCapability("user", "10");
 
-try{
-        driver = new AndroidDriver(new URL(" http://127.0.0.1:4723/"), options);}
-catch (MalformedURLException e) {
-    e.printStackTrace(); // Or handle the exception in a meaningful way
-}
+        try {
+            driver = new AndroidDriver(new URL(" http://127.0.0.1:4723/"), options);
+        } catch (MalformedURLException e) {
+            e.printStackTrace(); // Or handle the exception in a meaningful way
+        }
 
         if (driver == null) {
             System.out.println("Driver is null");
@@ -117,12 +118,12 @@ catch (MalformedURLException e) {
 //        }
 //    }
 
-    public void clickOn(WebElement element,String elementName) throws Exception {
+    public void clickOn(WebElement element, String elementName) throws Exception {
         try {
             element.click();
         } catch (Exception e) {
             failureMessage = elementName + Constants.ErrorMessage;
-            addLog(Status.FAIL,failureMessage);
+            addLog(Status.FAIL, failureMessage);
             throw e;
         }
 
@@ -147,15 +148,16 @@ catch (MalformedURLException e) {
 //        }
 //    }
 
-    public void sendKeys(WebElement element, String keys,String elementName) throws Exception {
+    public void sendKeys(WebElement element, String keys, String elementName) throws Exception {
         try {
             element.sendKeys(keys);
         } catch (Exception e) {
             failureMessage = elementName + Constants.ErrorMessage;
-            addLog(Status.FAIL,failureMessage);
+            addLog(Status.FAIL, failureMessage);
             throw e;
         }
     }
+
     public void scrollToText(String text) {
         try {
             driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector()).scrollIntoView(text(\"" + text + "\"));"));
@@ -166,7 +168,7 @@ catch (MalformedURLException e) {
     }
 
     @SneakyThrows
-    public void scrollGesture(String text) throws Exception{
+    public void scrollGesture(String text) throws Exception {
         try {
             driver.findElement(AppiumBy.androidUIAutomator(
                     "new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"" + text + "\"));"
@@ -196,7 +198,7 @@ catch (MalformedURLException e) {
 
 
     @SneakyThrows
-    public void waitFor(int timeInmiliSeconds) throws Exception{
+    public void waitFor(int timeInmiliSeconds) throws Exception {
         try {
             Thread.sleep(timeInmiliSeconds);
         } catch (Exception e) {

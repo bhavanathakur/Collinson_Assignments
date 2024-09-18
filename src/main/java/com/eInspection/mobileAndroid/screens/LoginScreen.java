@@ -13,49 +13,49 @@ public class LoginScreen extends BaseScreen {
     }
 
     public void clickShowPasswordBtn() throws Exception {
-        WebElement showPasswordBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/text_input_end_icon"));
+        WebElement showPasswordBtn = driver.findElement(By.id(cust.getProperty("showPasswordBtn")));
         waitForElement(showPasswordBtn);
-        clickOn(showPasswordBtn,ElementsName.Show_Password_Btn);
-        addLog(Status.INFO,"Clicked Show Password button");
+        clickOn(showPasswordBtn, ElementsName.Show_Password_Btn);
+        addLog(Status.INFO, "Clicked Show Password button");
     }
 
     public void clickForgotPasswordBtn() throws Exception {
-        WebElement forgotPasswordBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/forgotPass"));
+        WebElement forgotPasswordBtn = driver.findElement(By.id(cust.getProperty("forgotPasswordBtn")));
         waitForElement(forgotPasswordBtn);
-        clickOn(forgotPasswordBtn,ElementsName.Forgot_Password_Btn);
-        addLog(Status.INFO,"Clicked Forgot Password button");
+        clickOn(forgotPasswordBtn, ElementsName.Forgot_Password_Btn);
+        addLog(Status.INFO, "Clicked Forgot Password button");
     }
 
     public void clickSignInBtn() throws Exception {
-        WebElement signInBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/signInBtn"));
+        WebElement signInBtn = driver.findElement(By.id(cust.getProperty("signInBtn")));
         waitForElement(signInBtn);
-        clickOn(signInBtn,ElementsName.SignIn_Btn);
-        addLog(Status.INFO,"Clicked SignIn button");
+        clickOn(signInBtn, ElementsName.SignIn_Btn);
+        addLog(Status.INFO, "Clicked SignIn button");
     }
 
     public void clickTroubleSignInBtn() throws Exception {
-        WebElement troubleSignInBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/troubleSign"));
+        WebElement troubleSignInBtn = driver.findElement(By.id(cust.getProperty("troubleSignInBtn")));
         waitForElement(troubleSignInBtn);
-        clickOn(troubleSignInBtn,ElementsName.Trouble_SignInBtn);
-        addLog(Status.INFO,"Clicked Trouble SignIn button");
+        clickOn(troubleSignInBtn, ElementsName.Trouble_SignInBtn);
+        addLog(Status.INFO, "Clicked Trouble SignIn button");
     }
 
     public void enterUsername(String username) throws Exception {
-        WebElement enterUsernameTextBox = driver.findElement(By.id("com.eemphasys.einspectionplus:id/username"));
+        WebElement enterUsernameTextBox = driver.findElement(By.id(cust.getProperty("enterUsernameTextBox")));
         waitForElement(enterUsernameTextBox);
-        sendKeys(enterUsernameTextBox, username,ElementsName.Enter_Username_TextBox);
-        addLog(Status.INFO,"Entered Enter Username");
+        sendKeys(enterUsernameTextBox, username, ElementsName.Enter_Username_TextBox);
+        addLog(Status.INFO, "Entered Enter Username");
     }
 
     public void enterPassword(String password) throws Exception {
-        WebElement enterPasswordTextBox = driver.findElement(By.id("com.eemphasys.einspectionplus:id/password"));
+        WebElement enterPasswordTextBox = driver.findElement(By.id(cust.getProperty("enterPasswordTextBox")));
         waitForElement(enterPasswordTextBox);
-        sendKeys(enterPasswordTextBox, password,ElementsName.Enter_Password_TextBox);
-        addLog(Status.INFO,"Entered Password");
+        sendKeys(enterPasswordTextBox, password, ElementsName.Enter_Password_TextBox);
+        addLog(Status.INFO, "Entered Password");
     }
 
     public String getAppVersion() {
-        WebElement appVersion = driver.findElement(By.xpath("//android.widget.TextView[contains(@text,'VERSION:')]"));
+        WebElement appVersion = driver.findElement(By.xpath(cust.getProperty("appVersion")));
         waitForElement(appVersion);
         System.out.println(appVersion);
         return appVersion.getText();
