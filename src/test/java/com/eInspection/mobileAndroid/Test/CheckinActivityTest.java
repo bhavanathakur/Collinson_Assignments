@@ -72,11 +72,6 @@ public class CheckinActivityTest extends BaseScreen {
         equipmentDetailScreen.clickActionButton();
         actionScreen.clickCheckinTab();
 
-
-
-
-
-
     }
 
     @AfterMethod(alwaysRun = true)

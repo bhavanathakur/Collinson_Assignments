@@ -39,6 +39,7 @@ CustomerConfiguration customerConfiguration;
         WebElement popupYesBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/btnYes"));
         waitForElement(popupYesBtn);
         clickOn(popupYesBtn,ElementsName.Popup_Yes_Btn);
+        waitFor(5000);
         addLog(Status.INFO,"Clicked Popup Yes Button");
     }
 
@@ -72,7 +73,7 @@ CustomerConfiguration customerConfiguration;
         enterTenantCode(customerConfiguration.getTenant_code());
         waitFor(3000);
         clickSaveBtn();
-        waitFor(3000);
+        waitFor(10000);
         clickPopupYesBtn();
         waitFor(4000);
     }

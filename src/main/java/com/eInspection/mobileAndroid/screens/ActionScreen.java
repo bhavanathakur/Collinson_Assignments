@@ -36,5 +36,8 @@ public class ActionScreen extends BaseScreen{
         addLog(Status.INFO,"Clicked on inspection Tab");
         waitFor(3000);
     }
+
+
+
 }
 

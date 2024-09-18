@@ -246,22 +246,22 @@ catch (MalformedURLException e) {
 
     }
 
-//    public void dragAndDrop(WebElement element, int startX, int startY, int endX, int endY) {
-//
-//        try {
-//            Actions actions = new Actions(driver);
-//            waitFor(5000);
-//
-//            actions.moveToElement(element, startX, startY)
-//                    .clickAndHold()
-//                    .moveByOffset(endX - startX, endY - startY)
-//                    .release()
-//                    .perform();
-//        } catch (Exception e) {
-////            addLog(Status.FAIL, Constants.ErrorMessage);
-//            throw e;
-//        }
-//    }
+    public void dragAndDrop(WebElement element, int startX, int startY, int endX, int endY) throws Exception {
+
+        try {
+            Actions actions = new Actions(driver);
+            waitFor(5000);
+
+            actions.moveToElement(element, startX, startY)
+                    .clickAndHold()
+                    .moveByOffset(endX - startX, endY - startY)
+                    .release()
+                    .perform();
+        } catch (Exception e) {
+//            addLog(Status.FAIL, Constants.ErrorMessage);
+            throw e;
+        }
+    }
 
     public String getRandomString() {
         return RandomStringUtils.random(6, "ABCDEFGHI123456789JKLMNOPQRSTUVWXYZ");
@@ -359,6 +359,8 @@ catch (MalformedURLException e) {
     }
 
     //public void addLog(Status status, String message){ ExtentReportListener.getTest().log(status ,message );}
+
+
 
 
 }

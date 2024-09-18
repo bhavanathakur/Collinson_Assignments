@@ -98,4 +98,9 @@ public class CustomerConfiguration extends BaseScreen {
         this.unitNumber = reader.getCellData(customerName, "unit_number", 2);
         return unitNumber;
     }
+
+    public void setServiceOrder(String serviceOrder) {
+        reader.setCellData(customerName, "service_order", 2, serviceOrder);
+    }
+
 }

@@ -63,6 +63,27 @@ public class ElementsName extends BaseScreen{
     public static String Inspection_Tab = "Inspection tab on Action Screen";
     public static String Checkout_Tab = "Checkout tab on Action Screen";
 
+    public static String Inspection_Default_Option="Inspection Default option on Inspection form";
 
+    public static String Start_New_Button ="Start New option on Inspection form";
 
+    public static String Cooling_System="Cooling System option on Inspection form";
+
+    public static String ServiceableRadioButton="Serviceable radio button Inspection form";
+    public static String Submit_Button_Inspection_Form="Submit button on Inspection form";
+
+    public static String Ok_Button_Inspection_Form="Ok button on Inspection form";
+
+    public static String DriverName ="Enter Driver Name on Signature form";
+
+    public static String CustomerNameSign ="Click on Customer Name on Signature form";
+    public static String CustomerName ="Enter Customer Name on Signature form";
+
+    public static String YardNameSign ="Click on Yard Name on Signature form";
+
+    public static String YardName ="Enter Yard Name on Signature form";
+
+    public static String SubmitSignatureName ="Signature Submit button for creation service order";
+
+    public static String yesButtonOfServiceOrder ="yes Button of ServiceOrder";
 }
