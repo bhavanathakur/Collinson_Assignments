@@ -114,7 +114,7 @@ public class CheckinActivityTest extends BaseScreen {
         //assertion
         Assert.assertEquals(defaultCheckinFormScreen.getActivitySuccessPopUp(),"Activity form submitted!");
         defaultCheckinFormScreen.clickOkButton();
-
+        //test
 
 
 
