@@ -86,4 +86,14 @@ public class ElementsName extends BaseScreen{
     public static String SubmitSignatureName ="Signature Submit button for creation service order";
 
     public static String yesButtonOfServiceOrder ="yes Button of ServiceOrder";
+
+    public static String NoButtonOfServiceOrder ="No Button of ServiceOrder";
+
+    public static String OKButtonOfServiceOrder = "Ok button for not creating Service order";
+    public static String   successServiceOrderMessage="Success Regenerate SO Popup is displayed";
+    public static String  verticalMenuOption=" Vertical Menu Options of Equipment History screen";
+    public static String  regenerateSO="Regenerate SO option of Equipment History screen ";
+
+    public static String   successRegenerateOrderMessage="Success Regenerate SO Popup is displayed";
+
 }

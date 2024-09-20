@@ -20,6 +20,13 @@ public class CustomerConfiguration extends BaseScreen {
     static String modelOption;
     static String lineOfBusiness;
     static String unitNumber;
+    static String unitNumberSO;
+
+    static String driverName;
+
+    static String customerName;
+
+    static String yardName;
 
     public CustomerConfiguration() {
         reader = new ExcelReader(Constants.CustomerDetailsFile);
@@ -97,6 +104,28 @@ public class CustomerConfiguration extends BaseScreen {
     public String getUnitNumber() {
         this.unitNumber = reader.getCellData(customerName, "unit_number", 2);
         return unitNumber;
+    }
+
+    public String getUnitNumberForSO() {
+        this.unitNumberSO = reader.getCellData(customerName, "unit_number_regenerateSO", 2);
+        return unitNumberSO;
+    }
+
+
+    public String getDriverName() {
+        this.driverName = reader.getCellData(customerName, "driver_name", 2);
+        return driverName;
+    }
+
+
+    public String getCustomerName() {
+        this.customerName = reader.getCellData(customerName, "customer_name", 2);
+        return customerName;
+    }
+
+    public String getYardName() {
+        this.yardName = reader.getCellData(customerName, "yard_name", 2);
+        return yardName;
     }
 
     public void setServiceOrder(String serviceOrder) {

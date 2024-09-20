@@ -50,7 +50,7 @@ public class CreateServiceOrderTest extends BaseScreen
     }
 
 
-    @Test(priority = 0, description = "TC07:-Verify Create Service order Test")
+    @Test(priority = 0, description = "TC09:-Verify Create Service order Test")
     public void verifyCreateServiceOrderTest() throws Exception {
         addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -58,6 +58,7 @@ public class CreateServiceOrderTest extends BaseScreen
 
         //Login
         settingsStartScreen.appSetting();
+        waitFor(7000);
         softAssert.assertEquals(loginScreen.getAppVersion(), customerConfiguration.getVersion());
         waitFor(10000);
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
@@ -80,22 +81,24 @@ public class CreateServiceOrderTest extends BaseScreen
         inspectionScreen.clickOkButton();
         waitFor(5000);
         inspectionScreen.performSign();
-        inspectionScreen.enterDriverName("DriverName");
+        inspectionScreen.enterDriverName(customerConfiguration.getDriverName());
         inspectionScreen.performSign();
         inspectionScreen.clickCustomerName();
         inspectionScreen.performSign();
-        inspectionScreen.enterCustomerName("CustomerName");
+        inspectionScreen.enterCustomerName(customerConfiguration.getCustomerName());
         inspectionScreen.performSign();
         inspectionScreen.clickYardName();
         inspectionScreen.performSign();
-        inspectionScreen.enterYardName("YardName");
+        inspectionScreen.enterYardName(customerConfiguration.getYardName());
         inspectionScreen.performSign();
         waitFor(5000);
         inspectionScreen.clickSubmitSignatureButton();
+            waitFor(5000);
         inspectionScreen.clickYesButtonForServiceOrder();
         waitFor(5000);
         Assert.assertTrue(inspectionScreen.isServiceOrderSuccessMessageDisplayed(),"Success service order message is displayed");
-     //   customerConfiguration.setServiceOrder(inspectionScreen.getServiceOrderNumber());
+        inspectionScreen.getServiceOrderNumber();
+        customerConfiguration.setServiceOrder(inspectionScreen.getServiceOrderNumber());
     }
 
     @AfterMethod(alwaysRun = true)

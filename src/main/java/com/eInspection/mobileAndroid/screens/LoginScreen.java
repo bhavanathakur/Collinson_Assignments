@@ -54,7 +54,8 @@ public class LoginScreen extends BaseScreen {
         addLog(Status.INFO,"Entered Password");
     }
 
-    public String getAppVersion() {
+    public String getAppVersion() throws Exception {
+        waitFor(10000);
         WebElement appVersion = driver.findElement(By.xpath("//android.widget.TextView[contains(@text,'VERSION:')]"));
         waitForElement(appVersion);
         System.out.println(appVersion);

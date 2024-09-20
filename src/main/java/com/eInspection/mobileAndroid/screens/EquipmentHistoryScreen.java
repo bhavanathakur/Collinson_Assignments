@@ -1,0 +1,43 @@
+package com.eInspection.mobileAndroid.screens;
+
+import com.aventstack.extentreports.Status;
+import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
+
+public class EquipmentHistoryScreen extends BaseScreen
+{
+
+    public EquipmentHistoryScreen() {
+        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+    }
+
+    public void clickMenuOption() throws Exception {
+        waitFor(5000);
+        WebElement verticalMenuOption= driver.findElement(By.xpath(cust.getProperty("verticalMenuOption")));
+        waitForElement(verticalMenuOption);
+        clickOn(verticalMenuOption,ElementsName.verticalMenuOption);
+        addLog(Status.INFO,"Clicked on Vertical Menu Options of Equipment History");
+        waitFor(5000);
+    }
+
+    public void clickRegenerateSOOption() throws Exception {
+        waitFor(5000);
+        WebElement regenerateSO= driver.findElement(By.xpath(cust.getProperty("regenerateSO")));
+        waitForElement(regenerateSO);
+        clickOn(regenerateSO,ElementsName.regenerateSO);
+        addLog(Status.INFO,"Clicked on regenerateSO option on Equipment History");
+        waitFor(10000);
+    }
+
+    public boolean isRegenerateServiceOrderSuccessMessageDisplayed() throws Exception
+    {
+        waitFor(15000);
+        WebElement successRegenerateOrderMessage= driver.findElement(By.xpath(cust.getProperty("successRegenerateOrderMessage")));
+        waitForElement(successRegenerateOrderMessage);
+        addLog(Status.INFO,"Success Regenerate SO Order Popup is displayed");
+        return successRegenerateOrderMessage.isDisplayed();
+    }
+
+}

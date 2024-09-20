@@ -15,7 +15,7 @@ public class InspectionScreen extends BaseScreen {
     }
 
     public void clickInspectionDefaultOption() throws Exception {
-        waitFor(5000);
+        waitFor(10000);
         scrollGesture("Inspection_Default");
         waitFor(5000);
         WebElement inspectionDefaultOption= driver.findElement(By.xpath(cust.getProperty("inspectionDefault")));
@@ -27,12 +27,19 @@ public class InspectionScreen extends BaseScreen {
     }
 
     public void clickStartNewOption() throws Exception {
-        waitFor(5000);
-        WebElement startNewButton= driver.findElement(By.xpath(cust.getProperty("startNewButton")));
-        waitForElement(startNewButton);
-        clickOn(startNewButton,ElementsName.Start_New_Button);
-        addLog(Status.INFO,"Clicked on Start New Popup option");
-        waitFor(10000);
+        try {
+            waitFor(5000);
+            WebElement startNewButton = driver.findElement(By.xpath(cust.getProperty("startNewButton")));
+            waitForElement(startNewButton);
+            clickOn(startNewButton, ElementsName.Start_New_Button);
+            addLog(Status.INFO, "Clicked on Start New Popup option");
+            waitFor(10000);
+        }
+        catch(Exception exception)
+        {
+            addLog(Status.INFO,"Start New option is not displayed");
+        }
+
     }
 
     public void clickCoolingSystemOption() throws Exception {
@@ -145,12 +152,31 @@ public class InspectionScreen extends BaseScreen {
         waitFor(10000);
     }
 
+    public void clickNoButtonForServiceOrder() throws Exception {
+        waitFor(5000);
+        WebElement NoButtonOfServiceOrder= driver.findElement(By.xpath(cust.getProperty("NoButtonOfServiceOrder")));
+        waitForElement(NoButtonOfServiceOrder);
+        clickOn(NoButtonOfServiceOrder,ElementsName.NoButtonOfServiceOrder);
+        addLog(Status.INFO,"Clicked on No Button of ServiceOrder");
+        waitFor(10000);
+    }
+
+    public void clickOkButtonForNoActivity() throws Exception {
+        waitFor(10000);
+        WebElement okButtonForNoActivity= driver.findElement(By.xpath(cust.getProperty("okButtonForNoActivity")));
+        waitForElement(okButtonForNoActivity);
+        clickOn(okButtonForNoActivity,ElementsName.NoButtonOfServiceOrder);
+        addLog(Status.INFO,"Clicked on Ok button for not creating Service order");
+        waitFor(5000);
+    }
+
     public boolean isServiceOrderSuccessMessageDisplayed() throws Exception {
 
         waitFor(5000);
         WebElement successServiceOrderMessage= driver.findElement(By.xpath(cust.getProperty("successServiceOrderMessage")));
         waitForElement(successServiceOrderMessage);
-       return successServiceOrderMessage.isDisplayed();
+        addLog(Status.INFO,"Success Service order Popup is displayed");
+        return successServiceOrderMessage.isDisplayed();
     }
 
     public String getServiceOrderNumber() throws Exception {
