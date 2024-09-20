@@ -72,7 +72,7 @@ public class BaseScreen {
     public void initialization() {
 
         AppiumServiceBuilder appiumBuilder = new AppiumServiceBuilder();
-//        System.out.println("This is apppiumJs path ="+Constants.AppiumJs_Path);
+//      System.out.println("This is apppiumJs path ="+Constants.AppiumJs_Path);
         appiumBuilder.withAppiumJS(new File(Constants.AppiumJs_Path)).withIPAddress("127.0.0.1").usingPort(4723).build();
         appiumService = AppiumDriverLocalService.buildService(appiumBuilder.withAppiumJS(new File(Constants.AppiumJs_Path)).withIPAddress("127.0.0.1").usingPort(4723));
         appiumService.start();

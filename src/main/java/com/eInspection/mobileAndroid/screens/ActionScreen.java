@@ -17,7 +17,7 @@ public class ActionScreen extends BaseScreen{
         WebElement checkinTab = driver.findElement(By.xpath(cust.getProperty("checkinTab")));
         waitForElement(checkinTab);
         clickOn(checkinTab,ElementsName.Checkin_Tab);
-        addLog(Status.INFO,"Clicked on checkin Tab");
+        addLog(Status.INFO,"Clicked on checkin Tab.");
         waitFor(3000);
     }
 
@@ -25,7 +25,7 @@ public class ActionScreen extends BaseScreen{
         WebElement checkoutTab = driver.findElement(By.xpath(cust.getProperty("checkoutTab")));
         waitForElement(checkoutTab);
         clickOn(checkoutTab,ElementsName.Checkout_Tab);
-        addLog(Status.INFO,"Clicked on checkout Tab");
+        addLog(Status.INFO,"Clicked on checkout Tab.");
         waitFor(3000);
     }
 
@@ -33,7 +33,7 @@ public class ActionScreen extends BaseScreen{
         WebElement inspectionTab = driver.findElement(By.xpath(cust.getProperty("inspectionTab")));
         waitForElement(inspectionTab);
         clickOn(inspectionTab,ElementsName.Inspection_Tab);
-        addLog(Status.INFO,"Clicked on inspection Tab");
+        addLog(Status.INFO,"Clicked on inspection Tab.");
         waitFor(3000);
     }
 

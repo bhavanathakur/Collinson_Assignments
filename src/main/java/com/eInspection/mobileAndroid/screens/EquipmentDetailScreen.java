@@ -17,7 +17,7 @@ public class EquipmentDetailScreen extends BaseScreen{
     WebElement actionButton = driver.findElement(By.id(cust.getProperty("actionButton")));
     waitForElement(actionButton);
     clickOn(actionButton,ElementsName.Action_button);
-    addLog(Status.INFO,"Clicked on action button");
+    addLog(Status.INFO,"Clicked on action button.");
     waitFor(3000);
     }
 }

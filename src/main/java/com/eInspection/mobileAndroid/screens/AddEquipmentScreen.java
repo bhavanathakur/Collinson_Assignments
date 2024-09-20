@@ -32,7 +32,7 @@ public class AddEquipmentScreen extends BaseScreen {
         WebElement modelName = driver.findElement(By.id(cust.getProperty("modelName")));
         waitForElement(modelName);
         sendKeys(modelName,model, ElementsName.Model_Name);
-        addLog(Status.INFO,"Entered model name");
+        addLog(Status.INFO,"Entered model name.");
         waitFor(5000);
 
         String xpathTemplate = cust.getProperty("modelOption");

@@ -52,6 +52,7 @@ public class LoginScreen extends BaseScreen {
         waitForElement(enterPasswordTextBox);
         sendKeys(enterPasswordTextBox, password,ElementsName.Enter_Password_TextBox);
         addLog(Status.INFO,"Entered Password");
+
     }
 
     public String getAppVersion() throws Exception {
