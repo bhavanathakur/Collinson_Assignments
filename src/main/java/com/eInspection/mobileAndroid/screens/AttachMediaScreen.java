@@ -16,7 +16,7 @@ public class AttachMediaScreen extends BaseScreen{
         WebElement galleryIcon = driver.findElement(By.id(cust.getProperty("gallery")));
         waitForElement(galleryIcon);
         clickOn(galleryIcon, ElementsName.galleryIcon);
-        waitFor(2000);
+        waitFor(3000);
     }
 
     public void clickImageTab() throws Exception{

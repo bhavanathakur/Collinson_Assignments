@@ -50,7 +50,7 @@ public class CheckinSelectFormScreen extends BaseScreen{
         addLog(Status.INFO,"Clicked Start new dialog");
         waitFor(5000);}
         catch (Exception e){
-            addLog(Status.INFO,"Start new dialog not displayed");
+            addLog(Status.INFO,"Start new dialog not displayed.");
         }
     }
 

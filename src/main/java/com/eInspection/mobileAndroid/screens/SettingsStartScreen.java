@@ -61,6 +61,7 @@ CustomerConfiguration customerConfiguration;
         waitForElement(enterServiceURLTextBox);
         sendKeys(enterServiceURLTextBox, service_url,ElementsName.Enter_Service_URL_TextBox);
         addLog(Status.INFO,"Entered Service URL");
+
     }
 
 

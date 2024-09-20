@@ -107,7 +107,7 @@ public class DefaultCheckinFormScreen extends BaseScreen{
         WebElement yesButtonOfServiceOrder= driver.findElement(By.xpath(cust.getProperty("yesButtonOfServiceOrder")));
         waitForElement(yesButtonOfServiceOrder);
         clickOn(yesButtonOfServiceOrder,ElementsName.deviceName);
-        addLog(Status.INFO,"Clicked on yes Button of ServiceOrder ");
+        addLog(Status.INFO,"Clicked on yes Button of ServiceOrder");
         waitFor(10000);
     }
 
@@ -120,7 +120,7 @@ public class DefaultCheckinFormScreen extends BaseScreen{
     }
 
     public void clickOkButton() throws Exception{
-        waitFor(4000);
+        waitFor(3000);
         WebElement activityOkButton = driver.findElement(By.id(cust.getProperty("activityOkButton")));
         waitForElement(activityOkButton);
         clickOn(activityOkButton, ElementsName.deviceName);

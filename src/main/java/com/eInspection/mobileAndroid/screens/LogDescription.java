@@ -12,9 +12,8 @@ public class LogDescription {
         public final String VERIFY_LOGIN_TEST_START = "Verify user is logged in test started";
         public final String LOGIN_SUCCESSFUL = "User logged in successfully";
         public final String LOGIN_FAILED = "User failed to login";
-        public final String APP_VERSION_SUCCESS = "Successfully verified application version";
+        public final String APP_VERSION_SUCCESS = "Successfully verified application version.";
         public final String APP_VERSION_FAILED = "Failed to verify application version";
-
     }
 
 

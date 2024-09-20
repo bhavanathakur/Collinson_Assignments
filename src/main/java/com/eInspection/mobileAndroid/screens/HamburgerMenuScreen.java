@@ -13,7 +13,7 @@ public class HamburgerMenuScreen extends BaseScreen {
 
 
     public void clickHamburgerMenu() throws Exception {
-        WebElement hamburgerMenu = driver.findElement(By.id(cust.getProperty("hamburgerMenu"))); //"com.eemphasys.einspectionplus:id/btnHomeDashboard"
+        WebElement hamburgerMenu = driver.findElement(By.id(cust.getProperty("hamburgerMenu")));
         waitForElement(hamburgerMenu);
         clickOn(hamburgerMenu,ElementsName.Hamburger_Menu);
         waitFor(3000);

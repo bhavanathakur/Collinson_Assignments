@@ -49,7 +49,7 @@ public class HomeScreen extends BaseScreen {
         WebElement addNewEquipmentRadioButton = driver.findElement(By.id(cust.getProperty("addNewEquipmentRadioButton")));
         waitForElement(addNewEquipmentRadioButton);
         clickOn(addNewEquipmentRadioButton,ElementsName.Add_New_Equipment_Radio_Button);
-        addLog(Status.INFO,"Clicked add New Equipment Radio Button");
+        addLog(Status.INFO,"Clicked add New Equipment Radio Button.");
         waitFor(4000);
     }
 
