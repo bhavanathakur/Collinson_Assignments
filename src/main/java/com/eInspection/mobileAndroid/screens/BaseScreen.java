@@ -90,11 +90,11 @@ public class BaseScreen {
         options.setCapability("ignoreHiddenApiPolicyError", true);
         options.setCapability("user", "10");
 
-try{
-        driver = new AndroidDriver(new URL(" http://127.0.0.1:4723/"), options);}
-catch (MalformedURLException e) {
-    e.printStackTrace(); // Or handle the exception in a meaningful way
-}
+        try {
+            driver = new AndroidDriver(new URL(" http://127.0.0.1:4723/"), options);
+        } catch (MalformedURLException e) {
+            e.printStackTrace(); // Or handle the exception in a meaningful way
+        }
 
         if (driver == null) {
             System.out.println("Driver is null");
@@ -117,12 +117,12 @@ catch (MalformedURLException e) {
 //        }
 //    }
 
-    public void clickOn(WebElement element,String elementName) throws Exception {
+    public void clickOn(WebElement element, String elementName) throws Exception {
         try {
             element.click();
         } catch (Exception e) {
             failureMessage = elementName + Constants.ErrorMessage;
-            addLog(Status.FAIL,failureMessage);
+            addLog(Status.FAIL, failureMessage);
             throw e;
         }
 
@@ -147,15 +147,16 @@ catch (MalformedURLException e) {
 //        }
 //    }
 
-    public void sendKeys(WebElement element, String keys,String elementName) throws Exception {
+    public void sendKeys(WebElement element, String keys, String elementName) throws Exception {
         try {
             element.sendKeys(keys);
         } catch (Exception e) {
             failureMessage = elementName + Constants.ErrorMessage;
-            addLog(Status.FAIL,failureMessage);
+            addLog(Status.FAIL, failureMessage);
             throw e;
         }
     }
+
     public void scrollToText(String text) {
         try {
             driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector()).scrollIntoView(text(\"" + text + "\"));"));
@@ -166,7 +167,7 @@ catch (MalformedURLException e) {
     }
 
     @SneakyThrows
-    public void scrollGesture(String text) throws Exception{
+    public void scrollGesture(String text) throws Exception {
         try {
             driver.findElement(AppiumBy.androidUIAutomator(
                     "new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"" + text + "\"));"
@@ -196,7 +197,7 @@ catch (MalformedURLException e) {
 
 
     @SneakyThrows
-    public void waitFor(int timeInmiliSeconds) throws Exception{
+    public void waitFor(int timeInmiliSeconds) throws Exception {
         try {
             Thread.sleep(timeInmiliSeconds);
         } catch (Exception e) {
@@ -246,22 +247,22 @@ catch (MalformedURLException e) {
 
     }
 
-//    public void dragAndDrop(WebElement element, int startX, int startY, int endX, int endY) {
-//
-//        try {
-//            Actions actions = new Actions(driver);
-//            waitFor(5000);
-//
-//            actions.moveToElement(element, startX, startY)
-//                    .clickAndHold()
-//                    .moveByOffset(endX - startX, endY - startY)
-//                    .release()
-//                    .perform();
-//        } catch (Exception e) {
-////            addLog(Status.FAIL, Constants.ErrorMessage);
-//            throw e;
-//        }
-//    }
+    public void dragAndDrop(WebElement element, int startX, int startY, int endX, int endY) throws Exception {
+
+        try {
+            Actions actions = new Actions(driver);
+            waitFor(5000);
+
+            actions.moveToElement(element, startX, startY)
+                    .clickAndHold()
+                    .moveByOffset(endX - startX, endY - startY)
+                    .release()
+                    .perform();
+        } catch (Exception e) {
+//            addLog(Status.FAIL, Constants.ErrorMessage);
+            throw e;
+        }
+    }
 
     public String getRandomString() {
         return RandomStringUtils.random(6, "ABCDEFGHI123456789JKLMNOPQRSTUVWXYZ");
