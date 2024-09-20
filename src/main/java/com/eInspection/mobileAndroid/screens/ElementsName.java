@@ -62,11 +62,6 @@ public class ElementsName extends BaseScreen{
 
     public static String Inspection_Tab = "Inspection tab on Action Screen";
     public static String Checkout_Tab = "Checkout tab on Action Screen";
-//CheckinSelect form
-    public static String Search_Box_Checkin = "Search Box Checkin on Checkin Select form Screen";
-    public static String Checkin_Default_Form = "Checkin Default Form on Checkin Select form Screen";
-    public static String startNewDialog = "startNewDialog on Checkin Select form Screen";
-
 
     public static String Inspection_Default_Option="Inspection Default option on Inspection form";
 
@@ -91,17 +86,6 @@ public class ElementsName extends BaseScreen{
     public static String SubmitSignatureName ="Signature Submit button for creation service order";
 
     public static String yesButtonOfServiceOrder ="yes Button of ServiceOrder";
-//Default Checkin Form screen
-    public static String Camera_Icon_Checkin_Form = "Camera icon on Default Checkin Form screen";
-    public static String Submit_Form_Button = "Submit Form Button on Default Checkin Form screen";
-    public static String Signature_Tab = "Signature_Tab on Default Checkin Form screen";
-
-    //Attach media screen
-    public static String Video_File = "Video file on Attach media screen";
-    public static String galleryIcon = "Gallery Icon on Attach media screen";
-    public static String imageTab = "Image Tab on Attach media screen";
-    public static String videoTab = "Video Tab on Attach media screen";
-    public static String doneButton = "Done Button on Attach media screen";
 
     public static String NoButtonOfServiceOrder ="No Button of ServiceOrder";
 

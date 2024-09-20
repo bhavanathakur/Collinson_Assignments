@@ -90,11 +90,11 @@ public class BaseScreen {
         options.setCapability("ignoreHiddenApiPolicyError", true);
         options.setCapability("user", "10");
 
-        try {
-            driver = new AndroidDriver(new URL(" http://127.0.0.1:4723/"), options);
-        } catch (MalformedURLException e) {
-            e.printStackTrace(); // Or handle the exception in a meaningful way
-        }
+try{
+        driver = new AndroidDriver(new URL(" http://127.0.0.1:4723/"), options);}
+catch (MalformedURLException e) {
+    e.printStackTrace(); // Or handle the exception in a meaningful way
+}
 
         if (driver == null) {
             System.out.println("Driver is null");
@@ -117,12 +117,12 @@ public class BaseScreen {
 //        }
 //    }
 
-    public void clickOn(WebElement element, String elementName) throws Exception {
+    public void clickOn(WebElement element,String elementName) throws Exception {
         try {
             element.click();
         } catch (Exception e) {
             failureMessage = elementName + Constants.ErrorMessage;
-            addLog(Status.FAIL, failureMessage);
+            addLog(Status.FAIL,failureMessage);
             throw e;
         }
 
@@ -147,16 +147,15 @@ public class BaseScreen {
 //        }
 //    }
 
-    public void sendKeys(WebElement element, String keys, String elementName) throws Exception {
+    public void sendKeys(WebElement element, String keys,String elementName) throws Exception {
         try {
             element.sendKeys(keys);
         } catch (Exception e) {
             failureMessage = elementName + Constants.ErrorMessage;
-            addLog(Status.FAIL, failureMessage);
+            addLog(Status.FAIL,failureMessage);
             throw e;
         }
     }
-
     public void scrollToText(String text) {
         try {
             driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector()).scrollIntoView(text(\"" + text + "\"));"));
@@ -167,7 +166,7 @@ public class BaseScreen {
     }
 
     @SneakyThrows
-    public void scrollGesture(String text) throws Exception {
+    public void scrollGesture(String text) throws Exception{
         try {
             driver.findElement(AppiumBy.androidUIAutomator(
                     "new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"" + text + "\"));"
@@ -197,7 +196,7 @@ public class BaseScreen {
 
 
     @SneakyThrows
-    public void waitFor(int timeInmiliSeconds) throws Exception {
+    public void waitFor(int timeInmiliSeconds) throws Exception{
         try {
             Thread.sleep(timeInmiliSeconds);
         } catch (Exception e) {
