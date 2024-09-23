@@ -18,7 +18,7 @@ public class DefaultCheckinFormScreen extends BaseScreen{
         waitForElement(cameraIcon);
         clickOn(cameraIcon,ElementsName.Camera_Icon_Checkin_Form);
         addLog(Status.INFO,"Clicked on Camera icon");
-        waitFor(2000);
+        waitFor(3000);
     }
 
 
@@ -39,52 +39,52 @@ public class DefaultCheckinFormScreen extends BaseScreen{
     }
 
     public void enterDriverName(String driverName) throws Exception {
-        waitFor(5000);
+        waitFor(2000);
         WebElement NameSign= driver.findElement(By.xpath(cust.getProperty("NameSign")));
         waitForElement(NameSign);
-        waitFor(5000);
+        waitFor(2000);
         sendKeys(NameSign,driverName, ElementsName.deviceName);
         addLog(Status.INFO,"Entered Driver Name on Sign Form");
-        waitFor(5000);
+        waitFor(2000);
     }
 
     public void clickCustomerName() throws Exception {
-        waitFor(5000);
+        waitFor(2000);
         WebElement customerOption_Sign= driver.findElement(By.xpath(cust.getProperty("customerOption_Sign")));
         waitForElement(customerOption_Sign);
         clickOn(customerOption_Sign,ElementsName.deviceName);
-        waitFor(5000);
+        waitFor(2000);
         addLog(Status.INFO,"Clicked Customer Name on Sign Form");
 
     }
 
     public void enterCustomerName(String customerName) throws Exception {
-        waitFor(5000);
+        waitFor(2000);
         WebElement NameSign= driver.findElement(By.xpath(cust.getProperty("NameSign")));
         waitForElement(NameSign);
-        waitFor(5000);
+        waitFor(2000);
         sendKeys(NameSign,customerName, ElementsName.deviceName);
         addLog(Status.INFO,"Entered Customer Name on Sign Form");
-        waitFor(5000);
+        waitFor(2000);
     }
 
     public void clickYardName() throws Exception {
-        waitFor(5000);
+        waitFor(2000);
         WebElement YardOption= driver.findElement(By.xpath(cust.getProperty("yardOption")));
         waitForElement(YardOption);
-        waitFor(5000);
+        waitFor(2000);
         clickOn(YardOption,ElementsName.deviceName);
         addLog(Status.INFO,"Clicked Yard Name on Sign Form");
 
     }
     public void enterYardName(String yardName) throws Exception {
-        waitFor(5000);
+        waitFor(2000);
         WebElement NameSign= driver.findElement(By.xpath(cust.getProperty("NameSign")));
         waitForElement(NameSign);
-        waitFor(5000);
+        waitFor(2000);
         sendKeys(NameSign,yardName, ElementsName.deviceName);
         addLog(Status.INFO,"Entered Yard Name on Sign Form");
-        waitFor(5000);
+        waitFor(2000);
     }
 
     public void performSign() throws Exception {
@@ -123,6 +123,7 @@ public class DefaultCheckinFormScreen extends BaseScreen{
         waitFor(3000);
         WebElement activityOkButton = driver.findElement(By.id(cust.getProperty("activityOkButton")));
         waitForElement(activityOkButton);
+        waitFor(3000);
         clickOn(activityOkButton, ElementsName.deviceName);
         waitFor(8000);
         addLog(Status.INFO,"Clicked on Activity Okay button");

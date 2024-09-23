@@ -20,6 +20,7 @@ public class CustomerConfiguration extends BaseScreen {
     static String modelOption;
     static String lineOfBusiness;
     static String unitNumber;
+    static String yardName;
 
     public CustomerConfiguration() {
         reader = new ExcelReader(Constants.CustomerDetailsFile);
@@ -99,5 +100,9 @@ public class CustomerConfiguration extends BaseScreen {
         return unitNumber;
     }
 
+    public String getYardName() {
+        this.yardName = reader.getCellData(customerName, "yard_Name*",2);
+        return yardName;
+    }
     //test
 }
