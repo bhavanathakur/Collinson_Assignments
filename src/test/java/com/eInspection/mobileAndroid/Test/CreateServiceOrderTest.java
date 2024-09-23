@@ -95,7 +95,7 @@ public class CreateServiceOrderTest extends BaseScreen
         inspectionScreen.performSign();
         waitFor(5000);
         inspectionScreen.clickSubmitSignatureButton();
-            waitFor(5000);
+        waitFor(5000);
         inspectionScreen.clickYesButtonForServiceOrder();
         waitFor(5000);
         Assert.assertTrue(inspectionScreen.isServiceOrderSuccessMessageDisplayed(),"Success service order message is displayed");

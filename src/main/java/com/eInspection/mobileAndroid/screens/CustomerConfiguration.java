@@ -24,7 +24,7 @@ public class CustomerConfiguration extends BaseScreen {
 
     static String driverName;
 
-    static String customerName;
+  //  static String customerName;
 
     static String yardName;
 
@@ -113,18 +113,18 @@ public class CustomerConfiguration extends BaseScreen {
 
 
     public String getDriverName() {
-        this.driverName = reader.getCellData(customerName, "driver_name", 2);
+        this.driverName = reader.getCellData(customerName, "driver_name*", 2);
         return driverName;
     }
 
 
     public String getCustomerName() {
-        this.customerName = reader.getCellData(customerName, "customer_name", 2);
+        this.customerName = reader.getCellData(customerName, "customer_name*", 2);
         return customerName;
     }
 
     public String getYardName() {
-        this.yardName = reader.getCellData(customerName, "yard_name", 2);
+        this.yardName = reader.getCellData(customerName, "yard_name*", 2);
         return yardName;
     }
 

@@ -16,7 +16,7 @@ public class Constants extends BaseScreen {
 
     //MobiusoChanges
 // public static final String CustomerDetailsFile = "D:\\Mobiuso Repo\\eInspectionAndroid\\Excels\\eInspectionPlus_Customer_Details.xlsx";
-    public static final String CustomerDetailsFile ="./Excels" + File.separator + "eInspectionPlus_Customer_Details.xlsx";
+    public static final String CustomerDetailsFile ="./Excels" + File.separator + "eInspectionAndroidPlus_Customer_Details.xlsx";
     public static String ErrorMessage = "Testcase has been failed due to some Exception in the Application or the Page is not loaded correctly, or the Web Element is non editable or non-clickable";
     //MobiusoChanges
     public static String Email_USERNAME = "testmobiuso151@gmail.com";
