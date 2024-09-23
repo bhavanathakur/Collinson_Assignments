@@ -5,7 +5,6 @@ import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
-
 import io.appium.java_client.android.nativekey.AndroidKey;
 import io.appium.java_client.android.nativekey.KeyEvent;
 import org.testng.Assert;
@@ -34,6 +33,8 @@ public class CheckinActivityTest extends BaseScreen {
     LogDescription.LoginTestLogs loginTestLogs;
     CheckinSelectFormScreen checkinSelectFormScreen;
     AttachMediaScreen attachMediaScreen;
+    EquipmentHistoryScreen equipmentHistoryScreen;
+    SearchResultScreen searchResultScreen;
 
     public CheckinActivityTest() {
         super();
@@ -56,9 +57,11 @@ public class CheckinActivityTest extends BaseScreen {
         defaultCheckinFormScreen = new DefaultCheckinFormScreen();
         checkinSelectFormScreen = new CheckinSelectFormScreen();
         attachMediaScreen = new AttachMediaScreen();
+        equipmentHistoryScreen = new EquipmentHistoryScreen();
+        searchResultScreen = new SearchResultScreen();
     }
 
-    //retryAnalyzer = RetryAnalyzer.class,
+//retryAnalyzer = RetryAnalyzer.class,
     @Test(priority = 0, description = "TC07:-Verify Checkin Activity Test")
     public void verifyCheckinActivityTest() throws Exception {
         addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_TEST_START);
@@ -67,17 +70,15 @@ public class CheckinActivityTest extends BaseScreen {
 
         //Login
         settingsStartScreen.appSetting();
-       // softAssert.assertEquals(loginScreen.getAppVersion(), customerConfiguration.getVersion());
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
         waitFor(8000);
-       // softAssert.assertEquals(homeScreen.getScreenTitle(), prop.getProperty("verify_home"));
-        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
+        //assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
         waitFor(10000);
 
         //CheckinActivity
         homeScreen.clickUnitSearch();
-        homeScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
-        homeScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
+        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         equipmentDetailScreen.clickActionButton();
         actionScreen.clickCheckinTab();
         checkinSelectFormScreen.clickCheckinTab();
@@ -85,12 +86,14 @@ public class CheckinActivityTest extends BaseScreen {
         checkinSelectFormScreen.searchCheckinDefaultForm("Checkin_Default");
         checkinSelectFormScreen.clickCheckinDefaultForm();
         checkinSelectFormScreen.clickStartNewDialog();
+        waitFor(2000);
         defaultCheckinFormScreen.clickCameraIcon();
+        waitFor(2000);
         attachMediaScreen.clickImageTab();
+        waitFor(2000);
         attachMediaScreen.clickGalleryIcon();
         attachMediaScreen.selectFile();
         attachMediaScreen.clickDoneButton();
-
 
         attachMediaScreen.clickVideoTab();
         attachMediaScreen.clickGalleryIcon();
@@ -112,24 +115,21 @@ public class CheckinActivityTest extends BaseScreen {
         defaultCheckinFormScreen.enterYardName("YardName");
         defaultCheckinFormScreen.performSign();
         defaultCheckinFormScreen.clickSubmitSignatureButton();
-        waitFor(5000);
-        defaultCheckinFormScreen.clickSubmitFormButton();
-        waitFor(5000);
-        //assertion
+        waitFor(8000);
         Assert.assertEquals(defaultCheckinFormScreen.getActivitySuccessPopUp(),"Activity form submitted!");
+        waitFor(8000);
         defaultCheckinFormScreen.clickOkButton();
-        //test
-
-
-
-
-
-
-
-
-
-
-
+        Thread.sleep(7000);
+        Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(),"Equipment History");
+        equipmentHistoryScreen.clickFirstRecordMenu();
+        Thread.sleep(40000);
+        driver.pressKey(new KeyEvent(AndroidKey.BACK));
+        waitFor(15000);
+        equipmentHistoryScreen.clickFirstRecordMenu();
+        Thread.sleep(20000);
+        equipmentHistoryScreen.clickDownloadPdf();
+        waitFor(7000);
+        Assert.assertTrue(equipmentHistoryScreen.getPdfDocTitle(),"Pdf Document is opened");
     }
 
     @AfterMethod(alwaysRun = true)

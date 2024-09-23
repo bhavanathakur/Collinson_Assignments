@@ -48,8 +48,8 @@ public class ElementsName extends BaseScreen{
     public static String Add_New_Equipment_Radio_Button = "Click Add New Equipment Radio Button on Home Screen";
 
     public static String Unit_Search_Tab = "Unit Search Tab on Home Screen";
-    public static String Unit_Search_Text = "Unit Search Text on Home Screen";
-    public static String Searched_Unit_Number =  "Searched Unit Number on Home Screen";
+    public static String Unit_Search_Text = "Unit Search Text on Search Result Screen";
+    public static String Searched_Unit_Number =  "Searched Unit Number on Search Result Screen";
 
 
 //EquipmentDetailScreen
@@ -110,5 +110,8 @@ public class ElementsName extends BaseScreen{
     public static String  regenerateSO="Regenerate SO option of Equipment History screen ";
 
     public static String   successRegenerateOrderMessage="Success Regenerate SO Popup is displayed";
+    //EquipmentHistoryMenu
+    public static String First_Record_Menu ="First Record Menu on Equipment History Menu screen";
+    public static String Download_Pdf ="Download Pdf on Equipment History Menu screen";
 
 }

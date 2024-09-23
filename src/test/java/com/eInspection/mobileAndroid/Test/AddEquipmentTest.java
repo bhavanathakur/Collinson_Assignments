@@ -11,8 +11,6 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
-import java.nio.channels.Channels;
-
 @Listeners(ExtentReportListener.class)
 public class AddEquipmentTest extends BaseScreen {
 
@@ -25,6 +23,7 @@ public class AddEquipmentTest extends BaseScreen {
     AddEquipmentScreen addEquipmentScreen;
     LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
     LogDescription.LoginTestLogs loginTestLogs;
+    SearchResultScreen searchResultScreen;
 
     public AddEquipmentTest() {
         super();
@@ -42,6 +41,7 @@ public class AddEquipmentTest extends BaseScreen {
         addEquipmentScreen = new AddEquipmentScreen();
         addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
+        searchResultScreen = new SearchResultScreen();
     }
 
 
@@ -96,10 +96,10 @@ public class AddEquipmentTest extends BaseScreen {
 
         //Add new equipment
         homeScreen.clickSerialSearch();
-        homeScreen.enterSearchText(customerConfiguration.getSerialNumber());
-        Assert.assertTrue(homeScreen.isSerialNumberUnavailable(), "The entered serial number is already registered");
+        searchResultScreen.enterSearchText(customerConfiguration.getSerialNumber());
+        Assert.assertTrue(searchResultScreen.isSerialNumberUnavailable(), "The entered serial number is already registered");
         waitFor(6000);
-        homeScreen.addEquipmentWithSerialNumber();
+        searchResultScreen.selectAddEquipmentRadioButton();
         addEquipmentScreen.enterCustomerName(customerConfiguration.getCustomerNameEquipment());
         addEquipmentScreen.enterModelName(customerConfiguration.getModelName(), customerConfiguration.getModelOption());
         addEquipmentScreen.enterCustomerUnit(customerConfiguration.getCustomerUnitNumber());
