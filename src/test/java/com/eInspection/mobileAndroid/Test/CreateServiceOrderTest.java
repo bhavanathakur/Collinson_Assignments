@@ -26,6 +26,7 @@ public class CreateServiceOrderTest extends BaseScreen
     InspectionScreen inspectionScreen;
     LogDescription.LoginTestLogs loginTestLogs;
     LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
+    SearchResultScreen searchResultScreen;
 
     public CreateServiceOrderTest(){
         super();
@@ -47,6 +48,7 @@ public class CreateServiceOrderTest extends BaseScreen
         inspectionScreen=new InspectionScreen();
         addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
+        searchResultScreen = new SearchResultScreen();
     }
 
 
@@ -69,8 +71,8 @@ public class CreateServiceOrderTest extends BaseScreen
 
         //CheckinActivity
         homeScreen.clickUnitSearch();
-        homeScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
-        homeScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
+        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         equipmentDetailScreen.clickActionButton();
         actionScreen.clickInspectionTab();
         inspectionScreen.clickInspectionDefaultOption();

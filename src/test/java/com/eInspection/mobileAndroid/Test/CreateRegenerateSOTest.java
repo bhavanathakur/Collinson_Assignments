@@ -25,6 +25,7 @@ public class CreateRegenerateSOTest extends BaseScreen {
     EquipmentHistoryScreen equipmentHistoryScreen;
     LogDescription.LoginTestLogs loginTestLogs;
     LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
+    SearchResultScreen searchResultScreen;
 
     public CreateRegenerateSOTest(){
         super();
@@ -45,6 +46,7 @@ public class CreateRegenerateSOTest extends BaseScreen {
         equipmentHistoryScreen=new EquipmentHistoryScreen();
         addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
+        searchResultScreen = new SearchResultScreen();
     }
 
     @Test(priority = 0, description = "TC11:-Verify Create Regenerate Service order Test")
@@ -66,8 +68,8 @@ public class CreateRegenerateSOTest extends BaseScreen {
 
         //CheckinActivity
         homeScreen.clickUnitSearch();
-        homeScreen.enterUnitSearchText(customerConfiguration.getUnitNumberForSO());
-        homeScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumberForSO());
+        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumberForSO());
+        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumberForSO());
         equipmentDetailScreen.clickActionButton();
         actionScreen.clickInspectionTab();
         inspectionScreen.clickInspectionDefaultOption();
