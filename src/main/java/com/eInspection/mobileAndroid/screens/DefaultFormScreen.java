@@ -2,13 +2,12 @@ package com.eInspection.mobileAndroid.screens;
 
 import com.aventstack.extentreports.Status;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
-import org.bouncycastle.pqc.crypto.newhope.NHSecretKeyProcessor;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 
-public class DefaultCheckinFormScreen extends BaseScreen{
-    public DefaultCheckinFormScreen() {
+public class DefaultFormScreen extends BaseScreen{
+    public DefaultFormScreen() {
         PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
     }
 
@@ -31,6 +30,9 @@ public class DefaultCheckinFormScreen extends BaseScreen{
     }
 
     public void clickSignatureTab() throws Exception{
+        waitFor(10000);
+        scrollToLastElement();
+        waitFor(5000);
         WebElement signatureTab = driver.findElement(By.xpath(cust.getProperty("signature")));
         waitForElement(signatureTab);
         clickOn(signatureTab,ElementsName.Signature_Tab);

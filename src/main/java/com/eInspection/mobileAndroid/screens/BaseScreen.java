@@ -37,6 +37,7 @@ public class BaseScreen {
     public static AppiumDriverLocalService appiumService;
     public static Properties prop;
     public static Properties cust;
+    public static Properties user;
     public static String deviceName;
     public static String customerName;
     public static String environment;
@@ -49,12 +50,16 @@ public class BaseScreen {
         try {
             prop = new Properties();
             cust = new Properties();
+            user = new Properties();
 
             FileInputStream ip = new FileInputStream(Constants.ConfigFile_Path);
             prop.load(ip);
 
             FileInputStream cu = new FileInputStream(Constants.Customer_Path);
             cust.load(cu);
+
+            FileInputStream un = new FileInputStream(Constants.Mobiuso_Path);
+            user.load(un);
 
             customerName = "Proxima";
             deviceName = "Test Device";
@@ -177,6 +182,11 @@ catch (MalformedURLException e) {
         }
     }
 
+    public void scrollToLastElement() {
+        // Scroll until the last element in android.widget.ScrollView
+        driver.findElement(AppiumBy.androidUIAutomator(
+                "new UiScrollable(new UiSelector().className(\"android.widget.ScrollView\")).scrollToEnd(1)"));
+    }
     @SneakyThrows
     public void scrollGestureByElement(WebElement element, String elementName) throws Exception {
         try {

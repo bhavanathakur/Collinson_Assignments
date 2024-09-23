@@ -22,7 +22,7 @@ public class CheckinSelectFormScreen extends BaseScreen{
     }
 
     public void searchCheckinDefaultForm(String defaultForm) throws Exception{
-        WebElement searchBoxCheckin = driver.findElement(By.id(cust.getProperty("searchBoxCheckin")));
+        WebElement searchBoxCheckin = driver.findElement(By.id(cust.getProperty("searchByFormNameBox")));
         waitForElement(searchBoxCheckin);
         System.out.println("Clicked search");
         clickOn(searchBoxCheckin,ElementsName.Search_Box_Checkin);

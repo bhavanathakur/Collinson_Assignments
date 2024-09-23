@@ -4,7 +4,6 @@ import com.eInspection.mobileAndroid.screens.BaseScreen;
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
-import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import io.appium.java_client.android.nativekey.AndroidKey;
 import io.appium.java_client.android.nativekey.KeyEvent;
 import org.testng.Assert;
@@ -13,8 +12,6 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
-
-import java.nio.channels.Channels;
 
 @Listeners(ExtentReportListener.class)
 public class CheckinActivityTest extends BaseScreen {
@@ -28,7 +25,7 @@ public class CheckinActivityTest extends BaseScreen {
     AddEquipmentScreen addEquipmentScreen;
     EquipmentDetailScreen equipmentDetailScreen;
     ActionScreen actionScreen;
-    DefaultCheckinFormScreen defaultCheckinFormScreen;
+    DefaultFormScreen defaultFormScreen;
     LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
     LogDescription.LoginTestLogs loginTestLogs;
     CheckinSelectFormScreen checkinSelectFormScreen;
@@ -54,7 +51,7 @@ public class CheckinActivityTest extends BaseScreen {
         actionScreen = new ActionScreen();
         addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
-        defaultCheckinFormScreen = new DefaultCheckinFormScreen();
+        defaultFormScreen = new DefaultFormScreen();
         checkinSelectFormScreen = new CheckinSelectFormScreen();
         attachMediaScreen = new AttachMediaScreen();
         equipmentHistoryScreen = new EquipmentHistoryScreen();
@@ -87,7 +84,7 @@ public class CheckinActivityTest extends BaseScreen {
         checkinSelectFormScreen.clickCheckinDefaultForm();
         checkinSelectFormScreen.clickStartNewDialog();
         waitFor(2000);
-        defaultCheckinFormScreen.clickCameraIcon();
+        defaultFormScreen.clickCameraIcon();
         waitFor(2000);
         attachMediaScreen.clickImageTab();
         waitFor(2000);
@@ -101,24 +98,24 @@ public class CheckinActivityTest extends BaseScreen {
         attachMediaScreen.clickDoneButton();
         driver.pressKey(new KeyEvent(AndroidKey.BACK));
         waitFor(3000);
-        defaultCheckinFormScreen.clickSignatureTab();
+        defaultFormScreen.clickSignatureTab();
 
-        defaultCheckinFormScreen.performSign();
-        defaultCheckinFormScreen.enterDriverName("DriverName");
-        defaultCheckinFormScreen.performSign();
-        defaultCheckinFormScreen.clickCustomerName();
-        defaultCheckinFormScreen.performSign();
-        defaultCheckinFormScreen.enterCustomerName("CustomerName");
-        defaultCheckinFormScreen.performSign();
-        defaultCheckinFormScreen.clickYardName();
-        defaultCheckinFormScreen.performSign();
-        defaultCheckinFormScreen.enterYardName("YardName");
-        defaultCheckinFormScreen.performSign();
-        defaultCheckinFormScreen.clickSubmitSignatureButton();
+        defaultFormScreen.performSign();
+        defaultFormScreen.enterDriverName("DriverName");
+        defaultFormScreen.performSign();
+        defaultFormScreen.clickCustomerName();
+        defaultFormScreen.performSign();
+        defaultFormScreen.enterCustomerName("CustomerName");
+        defaultFormScreen.performSign();
+        defaultFormScreen.clickYardName();
+        defaultFormScreen.performSign();
+        defaultFormScreen.enterYardName("YardName");
+        defaultFormScreen.performSign();
+        defaultFormScreen.clickSubmitSignatureButton();
         waitFor(8000);
-        Assert.assertEquals(defaultCheckinFormScreen.getActivitySuccessPopUp(),"Activity form submitted!");
+        Assert.assertEquals(defaultFormScreen.getActivitySuccessPopUp(),"Activity form submitted!");
         waitFor(8000);
-        defaultCheckinFormScreen.clickOkButton();
+        defaultFormScreen.clickOkButton();
         Thread.sleep(7000);
         Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(),"Equipment History");
         equipmentHistoryScreen.clickFirstRecordMenu();
