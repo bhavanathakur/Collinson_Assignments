@@ -14,7 +14,7 @@ public class EquipmentHistoryScreen extends BaseScreen {
     public void clickMenuOption() throws Exception {
         waitFor(5000);
         WebElement verticalMenuOption= driver.findElement(By.xpath(cust.getProperty("verticalMenuOption")));
-        waitForElement(verticalMenuOption);
+        waitForElement(verticalMenuOption,ElementsName.verticalMenuOption);
         clickOn(verticalMenuOption,ElementsName.verticalMenuOption);
         addLog(Status.INFO,"Clicked on Vertical Menu Options of Equipment History");
         waitFor(5000);
@@ -23,7 +23,7 @@ public class EquipmentHistoryScreen extends BaseScreen {
     public void clickRegenerateSOOption() throws Exception {
         waitFor(5000);
         WebElement regenerateSO= driver.findElement(By.xpath(cust.getProperty("regenerateSO")));
-        waitForElement(regenerateSO);
+        waitForElement(regenerateSO,ElementsName.regenerateSO);
         clickOn(regenerateSO,ElementsName.regenerateSO);
         addLog(Status.INFO,"Clicked on regenerateSO option on Equipment History");
         waitFor(10000);
@@ -33,21 +33,21 @@ public class EquipmentHistoryScreen extends BaseScreen {
     {
         waitFor(15000);
         WebElement successRegenerateOrderMessage= driver.findElement(By.xpath(cust.getProperty("successRegenerateOrderMessage")));
-        waitForElement(successRegenerateOrderMessage);
+        waitForElement(successRegenerateOrderMessage,ElementsName.successRegenerateOrderMessage);
         addLog(Status.INFO,"Success Regenerate SO Order Popup is displayed");
         return successRegenerateOrderMessage.isDisplayed();
     }
 
     public String getEquipmentHistoryTitle() throws Exception{
         WebElement equipmentHistory = driver.findElement(By.xpath(cust.getProperty("equipmentHistory")));
-        waitForElement(equipmentHistory);
+        waitForElement(equipmentHistory, ElementsName.equipmentHistory);
         waitFor(2000);
         return equipmentHistory.getText();
     }
 
     public void clickFirstRecordMenu() throws Exception{
         WebElement firstRecordMenu = driver.findElement(By.id(cust.getProperty("firstRecordMenu")));
-        waitForElement(firstRecordMenu);
+        waitForElement(firstRecordMenu,ElementsName.First_Record_Menu);
         waitFor(2000);
         clickOn(firstRecordMenu,ElementsName.First_Record_Menu);
         addLog(Status.INFO,"Clicked on First Record Menu");
@@ -55,7 +55,7 @@ public class EquipmentHistoryScreen extends BaseScreen {
 
     public void clickDownloadPdf() throws Exception{
         WebElement downloadPdf = driver.findElement(By.id(cust.getProperty("downloadPdf")));
-        waitForElement(downloadPdf);
+        waitForElement(downloadPdf,ElementsName.Download_Pdf);
         waitFor(2000);
         clickOn(downloadPdf,ElementsName.Download_Pdf);
         addLog(Status.INFO,"Clicked on Download Pdf");
@@ -64,7 +64,7 @@ public class EquipmentHistoryScreen extends BaseScreen {
 
     public Boolean getPdfDocTitle() throws Exception{
         WebElement pdfDocShareButton = driver.findElement(By.id(cust.getProperty("pdfDocShareButton")));
-        waitForElement(pdfDocShareButton);
+        waitForElement(pdfDocShareButton,ElementsName.Pdf_Doc_Share_Button);
         waitFor(2000);
         return pdfDocShareButton.isDisplayed();
     }

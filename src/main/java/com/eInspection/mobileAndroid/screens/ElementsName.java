@@ -10,6 +10,7 @@ public class ElementsName extends BaseScreen{
     public static String Trouble_SignInBtn = "Click Trouble SignIn Button on Login Screen";
     public static String Enter_Username_TextBox = "Enter Enter Username TextBox on Login Screen";
     public static String Enter_Password_TextBox = "Enter Enter Password TextBox on Login Screen";
+    public static String App_Version = "App Version on Login Screen";
 
     //SettingsStartScreen
     public static String Settings_Btn = "Enter Settings Btn on Settings Start Screen";
@@ -42,9 +43,11 @@ public class ElementsName extends BaseScreen{
 
 
     //HomePage
+    public static String Sreen_Title = "Screen title on Home Screen";
     public static String Serial_Search_Tab = "Click Serial Search Tab on Home Screen";
 
     public static String Search = "Click search on Home Screen";
+    public static String Search_Result = "Serch result on Home Screen";
     public static String Add_New_Equipment_Radio_Button = "Click Add New Equipment Radio Button on Home Screen";
 
     public static String Unit_Search_Tab = "Unit Search Tab on Home Screen";
@@ -89,6 +92,7 @@ public class ElementsName extends BaseScreen{
     public static String Signature_Tab = "Signature_Tab on Default Checkin Form screen.";
     public static String Yes_Button_Service_Order ="Yes Button of Service order on Default Checkin Form screen";
     public static String Activity_Okay_Button ="Activity Okay button on Default Checkin Form screen";
+    public static String Activity_Success_Button ="Activity Success button on Default Checkin Form screen";
     public static String YardNameSign ="Click on Yard Name on Signature form";
     public static String Yard_Tab ="Yard Tab on Signature form";
     public static String Driver_Name ="Driver Name on Signature form";
@@ -96,6 +100,8 @@ public class ElementsName extends BaseScreen{
     public static String Yard_Name_Signature ="Yard Name on Signature form";
     public static String Signature_Submit_Button ="Signature Submit Button on Signature form";
     public static String YardName ="Enter Yard Name on Signature form";
+    public static String Signature_Pad ="Signature Pad on Signature form";
+
 
 
     //Attach media screen
@@ -110,15 +116,19 @@ public class ElementsName extends BaseScreen{
     public static String yesButtonOfServiceOrder ="yes Button of ServiceOrder";
 
     public static String NoButtonOfServiceOrder ="No Button of ServiceOrder";
+    public static String SuccessServiceOrderMessage = "Success Service Order Message on Service order";
 
     public static String OKButtonOfServiceOrder = "Ok button for not creating Service order";
     public static String   successServiceOrderMessage="Success Regenerate SO Popup is displayed";
     public static String  verticalMenuOption=" Vertical Menu Options of Equipment History screen";
     public static String  regenerateSO="Regenerate SO option of Equipment History screen ";
 
-    public static String   successRegenerateOrderMessage="Success Regenerate SO Popup is displayed";
+    public static String  successRegenerateOrderMessage="Success Regenerate SO Popup is displayed";
+    public static String  equipmentHistory = "Equipment History on Equipment History screen";
+
     //EquipmentHistoryMenu
     public static String First_Record_Menu ="First Record Menu on Equipment History Menu screen";
     public static String Download_Pdf ="Download Pdf on Equipment History Menu screen";
+    public static String Pdf_Doc_Share_Button = "Pdf Doc Share Button on Equipment History Menu screen";
 
 }

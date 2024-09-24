@@ -91,7 +91,7 @@ public class CreateRegenerateSOTest extends BaseScreen {
         inspectionScreen.performSign();
         inspectionScreen.clickYardName();
         inspectionScreen.performSign();
-        inspectionScreen.enterYardName(customerConfiguration.getYardName());
+        inspectionScreen.enterYardName("YardName");
         inspectionScreen.performSign();
         waitFor(5000);
         inspectionScreen.clickSubmitSignatureButton();

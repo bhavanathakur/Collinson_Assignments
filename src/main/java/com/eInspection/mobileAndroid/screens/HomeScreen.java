@@ -16,7 +16,7 @@ public class HomeScreen extends BaseScreen {
 
     public String getScreenTitle() {
         WebElement screenTitle = driver.findElement(By.id(cust.getProperty("screenTitle")));
-        waitForElement(screenTitle);
+        waitForElement(screenTitle,ElementsName.Sreen_Title);
         System.out.println(screenTitle);
         return screenTitle.getText();
 
@@ -24,7 +24,7 @@ public class HomeScreen extends BaseScreen {
 
     public void clickSerialSearch() throws Exception {
         WebElement serialSearchTab = driver.findElement(By.xpath(cust.getProperty("serialSearchTab")));
-        waitForElement(serialSearchTab);
+        waitForElement(serialSearchTab,ElementsName.Serial_Search_Tab);
         clickOn(serialSearchTab,ElementsName.Serial_Search_Tab);
         addLog(Status.INFO,"Clicked Serial Search tab");
         waitFor(2000);
@@ -33,7 +33,7 @@ public class HomeScreen extends BaseScreen {
 
     public void clickUnitSearch() throws Exception {
         WebElement unitSearchTab = driver.findElement(By.xpath(cust.getProperty("unitSearchTab")));
-        waitForElement(unitSearchTab);
+        waitForElement(unitSearchTab,ElementsName.Unit_Search_Tab);
         clickOn(unitSearchTab,ElementsName.Unit_Search_Tab);
         addLog(Status.INFO,"Clicked Unit Search tab");
         waitFor(2000);

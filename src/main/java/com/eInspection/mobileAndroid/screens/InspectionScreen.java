@@ -19,7 +19,7 @@ public class InspectionScreen extends BaseScreen {
         scrollGesture("Inspection_Default");
         waitFor(5000);
         WebElement inspectionDefaultOption= driver.findElement(By.xpath(cust.getProperty("inspectionDefault")));
-        waitForElement(inspectionDefaultOption);
+        waitForElement(inspectionDefaultOption,ElementsName.Inspection_Default_Option);
         clickOn(inspectionDefaultOption,ElementsName.Inspection_Default_Option);
 
         addLog(Status.INFO,"Clicked on Inspection Default form option");
@@ -30,7 +30,7 @@ public class InspectionScreen extends BaseScreen {
         try {
             waitFor(5000);
             WebElement startNewButton = driver.findElement(By.xpath(cust.getProperty("startNewButton")));
-            waitForElement(startNewButton);
+            waitForElement(startNewButton, ElementsName.Start_New_Button);
             clickOn(startNewButton, ElementsName.Start_New_Button);
             addLog(Status.INFO, "Clicked on Start New Popup option");
             waitFor(10000);
@@ -45,7 +45,7 @@ public class InspectionScreen extends BaseScreen {
     public void clickCoolingSystemOption() throws Exception {
         waitFor(5000);
         WebElement coolingSystemOption= driver.findElement(By.xpath(cust.getProperty("coolingSystem")));
-        waitForElement(coolingSystemOption);
+        waitForElement(coolingSystemOption,ElementsName.Cooling_System);
         clickOn(coolingSystemOption,ElementsName.Cooling_System);
         addLog(Status.INFO,"Clicked on Cooling System form option");
         waitFor(3000);
@@ -54,7 +54,7 @@ public class InspectionScreen extends BaseScreen {
     public void clickServiceableRadioButtonOption() throws Exception {
         waitFor(5000);
         WebElement serviceableRadioButton= driver.findElement(By.xpath(cust.getProperty("serviceableRadioButton")));
-        waitForElement(serviceableRadioButton);
+        waitForElement(serviceableRadioButton,ElementsName.ServiceableRadioButton);
         clickOn(serviceableRadioButton,ElementsName.ServiceableRadioButton);
         addLog(Status.INFO,"Clicked on Serviceable radio option");
         waitFor(3000);
@@ -63,7 +63,7 @@ public class InspectionScreen extends BaseScreen {
     public void clickSubmitButton() throws Exception {
         waitFor(5000);
         WebElement submitButton= driver.findElement(By.xpath(cust.getProperty("submitButton")));
-        waitForElement(submitButton);
+        waitForElement(submitButton,ElementsName.Submit_Button_Inspection_Form);
         clickOn(submitButton,ElementsName.Submit_Button_Inspection_Form);
         addLog(Status.INFO,"Clicked on Submit button");
         waitFor(5000);
@@ -72,7 +72,7 @@ public class InspectionScreen extends BaseScreen {
     public void clickOkButton() throws Exception {
         waitFor(10000);
         WebElement submitButton= driver.findElement(By.xpath(cust.getProperty("OkButton")));
-        waitForElement(submitButton);
+        waitForElement(submitButton,ElementsName.Ok_Button_Inspection_Form);
         clickOn(submitButton,ElementsName.Ok_Button_Inspection_Form);
         addLog(Status.INFO,"Clicked on Ok button");
         waitFor(5000);
@@ -81,9 +81,9 @@ public class InspectionScreen extends BaseScreen {
     public void enterDriverName(String driverName) throws Exception {
         waitFor(5000);
         WebElement NameSign= driver.findElement(By.xpath(cust.getProperty("NameOnSignature")));
-        waitForElement(NameSign);
+        waitForElement(NameSign, ElementsName.Driver_Name);
         waitFor(5000);
-        sendKeys(NameSign,driverName, ElementsName.deviceName);
+        sendKeys(NameSign,driverName, ElementsName.Driver_Name);
         addLog(Status.INFO,"Entered Driver Name on Sign Form");
         waitFor(5000);
     }
@@ -91,7 +91,7 @@ public class InspectionScreen extends BaseScreen {
     public void clickCustomerName() throws Exception {
         waitFor(5000);
         WebElement customerOption_Sign= driver.findElement(By.xpath(cust.getProperty("customerNameSign")));
-        waitForElement(customerOption_Sign);
+        waitForElement(customerOption_Sign,ElementsName.CustomerNameSign);
         clickOn(customerOption_Sign,ElementsName.CustomerNameSign);
         waitFor(5000);
         addLog(Status.INFO,"Clicked Customer Name on Sign Form");
@@ -101,9 +101,9 @@ public class InspectionScreen extends BaseScreen {
     public void enterCustomerName(String customerName) throws Exception {
         waitFor(5000);
         WebElement NameSign= driver.findElement(By.xpath(cust.getProperty("NameOnSignature")));
-        waitForElement(NameSign);
+        waitForElement(NameSign, ElementsName.Customer_Name_Signature);
         waitFor(5000);
-        sendKeys(NameSign,customerName, ElementsName.customerName);
+        sendKeys(NameSign,customerName, ElementsName.Customer_Name_Signature);
         addLog(Status.INFO,"Entered Customer Name on Sign Form");
         waitFor(5000);
     }
@@ -111,7 +111,7 @@ public class InspectionScreen extends BaseScreen {
     public void clickYardName() throws Exception {
         waitFor(5000);
         WebElement YardOption= driver.findElement(By.xpath(cust.getProperty("yardTab")));
-        waitForElement(YardOption);
+        waitForElement(YardOption,ElementsName.YardNameSign);
         waitFor(5000);
         clickOn(YardOption,ElementsName.YardNameSign);
         addLog(Status.INFO,"Clicked Yard Name on Sign Form");
@@ -120,7 +120,7 @@ public class InspectionScreen extends BaseScreen {
     public void enterYardName(String yardName) throws Exception {
         waitFor(5000);
         WebElement NameSign= driver.findElement(By.xpath(cust.getProperty("NameOnSignature")));
-        waitForElement(NameSign);
+        waitForElement(NameSign, ElementsName.YardName);
         waitFor(5000);
         sendKeys(NameSign,yardName, ElementsName.YardName);
         addLog(Status.INFO,"Entered Yard Name on Sign Form");
@@ -129,7 +129,7 @@ public class InspectionScreen extends BaseScreen {
 
     public void performSign() throws Exception {
         WebElement signaturePad= driver.findElement(By.xpath(cust.getProperty("signaturePad")));
-        waitForElement(signaturePad);
+        waitForElement(signaturePad, ElementsName.Signature_Pad);
         dragAndDrop(signaturePad, -300, 0, 300, 0);
     }
 
@@ -137,7 +137,7 @@ public class InspectionScreen extends BaseScreen {
     public void clickSubmitSignatureButton() throws Exception {
         waitFor(5000);
         WebElement signatureSubmitButton= driver.findElement(By.xpath(cust.getProperty("signatureSubmitButton")));
-        waitForElement(signatureSubmitButton);
+        waitForElement(signatureSubmitButton,ElementsName.Submit_Signature_Name);
         clickOn(signatureSubmitButton,ElementsName.Submit_Signature_Name);
         addLog(Status.INFO,"Clicked on Signature Submit button");
         waitFor(10000);
@@ -146,7 +146,7 @@ public class InspectionScreen extends BaseScreen {
     public void clickYesButtonForServiceOrder() throws Exception {
         waitFor(5000);
         WebElement yesButtonOfServiceOrder= driver.findElement(By.xpath(cust.getProperty("yesButtonOfServiceOrder")));
-        waitForElement(yesButtonOfServiceOrder);
+        waitForElement(yesButtonOfServiceOrder,ElementsName.yesButtonOfServiceOrder);
         clickOn(yesButtonOfServiceOrder,ElementsName.yesButtonOfServiceOrder);
         addLog(Status.INFO,"Clicked on yes Button of ServiceOrder ");
         waitFor(10000);
@@ -155,7 +155,7 @@ public class InspectionScreen extends BaseScreen {
     public void clickNoButtonForServiceOrder() throws Exception {
         waitFor(5000);
         WebElement NoButtonOfServiceOrder= driver.findElement(By.xpath(cust.getProperty("NoButtonOfServiceOrder")));
-        waitForElement(NoButtonOfServiceOrder);
+        waitForElement(NoButtonOfServiceOrder,ElementsName.NoButtonOfServiceOrder);
         clickOn(NoButtonOfServiceOrder,ElementsName.NoButtonOfServiceOrder);
         addLog(Status.INFO,"Clicked on No Button of ServiceOrder");
         waitFor(10000);
@@ -164,7 +164,7 @@ public class InspectionScreen extends BaseScreen {
     public void clickOkButtonForNoActivity() throws Exception {
         waitFor(10000);
         WebElement okButtonForNoActivity= driver.findElement(By.xpath(cust.getProperty("okButtonForNoActivity")));
-        waitForElement(okButtonForNoActivity);
+        waitForElement(okButtonForNoActivity,ElementsName.NoButtonOfServiceOrder);
         clickOn(okButtonForNoActivity,ElementsName.NoButtonOfServiceOrder);
         addLog(Status.INFO,"Clicked on Ok button for not creating Service order");
         waitFor(5000);
@@ -174,7 +174,7 @@ public class InspectionScreen extends BaseScreen {
 
         waitFor(5000);
         WebElement successServiceOrderMessage= driver.findElement(By.xpath(cust.getProperty("successServiceOrderMessage")));
-        waitForElement(successServiceOrderMessage);
+        waitForElement(successServiceOrderMessage, ElementsName.SuccessServiceOrderMessage);
         addLog(Status.INFO,"Success Service order Popup is displayed");
         return successServiceOrderMessage.isDisplayed();
     }
@@ -182,7 +182,7 @@ public class InspectionScreen extends BaseScreen {
     public String getServiceOrderNumber() throws Exception {
         waitFor(5000);
         WebElement successServiceOrderMessage= driver.findElement(By.xpath(cust.getProperty("successServiceOrderMessage")));
-        waitForElement(successServiceOrderMessage);
+        waitForElement(successServiceOrderMessage, ElementsName.SuccessServiceOrderMessage);
         String successServiceOrderMessageFullString= successServiceOrderMessage.getText();
         int startIndex = successServiceOrderMessageFullString.indexOf("SWO"); // Get the start index of "SWO"
         String serviceOrder = successServiceOrderMessageFullString.substring(startIndex, startIndex + 9);

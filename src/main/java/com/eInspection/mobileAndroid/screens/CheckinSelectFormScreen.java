@@ -15,7 +15,7 @@ public class CheckinSelectFormScreen extends BaseScreen{
 
     public void clickCheckinTab() throws Exception{
         WebElement checkinTab = driver.findElement(By.xpath(cust.getProperty("checkinTab")));
-        waitForElement(checkinTab);
+        waitForElement(checkinTab,ElementsName.Checkin_Tab);
         clickOn(checkinTab,ElementsName.Checkin_Tab);
         addLog(Status.INFO,"Clicked on checkin Tab");
         waitFor(2000);
@@ -23,7 +23,7 @@ public class CheckinSelectFormScreen extends BaseScreen{
 
     public void searchCheckinDefaultForm(String defaultForm) throws Exception{
         WebElement searchBoxCheckin = driver.findElement(By.id(cust.getProperty("searchByFormNameBox")));
-        waitForElement(searchBoxCheckin);
+        waitForElement(searchBoxCheckin,ElementsName.Search_By_Form_Name_Box);
         System.out.println("Clicked search");
         clickOn(searchBoxCheckin,ElementsName.Search_By_Form_Name_Box);
         waitFor(2000);
@@ -35,7 +35,7 @@ public class CheckinSelectFormScreen extends BaseScreen{
 
     public void clickCheckinDefaultForm() throws Exception{
         WebElement checkingDefaultForm = driver.findElement(By.xpath(cust.getProperty("checkinForm")));
-        waitForElement(checkingDefaultForm);
+        waitForElement(checkingDefaultForm,ElementsName.Checkin_Default_Form);
         clickOn(checkingDefaultForm,ElementsName.Checkin_Default_Form);
         addLog(Status.INFO,"Clicked on Checkin default form");
         waitFor(5000);
@@ -44,7 +44,7 @@ public class CheckinSelectFormScreen extends BaseScreen{
     public void clickStartNewDialog() throws Exception{
         try{
         WebElement startNewDialog = driver.findElement(By.id(cust.getProperty("startNewDialog")));
-        waitForElement(startNewDialog);
+        waitForElement(startNewDialog,ElementsName.Start_New_Dialog);
         clickOn(startNewDialog,ElementsName.Start_New_Dialog);
         addLog(Status.INFO,"Clicked Start new dialog");
         waitFor(5000);}

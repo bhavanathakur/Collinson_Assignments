@@ -211,16 +211,27 @@ catch (MalformedURLException e) {
 
     }
 
-    public void waitForElement(WebElement element) {
+    public void waitForElement(WebElement element, String elementName) {
         try {
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(Constants.EXPLICIT_WAIT));
-            wait.until(ExpectedConditions.visibilityOf(element));
+            wait.until(ExpectedConditions.refreshed(ExpectedConditions.visibilityOf(element)));
             wait.until(ExpectedConditions.elementToBeClickable(element));
         } catch (Exception e) {
-//            addLog(Status.FAIL, Constants.ErrorMessage);
+            failureMessage = elementName + Constants.ErrorMessage;
+            addLog(Status.FAIL, failureMessage);
             throw e;
         }
     }
+//    public void waitForElement(WebElement element, String elementName) {
+//        try {
+//            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(Constants.EXPLICIT_WAIT));
+//            wait.until(ExpectedConditions.visibilityOf(element));
+//            wait.until(ExpectedConditions.elementToBeClickable(element));
+//        } catch (Exception e) {
+////            addLog(Status.FAIL, Constants.ErrorMessage);
+//            throw e;
+//        }
+//    }
 
     // Method to tap on text
     public void tapOnText(WebElement driver, String text) {
