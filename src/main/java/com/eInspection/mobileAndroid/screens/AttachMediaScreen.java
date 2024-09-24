@@ -13,38 +13,41 @@ public class AttachMediaScreen extends BaseScreen{
 
 
     public void clickGalleryIcon() throws Exception {
-        WebElement galleryIcon = driver.findElement(By.id(cust.getProperty("gallery")));
+        WebElement galleryIcon = driver.findElement(By.id(cust.getProperty("galleryIcon")));
         waitForElement(galleryIcon);
-        clickOn(galleryIcon, ElementsName.galleryIcon);
+        clickOn(galleryIcon, ElementsName.Gallery_Icon);
+        addLog(Status.INFO,"Clicked on Gallery icon");
         waitFor(3000);
     }
 
     public void clickImageTab() throws Exception{
         WebElement imageTab = driver.findElement(By.xpath(cust.getProperty("imageTab")));
         waitForElement(imageTab);
-        clickOn(imageTab,ElementsName.imageTab);
+        clickOn(imageTab,ElementsName.Image_Tab);
+        addLog(Status.INFO,"Clicked on Image icon");
         waitFor(2000);
     }
 
     public void clickVideoTab() throws Exception{
         WebElement videoTab = driver.findElement(By.xpath(cust.getProperty("videoTab")));
         waitForElement(videoTab);
-        clickOn(videoTab,ElementsName.videoTab);
+        clickOn(videoTab,ElementsName.Video_Tab);
+        addLog(Status.INFO,"Clicked on Video icon");
         waitFor(2000);
     }
 
     public void selectFile() throws Exception {
         WebElement videoFile = driver.findElement(By.id(cust.getProperty("selectFile")));
         waitForElement(videoFile);
-        clickOn(videoFile,ElementsName.Video_File);
+        clickOn(videoFile,ElementsName.Selected_File);
         waitFor(2000);
-        addLog(Status.INFO,"Selected video file");
+        addLog(Status.INFO,"Selected file from gallery");
     }
 
     public void clickDoneButton() throws Exception{
         WebElement doneButton = driver.findElement(By.id(cust.getProperty("doneButton")));
         waitForElement(doneButton);
-        clickOn(doneButton,ElementsName.doneButton);
+        clickOn(doneButton,ElementsName.Done_Button);
         waitFor(4000);
         addLog(Status.INFO,"Clicked on Done button");
     }

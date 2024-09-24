@@ -3,6 +3,7 @@ package com.eInspection.mobileAndroid.Test;
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
+import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import io.appium.java_client.android.nativekey.AndroidKey;
 import io.appium.java_client.android.nativekey.KeyEvent;
 import org.testng.Assert;
@@ -32,6 +33,8 @@ public class CheckoutActivityTest extends BaseScreen {
     AttachMediaScreen attachMediaScreen;
     EquipmentHistoryScreen equipmentHistoryScreen;
     SearchResultScreen searchResultScreen;
+    LogDescription.CheckinActivityTestLogs checkinActivityTestLogs;
+    LogDescription.CheckOutActivityTestLogs checkOutActivityTestLogs;
 
     public CheckoutActivityTest() {
         super();
@@ -51,6 +54,8 @@ public class CheckoutActivityTest extends BaseScreen {
         actionScreen = new ActionScreen();
         addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
+        checkinActivityTestLogs = new LogDescription().new CheckinActivityTestLogs();
+        checkOutActivityTestLogs = new LogDescription().new CheckOutActivityTestLogs();
         defaultFormScreen = new DefaultFormScreen();
         checkoutSelectFormScreen = new CheckoutSelectFormScreen();
         attachMediaScreen = new AttachMediaScreen();
@@ -58,10 +63,10 @@ public class CheckoutActivityTest extends BaseScreen {
         searchResultScreen = new SearchResultScreen();
     }
 
-    //retryAnalyzer = RetryAnalyzer.class,
-    @Test(priority = 0, description = "TC08:-Verify Checkout Activity Test")
+
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC08:-Verify Checkout Activity Test")
     public void verifyCheckoutActivityTest() throws Exception {
-        addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_TEST_START);
+        addLog(Status.INFO, checkOutActivityTestLogs.VERIFY_CHECKOUT_ACTIVITY_TEST_START);
         customerConfiguration.setSerialNumber();
         customerConfiguration.setCustomerUnitNumber();
 
@@ -69,18 +74,16 @@ public class CheckoutActivityTest extends BaseScreen {
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
         waitFor(8000);
-        //assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
+        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
         waitFor(10000);
-
 
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         equipmentDetailScreen.clickActionButton();
         actionScreen.clickCheckoutTab();
-       // checkoutSelectFormScreen.clickCheckoutTab();
         waitFor(2000);
-        checkoutSelectFormScreen.searchCheckoutDefaultForm("CheckOut_Default");
+        checkoutSelectFormScreen.searchCheckoutDefaultForm(prop.getProperty("checkout_form"));
         checkoutSelectFormScreen.clickCheckoutDefaultForm();
         checkoutSelectFormScreen.clickStartNewDialog();
         waitFor(2000);
@@ -91,7 +94,6 @@ public class CheckoutActivityTest extends BaseScreen {
         attachMediaScreen.clickGalleryIcon();
         attachMediaScreen.selectFile();
         attachMediaScreen.clickDoneButton();
-
         attachMediaScreen.clickVideoTab();
         attachMediaScreen.clickGalleryIcon();
         attachMediaScreen.selectFile();
@@ -99,25 +101,12 @@ public class CheckoutActivityTest extends BaseScreen {
         driver.pressKey(new KeyEvent(AndroidKey.BACK));
         waitFor(3000);
         defaultFormScreen.clickSignatureTab();
-
-        defaultFormScreen.performSign();
-        defaultFormScreen.enterDriverName("DriverName");
-        defaultFormScreen.performSign();
-        defaultFormScreen.clickCustomerName();
-        defaultFormScreen.performSign();
-        defaultFormScreen.enterCustomerName("CustomerName");
-        defaultFormScreen.performSign();
-        defaultFormScreen.clickYardName();
-        defaultFormScreen.performSign();
-        defaultFormScreen.enterYardName("YardName");
-        defaultFormScreen.performSign();
-        defaultFormScreen.clickSubmitSignatureButton();
-        waitFor(8000);
-        Assert.assertEquals(defaultFormScreen.getActivitySuccessPopUp(),"Activity form submitted!");
+        defaultFormScreen.performActivitySignature();
+        assertion(defaultFormScreen.getActivitySuccessPopUp(),prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
         waitFor(8000);
         defaultFormScreen.clickOkButton();
         Thread.sleep(7000);
-        Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(),"Equipment History");
+        Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(),prop.getProperty("equipment_history"));
         equipmentHistoryScreen.clickFirstRecordMenu();
         Thread.sleep(40000);
         driver.pressKey(new KeyEvent(AndroidKey.BACK));
@@ -126,7 +115,7 @@ public class CheckoutActivityTest extends BaseScreen {
         Thread.sleep(20000);
         equipmentHistoryScreen.clickDownloadPdf();
         waitFor(7000);
-        Assert.assertTrue(equipmentHistoryScreen.getPdfDocTitle(),"Pdf Document is opened");
+        assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
     }
 
     @AfterMethod(alwaysRun = true)

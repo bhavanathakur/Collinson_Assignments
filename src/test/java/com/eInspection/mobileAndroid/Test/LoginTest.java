@@ -37,8 +37,8 @@ public class LoginTest extends BaseScreen {
         loginTestLogs = new LogDescription().new LoginTestLogs();
     }
 
-//retryAnalyzer = RetryAnalyzer.class,
-    @Test(priority = 0, description = "TC01:-Verify user is logged in")
+
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC01:-Verify user is logged in")
     public void verifyLoginTest() throws Exception {
         addLog(Status.INFO,loginTestLogs.VERIFY_LOGIN_TEST_START);
         settingsStartScreen.appSetting();

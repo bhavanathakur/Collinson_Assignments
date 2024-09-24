@@ -3,6 +3,7 @@ package com.eInspection.mobileAndroid.Test;
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
+import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -52,7 +53,7 @@ public class CreateServiceOrderTest extends BaseScreen
     }
 
 
-    @Test(priority = 0, description = "TC09:-Verify Create Service order Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC09:-Verify Create Service order Test")
     public void verifyCreateServiceOrderTest() throws Exception {
         addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_TEST_START);
         customerConfiguration.setSerialNumber();

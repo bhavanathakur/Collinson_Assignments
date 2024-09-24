@@ -59,13 +59,14 @@ public class ElementsName extends BaseScreen{
 //ActionScreen
 
     public static String Checkin_Tab = "Checkin tab on Action Screen";
-
     public static String Inspection_Tab = "Inspection tab on Action Screen";
     public static String Checkout_Tab = "Checkout tab on Action Screen";
 //CheckinSelect form
-    public static String Search_Box_Checkin = "Search Box Checkin on Checkin Select form Screen";
+    public static String Search_By_Form_Name_Box = "Search Box on Checkin Select form Screen";
     public static String Checkin_Default_Form = "Checkin Default Form on Checkin Select form Screen";
-    public static String startNewDialog = "startNewDialog on Checkin Select form Screen";
+    public static String Checkout_Default_Form = "Checkout Default Form on Checkout Select form Screen";
+    public static String Inspection_Default_Form = "Inspection Default Form on Inspection Select form Screen";
+    public static String Start_New_Dialog = "Start New Dialog on Checkin Select form Screen";
     public static String Inspection_Default_Option="Inspection Default option on Inspection form";
 
     public static String Start_New_Button ="Start New option on Inspection form";
@@ -82,23 +83,29 @@ public class ElementsName extends BaseScreen{
     public static String CustomerNameSign ="Click on Customer Name on Signature form";
     public static String CustomerName ="Enter Customer Name on Signature form";
 
-//Default Checkin Form screen
-    public static String Camera_Icon_Checkin_Form = "Camera icon on Default Checkin Form screen";
+//Default Form screen
+    public static String Camera_Icon_Activity_Form = "Camera icon on Default Form screen";
     public static String Submit_Form_Button = "Submit Form Button on Default Checkin Form screen";
     public static String Signature_Tab = "Signature_Tab on Default Checkin Form screen.";
+    public static String Yes_Button_Service_Order ="Yes Button of Service order on Default Checkin Form screen";
+    public static String Activity_Okay_Button ="Activity Okay button on Default Checkin Form screen";
     public static String YardNameSign ="Click on Yard Name on Signature form";
-
-
+    public static String Yard_Tab ="Yard Tab on Signature form";
+    public static String Driver_Name ="Driver Name on Signature form";
+    public static String Customer_Name_Signature ="Customer Name on Signature form";
+    public static String Yard_Name_Signature ="Yard Name on Signature form";
+    public static String Signature_Submit_Button ="Signature Submit Button on Signature form";
     public static String YardName ="Enter Yard Name on Signature form";
 
-    //Attach media screen
-    public static String Video_File = "Video file on Attach media screen";
-    public static String galleryIcon = "Gallery Icon on Attach media screen";
-    public static String imageTab = "Image Tab on Attach media screen";
-    public static String videoTab = "Video Tab on Attach media screen";
-    public static String doneButton = "Done Button on Attach media screen";
 
-    public static String SubmitSignatureName ="Signature Submit button for creation service order";
+    //Attach media screen
+    public static String Gallery_Icon = "Gallery Icon on Attach media screen";
+    public static String Image_Tab = "Image Tab on Attach media screen";
+    public static String Video_Tab = "Video Tab on Attach media screen";
+    public static String Done_Button = "Done Button on Attach media screen";
+    public static String Selected_File = "Selected File on Attach media screen";
+
+    public static String Submit_Signature_Name ="Signature Submit button for creation service order";
 
     public static String yesButtonOfServiceOrder ="yes Button of ServiceOrder";
 

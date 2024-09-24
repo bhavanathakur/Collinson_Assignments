@@ -23,28 +23,26 @@ public class InspectionSelectFormScreen extends BaseScreen{
     public void searchInspectionDefaultForm(String defaultForm) throws Exception{
         WebElement searchBoxInspection = driver.findElement(By.id(cust.getProperty("searchByFormNameBox")));
         waitForElement(searchBoxInspection);
-        System.out.println("Clicked search");
-        clickOn(searchBoxInspection,ElementsName.Search_Box_Checkin);
+        clickOn(searchBoxInspection,ElementsName.Search_By_Form_Name_Box);
         waitFor(2000);
-        sendKeys(searchBoxInspection,defaultForm,ElementsName.Search_Box_Checkin);
+        sendKeys(searchBoxInspection,defaultForm,ElementsName.Search_By_Form_Name_Box);
         addLog(Status.INFO,"Entered search text for inspection form");
-        System.out.println("Entered search text for inspection form");
         waitFor(2000);
     }
 
     public void clickInspectionDefaultForm() throws Exception{
         WebElement inspectionDefaultForm = driver.findElement(By.xpath(cust.getProperty("inspectionForm")));
         waitForElement(inspectionDefaultForm);
-        clickOn(inspectionDefaultForm,ElementsName.Checkin_Default_Form);
+        clickOn(inspectionDefaultForm,ElementsName.Inspection_Default_Form);
         addLog(Status.INFO,"Clicked on Inspection default form");
         waitFor(5000);
     }
 
     public void clickStartNewDialog() throws Exception{
         try{
-            WebElement startNewDialog = driver.findElement(By.id(cust.getProperty("startNew")));
+            WebElement startNewDialog = driver.findElement(By.id(cust.getProperty("startNewDialog")));
             waitForElement(startNewDialog);
-            clickOn(startNewDialog,ElementsName.startNewDialog);
+            clickOn(startNewDialog,ElementsName.Start_New_Dialog);
             addLog(Status.INFO,"Clicked Start new dialog");
             waitFor(5000);}
         catch (Exception e){

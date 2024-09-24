@@ -15,7 +15,7 @@ public class DefaultFormScreen extends BaseScreen{
     public void clickCameraIcon() throws Exception{
         WebElement cameraIcon = driver.findElement(By.id(cust.getProperty("cameraIcon")));
         waitForElement(cameraIcon);
-        clickOn(cameraIcon,ElementsName.Camera_Icon_Checkin_Form);
+        clickOn(cameraIcon,ElementsName.Camera_Icon_Activity_Form);
         addLog(Status.INFO,"Clicked on Camera icon");
         waitFor(3000);
     }
@@ -33,58 +33,74 @@ public class DefaultFormScreen extends BaseScreen{
         waitFor(10000);
         scrollToLastElement();
         waitFor(5000);
-        WebElement signatureTab = driver.findElement(By.xpath(cust.getProperty("signature")));
+        WebElement signatureTab = driver.findElement(By.xpath(cust.getProperty("signatureTab")));
         waitForElement(signatureTab);
         clickOn(signatureTab,ElementsName.Signature_Tab);
         waitFor(2000);
         addLog(Status.INFO,"Clicked on Signature Tab");
     }
 
-    public void enterDriverName(String driverName) throws Exception {
+    public void performActivitySignature() throws Exception{
+        performSign();
+        enterDriverName("DriverName");
+        performSign();
+        clickCustomerTab();
+        performSign();
+        enterCustomerName("CustomerName");
+        performSign();
+        clickYardName();
+        performSign();
+        enterYardName("YardName");
+        performSign();
+        clickSubmitSignatureButton();
+        waitFor(8000);
+    }
+
+    public void enterDriverName(String dName) throws Exception {
         waitFor(2000);
-        WebElement NameSign= driver.findElement(By.xpath(cust.getProperty("NameSign")));
-        waitForElement(NameSign);
+        WebElement driverName= driver.findElement(By.xpath(cust.getProperty("NameOnSignature")));
+        waitForElement(driverName);
         waitFor(2000);
-        sendKeys(NameSign,driverName, ElementsName.deviceName);
+        sendKeys(driverName,dName, ElementsName.Driver_Name);
         addLog(Status.INFO,"Entered Driver Name on Sign Form");
         waitFor(2000);
     }
 
-    public void clickCustomerName() throws Exception {
+    public void clickCustomerTab() throws Exception {
         waitFor(2000);
-        WebElement customerOption_Sign= driver.findElement(By.xpath(cust.getProperty("customerOption_Sign")));
-        waitForElement(customerOption_Sign);
-        clickOn(customerOption_Sign,ElementsName.deviceName);
+        WebElement customerTabSign= driver.findElement(By.xpath(cust.getProperty("customerNameSign")));
+        waitForElement(customerTabSign);
+        clickOn(customerTabSign,ElementsName.Customer_Name_Signature);
         waitFor(2000);
-        addLog(Status.INFO,"Clicked Customer Name on Sign Form");
+        addLog(Status.INFO,"Clicked Customer Tab on Sign Form");
 
     }
 
     public void enterCustomerName(String customerName) throws Exception {
         waitFor(2000);
-        WebElement NameSign= driver.findElement(By.xpath(cust.getProperty("NameSign")));
-        waitForElement(NameSign);
+        WebElement nameSign= driver.findElement(By.xpath(cust.getProperty("NameOnSignature")));
+        waitForElement(nameSign);
         waitFor(2000);
-        sendKeys(NameSign,customerName, ElementsName.deviceName);
+        sendKeys(nameSign,customerName, ElementsName.Customer_Name_Signature);
         addLog(Status.INFO,"Entered Customer Name on Sign Form");
         waitFor(2000);
     }
 
     public void clickYardName() throws Exception {
         waitFor(2000);
-        WebElement YardOption= driver.findElement(By.xpath(cust.getProperty("yardOption")));
-        waitForElement(YardOption);
+        WebElement yardTab= driver.findElement(By.xpath(cust.getProperty("yardTab")));
+        waitForElement(yardTab);
         waitFor(2000);
-        clickOn(YardOption,ElementsName.deviceName);
+        clickOn(yardTab,ElementsName.Yard_Tab);
         addLog(Status.INFO,"Clicked Yard Name on Sign Form");
 
     }
     public void enterYardName(String yardName) throws Exception {
         waitFor(2000);
-        WebElement NameSign= driver.findElement(By.xpath(cust.getProperty("NameSign")));
-        waitForElement(NameSign);
+        WebElement nameSign= driver.findElement(By.xpath(cust.getProperty("NameOnSignature")));
+        waitForElement(nameSign);
         waitFor(2000);
-        sendKeys(NameSign,yardName, ElementsName.deviceName);
+        sendKeys(nameSign,yardName, ElementsName.Yard_Name_Signature);
         addLog(Status.INFO,"Entered Yard Name on Sign Form");
         waitFor(2000);
     }
@@ -99,7 +115,7 @@ public class DefaultFormScreen extends BaseScreen{
         waitFor(5000);
         WebElement signatureSubmitButton= driver.findElement(By.xpath(cust.getProperty("signatureSubmitButton")));
         waitForElement(signatureSubmitButton);
-        clickOn(signatureSubmitButton,ElementsName.deviceName);
+        clickOn(signatureSubmitButton,ElementsName.Signature_Submit_Button);
         addLog(Status.INFO,"Clicked on Signature Submit button");
         waitFor(10000);
     }
@@ -108,8 +124,8 @@ public class DefaultFormScreen extends BaseScreen{
         waitFor(5000);
         WebElement yesButtonOfServiceOrder= driver.findElement(By.xpath(cust.getProperty("yesButtonOfServiceOrder")));
         waitForElement(yesButtonOfServiceOrder);
-        clickOn(yesButtonOfServiceOrder,ElementsName.deviceName);
-        addLog(Status.INFO,"Clicked on yes Button of ServiceOrder");
+        clickOn(yesButtonOfServiceOrder,ElementsName.Yes_Button_Service_Order);
+        addLog(Status.INFO,"Clicked on Yes Button of ServiceOrder");
         waitFor(10000);
     }
 
@@ -126,7 +142,7 @@ public class DefaultFormScreen extends BaseScreen{
         WebElement activityOkButton = driver.findElement(By.id(cust.getProperty("activityOkButton")));
         waitForElement(activityOkButton);
         waitFor(3000);
-        clickOn(activityOkButton, ElementsName.deviceName);
+        clickOn(activityOkButton, ElementsName.Activity_Okay_Button);
         waitFor(8000);
         addLog(Status.INFO,"Clicked on Activity Okay button");
     }

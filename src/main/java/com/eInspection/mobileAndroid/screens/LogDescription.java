@@ -16,6 +16,20 @@ public class LogDescription {
         public final String APP_VERSION_FAILED = "Failed to verify application version";
     }
 
+    public class CheckinActivityTestLogs {
+        public final String VERIFY_CHECKIN_ACTIVITY_TEST_START = "Verify Checkin Activity Test started";
+        public final String ACTIVITY_FORM_SUCCESSFUL = "Activity form submitted successfully";
+        public final String ACTIVITY_FORM_FAILED = "Failed to submit activity";
+        public final String ACTIVITY_DOCUMENT_SUCCESSFUL = "Activity document is displayed successfully";
+        public final String ACTIVITY_DOCUMENT_FAILED = "Failed to display activity document";
+    }
 
+    public class CheckOutActivityTestLogs {
+        public final String VERIFY_CHECKOUT_ACTIVITY_TEST_START = "Verify CheckOut Activity Test started";
+    }
+
+    public class InspectionActivityTestLogs {
+        public final String VERIFY_INSPECTION_ACTIVITY_TEST_START = "Verify Inspection Activity Test started";
+    }
 
 }

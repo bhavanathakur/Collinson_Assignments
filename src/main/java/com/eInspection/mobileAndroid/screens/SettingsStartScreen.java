@@ -36,11 +36,15 @@ CustomerConfiguration customerConfiguration;
     }
 
     public void clickPopupYesBtn() throws Exception {
+        try{
         WebElement popupYesBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/btnYes"));
         waitForElement(popupYesBtn);
         clickOn(popupYesBtn,ElementsName.Popup_Yes_Btn);
         waitFor(5000);
-        addLog(Status.INFO,"Clicked Popup Yes Button");
+        addLog(Status.INFO,"Clicked Popup Yes Button");}
+        catch (Exception e){
+            addLog(Status.INFO,"Popup Yes Button is not displayed");
+        }
     }
 
     public void clickPopupNoBtn() throws Exception {

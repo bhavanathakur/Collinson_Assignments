@@ -2,12 +2,15 @@ package com.eInspection.mobileAndroid.Test;
 
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
+import com.eInspection.mobileAndroid.utils.ExtentReportListener;
+import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
-
+@Listeners(ExtentReportListener.class)
 public class CreateRegenerateSOTest extends BaseScreen {
 
     SettingsStartScreen settingsStartScreen;
@@ -49,7 +52,7 @@ public class CreateRegenerateSOTest extends BaseScreen {
         searchResultScreen = new SearchResultScreen();
     }
 
-    @Test(priority = 0, description = "TC11:-Verify Create Regenerate Service order Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC11:-Verify Create Regenerate Service order Test")
     public void verifyCreateRegenerateServiceOrderTest() throws Exception {
         addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -102,14 +105,10 @@ public class CreateRegenerateSOTest extends BaseScreen {
         equipmentHistoryScreen.clickRegenerateSOOption();
         waitFor(5000);
         Assert.assertTrue(equipmentHistoryScreen.isRegenerateServiceOrderSuccessMessageDisplayed(),"Success Regenerate service order message is displayed");
-
     }
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         driver.quit();
         appiumService.stop();
     }
-
-
-
 }

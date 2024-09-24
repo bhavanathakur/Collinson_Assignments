@@ -4,6 +4,7 @@ import com.eInspection.mobileAndroid.screens.BaseScreen;
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
+import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import io.appium.java_client.android.nativekey.AndroidKey;
 import io.appium.java_client.android.nativekey.KeyEvent;
 import org.testng.Assert;
@@ -28,6 +29,7 @@ public class CheckinActivityTest extends BaseScreen {
     DefaultFormScreen defaultFormScreen;
     LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
     LogDescription.LoginTestLogs loginTestLogs;
+    LogDescription.CheckinActivityTestLogs checkinActivityTestLogs;
     CheckinSelectFormScreen checkinSelectFormScreen;
     AttachMediaScreen attachMediaScreen;
     EquipmentHistoryScreen equipmentHistoryScreen;
@@ -50,6 +52,7 @@ public class CheckinActivityTest extends BaseScreen {
         equipmentDetailScreen = new EquipmentDetailScreen();
         actionScreen = new ActionScreen();
         addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
+        checkinActivityTestLogs = new LogDescription().new CheckinActivityTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
         defaultFormScreen = new DefaultFormScreen();
         checkinSelectFormScreen = new CheckinSelectFormScreen();
@@ -58,10 +61,10 @@ public class CheckinActivityTest extends BaseScreen {
         searchResultScreen = new SearchResultScreen();
     }
 
-//retryAnalyzer = RetryAnalyzer.class,
-    @Test(priority = 0, description = "TC07:-Verify Checkin Activity Test")
+
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC07:-Verify Checkin Activity Test")
     public void verifyCheckinActivityTest() throws Exception {
-        addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_TEST_START);
+        addLog(Status.INFO, checkinActivityTestLogs.VERIFY_CHECKIN_ACTIVITY_TEST_START);
         customerConfiguration.setSerialNumber();
         customerConfiguration.setCustomerUnitNumber();
 
@@ -69,18 +72,18 @@ public class CheckinActivityTest extends BaseScreen {
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
         waitFor(8000);
-        //assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
+        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
         waitFor(10000);
 
-        //CheckinActivity
+
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         equipmentDetailScreen.clickActionButton();
         actionScreen.clickCheckinTab();
-        checkinSelectFormScreen.clickCheckinTab();
+
         waitFor(2000);
-        checkinSelectFormScreen.searchCheckinDefaultForm("Checkin_Default");
+        checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
         checkinSelectFormScreen.clickCheckinDefaultForm();
         checkinSelectFormScreen.clickStartNewDialog();
         waitFor(2000);
@@ -99,25 +102,12 @@ public class CheckinActivityTest extends BaseScreen {
         driver.pressKey(new KeyEvent(AndroidKey.BACK));
         waitFor(3000);
         defaultFormScreen.clickSignatureTab();
-
-        defaultFormScreen.performSign();
-        defaultFormScreen.enterDriverName("DriverName");
-        defaultFormScreen.performSign();
-        defaultFormScreen.clickCustomerName();
-        defaultFormScreen.performSign();
-        defaultFormScreen.enterCustomerName("CustomerName");
-        defaultFormScreen.performSign();
-        defaultFormScreen.clickYardName();
-        defaultFormScreen.performSign();
-        defaultFormScreen.enterYardName("YardName");
-        defaultFormScreen.performSign();
-        defaultFormScreen.clickSubmitSignatureButton();
-        waitFor(8000);
-        Assert.assertEquals(defaultFormScreen.getActivitySuccessPopUp(),"Activity form submitted!");
+        defaultFormScreen.performActivitySignature();
+        assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
         waitFor(8000);
         defaultFormScreen.clickOkButton();
         Thread.sleep(7000);
-        Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(),"Equipment History");
+        Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(),prop.getProperty("equipment_history"));
         equipmentHistoryScreen.clickFirstRecordMenu();
         Thread.sleep(40000);
         driver.pressKey(new KeyEvent(AndroidKey.BACK));
@@ -126,7 +116,7 @@ public class CheckinActivityTest extends BaseScreen {
         Thread.sleep(20000);
         equipmentHistoryScreen.clickDownloadPdf();
         waitFor(7000);
-        Assert.assertTrue(equipmentHistoryScreen.getPdfDocTitle(),"Pdf Document is opened");
+        assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
     }
 
     @AfterMethod(alwaysRun = true)

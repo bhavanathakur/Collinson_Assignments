@@ -80,7 +80,7 @@ public class InspectionScreen extends BaseScreen {
 
     public void enterDriverName(String driverName) throws Exception {
         waitFor(5000);
-        WebElement NameSign= driver.findElement(By.xpath(cust.getProperty("NameSign")));
+        WebElement NameSign= driver.findElement(By.xpath(cust.getProperty("NameOnSignature")));
         waitForElement(NameSign);
         waitFor(5000);
         sendKeys(NameSign,driverName, ElementsName.deviceName);
@@ -90,7 +90,7 @@ public class InspectionScreen extends BaseScreen {
 
     public void clickCustomerName() throws Exception {
         waitFor(5000);
-        WebElement customerOption_Sign= driver.findElement(By.xpath(cust.getProperty("customerOption_Sign")));
+        WebElement customerOption_Sign= driver.findElement(By.xpath(cust.getProperty("customerNameSign")));
         waitForElement(customerOption_Sign);
         clickOn(customerOption_Sign,ElementsName.CustomerNameSign);
         waitFor(5000);
@@ -100,7 +100,7 @@ public class InspectionScreen extends BaseScreen {
 
     public void enterCustomerName(String customerName) throws Exception {
         waitFor(5000);
-        WebElement NameSign= driver.findElement(By.xpath(cust.getProperty("NameSign")));
+        WebElement NameSign= driver.findElement(By.xpath(cust.getProperty("NameOnSignature")));
         waitForElement(NameSign);
         waitFor(5000);
         sendKeys(NameSign,customerName, ElementsName.customerName);
@@ -110,7 +110,7 @@ public class InspectionScreen extends BaseScreen {
 
     public void clickYardName() throws Exception {
         waitFor(5000);
-        WebElement YardOption= driver.findElement(By.xpath(cust.getProperty("yardOption")));
+        WebElement YardOption= driver.findElement(By.xpath(cust.getProperty("yardTab")));
         waitForElement(YardOption);
         waitFor(5000);
         clickOn(YardOption,ElementsName.YardNameSign);
@@ -119,7 +119,7 @@ public class InspectionScreen extends BaseScreen {
     }
     public void enterYardName(String yardName) throws Exception {
         waitFor(5000);
-        WebElement NameSign= driver.findElement(By.xpath(cust.getProperty("NameSign")));
+        WebElement NameSign= driver.findElement(By.xpath(cust.getProperty("NameOnSignature")));
         waitForElement(NameSign);
         waitFor(5000);
         sendKeys(NameSign,yardName, ElementsName.YardName);
@@ -138,7 +138,7 @@ public class InspectionScreen extends BaseScreen {
         waitFor(5000);
         WebElement signatureSubmitButton= driver.findElement(By.xpath(cust.getProperty("signatureSubmitButton")));
         waitForElement(signatureSubmitButton);
-        clickOn(signatureSubmitButton,ElementsName.SubmitSignatureName);
+        clickOn(signatureSubmitButton,ElementsName.Submit_Signature_Name);
         addLog(Status.INFO,"Clicked on Signature Submit button");
         waitFor(10000);
     }
