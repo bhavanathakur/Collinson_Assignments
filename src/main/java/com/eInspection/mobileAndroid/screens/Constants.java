@@ -7,8 +7,6 @@ public class Constants extends BaseScreen {
         public static final String OUTPUT_FOLDER = "./Reports/";
     public static final String ConfigFile_Path = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "java" + File.separator + "com" + File.separator + "eInspection" + File.separator + "mobileAndroid" + File.separator + "config" + File.separator + "config.properties";
     public static final String Customer_Path = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "java" + File.separator + "com" + File.separator + "eInspection" + File.separator + "mobileAndroid" + File.separator + "config" + File.separator + "proxima.properties";
-    public static final String Client_Path = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "java" + File.separator + "com" + File.separator + "eInspection" + File.separator + "mobileAndroid" + File.separator + "config"+ File.separator + "client.properties";
-    public static final String Mobiuso_Path = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "java" + File.separator + "com" + File.separator + "eInspection" + File.separator + "mobileAndroid" + File.separator + "config"+ File.separator + "mobiuso.properties";
 
     //public static final String Apk_Path = "D:\\eInspectionPlus.apk";
     public static final String Apk_Path =  "C:" + File.separator + "Automation" + File.separator + "eInspectionAndroidApk" + File.separator + "eInspectionPlus.apk";
@@ -29,6 +27,4 @@ public class Constants extends BaseScreen {
 //    public static String Login_USERNAME = "spangale";
 //    public static String Login_PASSWORD = "NrCyM653875$%+!";
 
-
-    //test
 }
