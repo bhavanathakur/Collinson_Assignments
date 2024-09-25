@@ -15,16 +15,19 @@ public class LogDescription {
         public final String APP_VERSION_SUCCESS = "Successfully verified application version";
         public final String APP_VERSION_FAILED = "Failed to verify application version";
 
-
     }
 
     public class CycleCountScreenLogs {
-
         public final String CYCLE_COUNT_SUCCESS_MESSAGE = "Item counted successfully";
         public final String CYCLE_COUNT_FAIL_MESSAGE = "Item counted failed";
         public final String CYCLE_COUNT_SUCCESS_MESSAGE_MULTI = "Items submitted successfully";
         public final String CYCLE_COUNT_FAIL_MESSAGE_MULTI = "Item submission failed";
 
+    }
+
+    public class BarcodeScanLogs {
+        public final String BARCODE_SCAN_SUCCESS_MESSAGE = "Barcode number matches with expected value.";
+        public final String BARCODE_SCAN_FAIL_MESSAGE = "Barcode number does not match with expected value.";
 
     }
 

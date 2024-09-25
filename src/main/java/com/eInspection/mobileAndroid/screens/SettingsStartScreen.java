@@ -73,7 +73,7 @@ public class SettingsStartScreen extends BaseScreen {
         enterTenantCode(customerConfiguration.getTenant_code());
         waitFor(3000);
         clickSaveBtn();
-        waitFor(3000);
+        waitFor(6000);
         clickPopupYesBtn();
         waitFor(4000);
     }

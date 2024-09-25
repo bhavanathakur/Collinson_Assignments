@@ -12,13 +12,14 @@ public class CustomerConfiguration extends BaseScreen {
     static String ad_login_password;
     static String version;
     static ExcelReader reader;
-    public String abc;
     static String serialNumber;
     static String customerUnitNumber;
     static String customerNameEquipment;
     static String modelName;
     static String modelOption;
     static String lineOfBusiness;
+    static String barcodeNumber;
+    public String abc;
 
 
     public CustomerConfiguration() {
@@ -88,5 +89,10 @@ public class CustomerConfiguration extends BaseScreen {
     public String getLineOfBusiness() {
         this.lineOfBusiness = reader.getCellData(customerName, "line_of_business*", 2);
         return lineOfBusiness;
+    }
+
+    public String getBarcodeNumber() {
+        this.barcodeNumber = reader.getCellData(customerName, "barcode_number*", 2);
+        return barcodeNumber;
     }
 }

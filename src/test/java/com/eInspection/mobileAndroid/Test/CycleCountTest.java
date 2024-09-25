@@ -9,7 +9,7 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
-@Listeners(ExtentReportListener.class)
+//@Listeners(ExtentReportListener.class)
 public class CycleCountTest extends BaseScreen {
 
     SettingsStartScreen settingsStartScreen;
@@ -49,8 +49,8 @@ public class CycleCountTest extends BaseScreen {
 
     }
 
-
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC03:-Verify cycle count single scan test")
+    //    retryAnalyzer = RetryAnalyzer.class,
+    @Test(priority = 0, description = "TC03:-Verify cycle count single scan test")
     public void verifySingleCycleCount() throws Exception {
 
         //Login
@@ -76,7 +76,6 @@ public class CycleCountTest extends BaseScreen {
 
     @Test(priority = 0, description = "TC03:-Verify cycle count multiple scan test")
     public void verifyMultipleCycleCount() throws Exception {
-
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
@@ -85,7 +84,6 @@ public class CycleCountTest extends BaseScreen {
         waitFor(4000);
         hamburgerMenuScreen.clickCycleCountTab();
         waitFor(2000);
-
         cycleCountScreen.clickMultipleScanTab();
         waitFor(4000);
         cycleCountScreen.enterSerialNoMultiTextbox("1234");

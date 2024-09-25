@@ -1,16 +1,13 @@
 package com.eInspection.mobileAndroid.Test;
 
 import com.eInspection.mobileAndroid.screens.*;
-import com.eInspection.mobileAndroid.utils.ExtentReportListener;
-import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
 //@Listeners(ExtentReportListener.class)
-public class CycleCountTest extends BaseScreen {
+public class BarcodeScanTest extends BaseScreen {
 
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
@@ -18,16 +15,15 @@ public class CycleCountTest extends BaseScreen {
     CustomerConfiguration customerConfiguration;
     HomeScreen homeScreen;
     HamburgerMenuScreen hamburgerMenuScreen;
-    CycleCountScreen cycleCountScreen;
-    CycleCountDetailsScreen cycleCountDetailsScreen;
-
-    ScanSummaryScreen scanSummaryScreen;
+    ScanBarcodeScreen scanBarcodeScreen;
+    SearchResultScreen searchResultScreen;
 
     LogDescription.LoginTestLogs loginTestLogs;
 
     LogDescription.CycleCountScreenLogs cycleCountScreenLogs;
+    LogDescription.BarcodeScanLogs barcodeScanLogs;
 
-    public CycleCountTest() {
+    public BarcodeScanTest() {
         super();
     }
 
@@ -40,75 +36,35 @@ public class CycleCountTest extends BaseScreen {
         softAssert = new SoftAssert();
         homeScreen = new HomeScreen();
         hamburgerMenuScreen = new HamburgerMenuScreen();
-        cycleCountScreen = new CycleCountScreen();
-        cycleCountDetailsScreen = new CycleCountDetailsScreen();
-        scanSummaryScreen = new ScanSummaryScreen();
+        scanBarcodeScreen = new ScanBarcodeScreen();
+        searchResultScreen = new SearchResultScreen();
 
         cycleCountScreenLogs = new LogDescription().new CycleCountScreenLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
+        barcodeScanLogs = new LogDescription().new BarcodeScanLogs();
 
     }
 
     //    retryAnalyzer = RetryAnalyzer.class,
-    @Test(priority = 0, description = "TC03:-Verify cycle count single scan test")
-    public void verifySingleCycleCount() throws Exception {
+    @Test(priority = 0, description = "TC06:-Verify barcode scan test")
+    public void verifyBarcodeScanTest() throws Exception {
 
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
         waitFor(7000);
-        homeScreen.clickHamburgerMenu();
-        waitFor(4000);
-        hamburgerMenuScreen.clickCycleCountTab();
-        waitFor(2000);
 
-        cycleCountScreen.clickSingleScanTab();
-        waitFor(2000);
-        cycleCountScreen.enterSerialNumber("1234");
-        waitFor(2000);
-        cycleCountScreen.clickGoBtn();
-        waitFor(6000);
-        cycleCountDetailsScreen.clickFirstRecord();
-        waitFor(1000);
-        assertion(cycleCountScreen.getToastSuccessMessage(), "Item counted successfully!", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE);
+        homeScreen.clickBarcodeScan();
+        waitFor(4000);
+        scanBarcodeScreen.enterBarcodeNumber(customerConfiguration.getBarcodeNumber());
+        waitFor(4000);
+        scanBarcodeScreen.clickGoBtn();
+        waitFor(8000);
+        System.out.println(searchResultScreen.getBarcodeNumber(customerConfiguration.getBarcodeNumber()));
+        assertion(searchResultScreen.getBarcodeNumber(customerConfiguration.getBarcodeNumber()), " BR001", barcodeScanLogs.BARCODE_SCAN_SUCCESS_MESSAGE, barcodeScanLogs.BARCODE_SCAN_FAIL_MESSAGE);
 
     }
 
-    @Test(priority = 0, description = "TC03:-Verify cycle count multiple scan test")
-    public void verifyMultipleCycleCount() throws Exception {
-        //Login
-        settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-        waitFor(7000);
-        homeScreen.clickHamburgerMenu();
-        waitFor(4000);
-        hamburgerMenuScreen.clickCycleCountTab();
-        waitFor(2000);
-        cycleCountScreen.clickMultipleScanTab();
-        waitFor(4000);
-        cycleCountScreen.enterSerialNoMultiTextbox("1234");
-        waitFor(2000);
-        cycleCountScreen.clickGoBtn();
-        waitFor(6000);
-        cycleCountDetailsScreen.clickFirstRecord();
-        waitFor(1000);
-        assertion(cycleCountScreen.getToastSuccessMessage(), "Item counted successfully!", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE);
-        waitFor(2000);
-        cycleCountScreen.enterSerialNoMultiTextbox("1505");
-        waitFor(2000);
-        cycleCountScreen.clickGoBtn();
-        waitFor(6000);
-        cycleCountDetailsScreen.clickFirstRecord();
-        waitFor(1000);
-        assertion(cycleCountScreen.getToastSuccessMessage(), "Item counted successfully!", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE);
-        waitFor(2000);
-        cycleCountScreen.clickFinishScanBtn();
-        waitFor(4000);
-        scanSummaryScreen.clickSubmitScanBtn();
-        waitFor(1000);
-        assertion(scanSummaryScreen.getToastSuccessMessage(), "2 Items submitted successfully.", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE_MULTI, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE_MULTI);
-        waitFor(5000);
-    }
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {

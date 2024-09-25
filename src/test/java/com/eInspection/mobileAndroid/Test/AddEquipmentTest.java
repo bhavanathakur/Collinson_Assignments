@@ -11,8 +11,6 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
-import java.nio.channels.Channels;
-
 @Listeners(ExtentReportListener.class)
 public class AddEquipmentTest extends BaseScreen {
 
@@ -23,6 +21,7 @@ public class AddEquipmentTest extends BaseScreen {
     HomeScreen homeScreen;
     HamburgerMenuScreen hamburgerMenuScreen;
     AddEquipmentScreen addEquipmentScreen;
+    SearchResultScreen searchResultScreen;
     LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
     LogDescription.LoginTestLogs loginTestLogs;
 
@@ -40,12 +39,13 @@ public class AddEquipmentTest extends BaseScreen {
         homeScreen = new HomeScreen();
         hamburgerMenuScreen = new HamburgerMenuScreen();
         addEquipmentScreen = new AddEquipmentScreen();
+        searchResultScreen = new SearchResultScreen();
         addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
     }
 
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC02:-Verify Add new Equipment Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC02:-Verify Add new Equipment Test")
     public void verifyAddEquipmentTest() throws Exception {
         addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -76,7 +76,7 @@ public class AddEquipmentTest extends BaseScreen {
 
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 1, description = "TC03:-Verify add new equipment with random serial number test started")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC03:-Verify add new equipment with random serial number test started")
     public void verifyAddEquipmentWithRandomSerialNumberTest() throws Exception {
         addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_RANDOM_SERIAL_NUMBER_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -93,10 +93,10 @@ public class AddEquipmentTest extends BaseScreen {
 
         //Add new equipment
         homeScreen.clickSerialSearch();
-        homeScreen.enterSearchText(customerConfiguration.getSerialNumber());
-        Assert.assertTrue(homeScreen.isSerialNumberUnavailable(), "The entered serial number is already registered");
+        searchResultScreen.enterSearchText(customerConfiguration.getSerialNumber());
+        Assert.assertTrue(searchResultScreen.isSerialNumberUnavailable(), "The entered serial number is already registered");
         waitFor(6000);
-        homeScreen.addEquipmentWithSerialNumber();
+        searchResultScreen.selectAddEquipmentRadioButton();
         addEquipmentScreen.enterCustomerName(customerConfiguration.getCustomerNameEquipment());
         addEquipmentScreen.enterModelName(customerConfiguration.getModelName(), customerConfiguration.getModelOption());
         addEquipmentScreen.enterCustomerUnit(customerConfiguration.getCustomerUnitNumber());

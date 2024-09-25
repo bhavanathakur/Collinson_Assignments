@@ -5,10 +5,10 @@ import com.aventstack.extentreports.Status;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-public class SearchResultsScreen extends BaseScreen {
+public class SearchResultScreen extends BaseScreen {
 
 
-    public SearchResultsScreen() {
+    public SearchResultScreen() {
         super();
     }
 
@@ -42,7 +42,7 @@ public class SearchResultsScreen extends BaseScreen {
         return searchResult.isDisplayed();
     }
 
-    public void addEquipmentWithSerialNumber() throws Exception {
+    public void selectAddEquipmentRadioButton() throws Exception {
         WebElement addNewEquipmentRadioButton = driver.findElement(By.id(cust.getProperty("addNewEquipmentRadioButton")));
         waitForElement(addNewEquipmentRadioButton);
         clickOn(addNewEquipmentRadioButton, ElementsName.Add_New_Equipment_Radio_Button);
@@ -50,10 +50,38 @@ public class SearchResultsScreen extends BaseScreen {
         waitFor(4000);
     }
 
-    public void selectFirstEntry() {
+    public void enterUnitSearchText(String unitSearchText) throws Exception {
+        WebElement unitSearch = driver.findElement(By.id(cust.getProperty("search")));
+        waitForElement(unitSearch);
+        clickOn(unitSearch, ElementsName.Unit_Search_Text);
+        sendKeys(unitSearch, unitSearchText, ElementsName.Unit_Search_Text);
+        addLog(Status.INFO, "Entered Unit Search Text");
+        waitFor(4000);
+    }
 
+    public void clickSearchedUnitNumber(String searchedUnit) throws Exception {
+        String xpathTemplate = cust.getProperty("searchedUnitNumber");
+        WebElement searchedUnitNumber = driver.findElement(By.xpath(String.format(xpathTemplate, searchedUnit)));
+        waitForElement(searchedUnitNumber);
+        clickOn(searchedUnitNumber, ElementsName.Searched_Unit_Number);
+        waitFor(4000);
+    }
+
+    public String getBarcodeNumber(String barcode) {
+        String xpathTemplate = cust.getProperty("barcodeNumber");
+        WebElement barcodeNumber = driver.findElement(By.xpath(String.format(xpathTemplate, barcode)));
+        String barcodeArr[] = barcodeNumber.getText().split(":");
+        System.out.println(barcodeArr);
+        return barcodeArr[1];
+//        return barcodeNumber.getText();
 
     }
 
+    public void clickFirstEntry() {
+        WebElement firstEntry = driver.findElement(By.xpath(prop.getProperty("android.widget.LinearLayout[1]")));
+        firstEntry.click();
+
+
+    }
 
 }

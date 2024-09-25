@@ -46,7 +46,11 @@ public class ElementsName extends BaseScreen {
     public static String Search = "Search on Home Screen";
     public static String Add_New_Equipment_Radio_Button = "Add New Equipment Radio Button on Home Screen";
     public static String Barcode_Scan_tab = "Barcode scan Tab on Home Screen";
+    public static String Unit_Search_Tab = "Unit Search Tab on Home Screen";
     public static String Customer_Name_tab = "Customer name Tab on Home Screen";
+    public static String Searched_Unit_Number = "Searched Unit Number on Search Result Screen";
+    public static String Unit_Search_Text = "Unit Search Text on Search Result Screen";
+
 
 //    Cycle Count Screen
 
@@ -69,5 +73,12 @@ public class ElementsName extends BaseScreen {
     public static String Clear_all_btn = "Clear all button on Scan summary screen";
     public static String Submit_scan_Hamburger_Menu = "Hamburger menu on Submit scan screen";
     public static String Submit_scan_back_btn = "Back Btn on Submit scan screen";
+
+    //     Barcode Scan Screen
+    public static String Barcode_scan_Hamburger_Menu = "Hamburger menu on Scan Barcode screen";
+    public static String Barcode_scan_back_btn = "Back Btn on Scan Barcode screen";
+    public static String Barcode_scan_go_btn = "Go button on Scan Barcode screen";
+    public static String Barcode_scan_textbox = "Enter Barcode textbox on  Scan Barcode screen";
+
 
 }

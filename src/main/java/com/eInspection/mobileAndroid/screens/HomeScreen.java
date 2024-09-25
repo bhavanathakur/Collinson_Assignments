@@ -30,6 +30,14 @@ public class HomeScreen extends BaseScreen {
         waitFor(2000);
     }
 
+    public void clickUnitSearch() throws Exception {
+        WebElement unitSearchTab = driver.findElement(By.xpath(cust.getProperty("unitSearchTab")));
+        waitForElement(unitSearchTab);
+        clickOn(unitSearchTab, ElementsName.Unit_Search_Tab);
+        addLog(Status.INFO, "Clicked Unit Search tab");
+        waitFor(2000);
+    }
+
     public void clickBarcodeScan() throws Exception {
         WebElement barcodeScan = driver.findElement(By.xpath(cust.getProperty("barcodeScan")));
         waitForElement(barcodeScan);
@@ -38,13 +46,13 @@ public class HomeScreen extends BaseScreen {
         waitFor(2000);
     }
 
-    public void clickCustomerSearch() throws Exception {
-        WebElement customerSearch = driver.findElement(By.xpath(cust.getProperty("customerSearch")));
-        waitForElement(customerSearch);
-        clickOn(customerSearch, ElementsName.Customer_Name_tab);
-        addLog(Status.INFO, "Clicked Customer name search tab");
-        waitFor(2000);
-    }
+//    public void clickCustomerSearch() throws Exception {
+//        WebElement customerSearch = driver.findElement(By.xpath(cust.getProperty("customerSearch")));
+//        waitForElement(customerSearch);
+//        clickOn(customerSearch, ElementsName.Customer_Name_tab);
+//        addLog(Status.INFO, "Clicked Customer name search tab");
+//        waitFor(2000);
+//    }
 
     public void clickHamburgerMenu() throws Exception {
         WebElement hamburgerMenu = driver.findElement(By.id(cust.getProperty("hamburgerMenu")));
@@ -54,27 +62,5 @@ public class HomeScreen extends BaseScreen {
         waitFor(2000);
     }
 
-    public void enterSearchText(String searchText) throws Exception {
-        WebElement search = driver.findElement(By.id(cust.getProperty("search")));
-        waitForElement(search);
-        clickOn(search, ElementsName.Search);
-        sendKeys(search, searchText, ElementsName.Search);
-        addLog(Status.INFO, "Entered Search Text");
-        waitFor(4000);
-    }
-
-    public Boolean isSerialNumberUnavailable() throws Exception {
-        WebElement searchResult = driver.findElement(By.xpath(cust.getProperty("searchResult")));
-        waitForElement(searchResult);
-        return searchResult.isDisplayed();
-    }
-
-    public void addEquipmentWithSerialNumber() throws Exception {
-        WebElement addNewEquipmentRadioButton = driver.findElement(By.id(cust.getProperty("addNewEquipmentRadioButton")));
-        waitForElement(addNewEquipmentRadioButton);
-        clickOn(addNewEquipmentRadioButton, ElementsName.Add_New_Equipment_Radio_Button);
-        addLog(Status.INFO, "Clicked add New Equipment Radio Button");
-        waitFor(4000);
-    }
 
 }

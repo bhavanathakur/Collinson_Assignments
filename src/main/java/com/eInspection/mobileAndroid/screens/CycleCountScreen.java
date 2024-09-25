@@ -36,16 +36,18 @@ public class CycleCountScreen extends BaseScreen {
     public void enterSerialNumber(String serial_number) throws Exception {
         WebElement serialNumberTextBox = driver.findElement(By.id(cust.getProperty("serialNumberTextBox")));
         waitForElement(serialNumberTextBox);
-        sendKeys(serialNumberTextBox, serial_number, ElementsName.Serial_number_textbox);
         clickOn(serialNumberTextBox, ElementsName.Serial_number_textbox);
+        sendKeys(serialNumberTextBox, serial_number, ElementsName.Serial_number_textbox);
+        waitFor(1000);
         addLog(Status.INFO, "Serial number entered");
     }
 
     public void enterSerialNoMultiTextbox(String serial_number) throws Exception {
         WebElement serialNumberMultiTextBox = driver.findElement(By.id(cust.getProperty("serialNumberMultiTextBox")));
         waitForElement(serialNumberMultiTextBox);
-        sendKeys(serialNumberMultiTextBox, serial_number, ElementsName.Serial_number_multiple_textbox);
         clickOn(serialNumberMultiTextBox, ElementsName.Serial_number_multiple_textbox);
+        sendKeys(serialNumberMultiTextBox, serial_number, ElementsName.Serial_number_multiple_textbox);
+        waitFor(1000);
         addLog(Status.INFO, "Serial number entered");
     }
 
