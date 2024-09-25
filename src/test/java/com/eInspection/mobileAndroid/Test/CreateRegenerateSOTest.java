@@ -29,6 +29,7 @@ public class CreateRegenerateSOTest extends BaseScreen {
     LogDescription.LoginTestLogs loginTestLogs;
     LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
     SearchResultScreen searchResultScreen;
+    DefaultFormScreen defaultFormScreen;
 
     public CreateRegenerateSOTest(){
         super();
@@ -50,6 +51,7 @@ public class CreateRegenerateSOTest extends BaseScreen {
         addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
         searchResultScreen = new SearchResultScreen();
+        defaultFormScreen = new DefaultFormScreen();
     }
 
     @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC11:-Verify Create Regenerate Service order Test")
@@ -82,19 +84,20 @@ public class CreateRegenerateSOTest extends BaseScreen {
         inspectionScreen.clickSubmitButton();
         inspectionScreen.clickOkButton();
         waitFor(5000);
-        inspectionScreen.performSign();
-        inspectionScreen.enterDriverName(customerConfiguration.getDriverName());
-        inspectionScreen.performSign();
-        inspectionScreen.clickCustomerName();
-        inspectionScreen.performSign();
-        inspectionScreen.enterCustomerName(customerConfiguration.getCustomerName());
-        inspectionScreen.performSign();
-        inspectionScreen.clickYardName();
-        inspectionScreen.performSign();
-        inspectionScreen.enterYardName("YardName");
-        inspectionScreen.performSign();
-        waitFor(5000);
-        inspectionScreen.clickSubmitSignatureButton();
+        defaultFormScreen.performActivitySignature();
+//        inspectionScreen.performSign();
+//        inspectionScreen.enterDriverName(customerConfiguration.getDriverName());
+//        inspectionScreen.performSign();
+//        inspectionScreen.clickCustomerName();
+//        inspectionScreen.performSign();
+//        inspectionScreen.enterCustomerName(customerConfiguration.getCustomerName());
+//        inspectionScreen.performSign();
+//        inspectionScreen.clickYardName();
+//        inspectionScreen.performSign();
+//        inspectionScreen.enterYardName(customerConfiguration.getYardName());
+//        inspectionScreen.performSign();
+//        waitFor(5000);
+//        inspectionScreen.clickSubmitSignatureButton();
         waitFor(5000);
         inspectionScreen.clickNoButtonForServiceOrder();
         waitFor(5000);

@@ -106,7 +106,7 @@ public class CheckinActivityTest extends BaseScreen {
         assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
         waitFor(8000);
         defaultFormScreen.clickOkButton();
-        Thread.sleep(7000);
+        Thread.sleep(8000);
         Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(),prop.getProperty("equipment_history"));
         equipmentHistoryScreen.clickFirstRecordMenu();
         Thread.sleep(40000);
