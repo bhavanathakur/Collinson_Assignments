@@ -1,12 +1,13 @@
 package com.eInspection.mobileAndroid.screens;
 
+
 import com.aventstack.extentreports.Status;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 
-public class SearchResultScreen extends BaseScreen{
+public class SearchResultScreen extends BaseScreen {
 
     public SearchResultScreen() {
         PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
@@ -15,38 +16,38 @@ public class SearchResultScreen extends BaseScreen{
 
     public void enterSearchText(String searchText) throws Exception {
         WebElement search = driver.findElement(By.id(cust.getProperty("search")));
-        waitForElement(search,ElementsName.Search);
-        clickOn(search,ElementsName.Search);
-        sendKeys(search,searchText,ElementsName.Search);
-        addLog(Status.INFO,"Entered Search Text");
+        waitForElement(search, ElementsName.Search);
+        clickOn(search, ElementsName.Search);
+        sendKeys(search, searchText, ElementsName.Search);
+        addLog(Status.INFO, "Entered Search Text");
         waitFor(4000);
     }
 
-    public Boolean isSerialNumberUnavailable() throws Exception{
+    public Boolean isSerialNumberUnavailable() throws Exception {
         WebElement searchResult = driver.findElement(By.xpath(cust.getProperty("searchResult")));
-        waitForElement(searchResult,ElementsName.Search_Result);
+        waitForElement(searchResult, ElementsName.Search_Result);
         return searchResult.isDisplayed();
     }
 
-    public void selectAddEquipmentRadioButton() throws Exception{
+    public void selectAddEquipmentRadioButton() throws Exception {
         WebElement addNewEquipmentRadioButton = driver.findElement(By.id(cust.getProperty("addNewEquipmentRadioButton")));
-        waitForElement(addNewEquipmentRadioButton,ElementsName.Add_New_Equipment_Radio_Button);
-        clickOn(addNewEquipmentRadioButton,ElementsName.Add_New_Equipment_Radio_Button);
-        addLog(Status.INFO,"Clicked add New Equipment Radio Button.");
+        waitForElement(addNewEquipmentRadioButton, ElementsName.Add_New_Equipment_Radio_Button);
+        clickOn(addNewEquipmentRadioButton, ElementsName.Add_New_Equipment_Radio_Button);
+        addLog(Status.INFO, "Clicked add New Equipment Radio Button.");
         waitFor(4000);
     }
 
 
     public void enterUnitSearchText(String unitSearchText) throws Exception {
         WebElement unitSearch = driver.findElement(By.id(cust.getProperty("search")));
-        waitForElement(unitSearch,ElementsName.Unit_Search_Text);
-        clickOn(unitSearch,ElementsName.Unit_Search_Text);
-        sendKeys(unitSearch,unitSearchText,ElementsName.Unit_Search_Text);
-        addLog(Status.INFO,"Entered Unit Search Text");
+        waitForElement(unitSearch, ElementsName.Unit_Search_Text);
+        clickOn(unitSearch, ElementsName.Unit_Search_Text);
+        sendKeys(unitSearch, unitSearchText, ElementsName.Unit_Search_Text);
+        addLog(Status.INFO, "Entered Unit Search Text");
         waitFor(4000);
     }
 
-    public void clickSearchedUnitNumber(String searchedUnit) throws Exception{
+    public void clickSearchedUnitNumber(String searchedUnit) throws Exception {
         String xpathTemplate = cust.getProperty("searchedUnitNumber");
         WebElement searchedUnitNumber = driver.findElement(By.xpath(String.format(xpathTemplate, searchedUnit)));
         waitForElement(searchedUnitNumber, ElementsName.Searched_Unit_Number);
@@ -55,8 +56,22 @@ public class SearchResultScreen extends BaseScreen{
     }
 
 
+    public String getBarcodeNumber(String barcode) {
+        String xpathTemplate = cust.getProperty("barcodeNumber");
+        WebElement barcodeNumber = driver.findElement(By.xpath(String.format(xpathTemplate, barcode)));
+        String barcodeArr[] = barcodeNumber.getText().split(":");
+        System.out.println(barcodeArr);
+        return barcodeArr[1];
+//        return barcodeNumber.getText();
+
+    }
+
+    public void clickFirstEntry() {
+        WebElement firstEntry = driver.findElement(By.xpath(prop.getProperty("android.widget.LinearLayout[1]")));
+        firstEntry.click();
 
 
+    }
 
 
 }

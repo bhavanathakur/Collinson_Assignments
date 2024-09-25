@@ -1,6 +1,6 @@
 package com.eInspection.mobileAndroid.screens;
 
-public class ElementsName extends BaseScreen{
+public class ElementsName extends BaseScreen {
 
 
     //LoginPage
@@ -36,13 +36,14 @@ public class ElementsName extends BaseScreen{
 
 
     //HamburgerMenuPage
-    public static String Hamburger_Menu = "Click Hamburger Menu on Hamburger Menu Screen";
-    public static String Add_Equipment_Tab = "Click Add Equipment Tab on Hamburger Menu Screen";
-    public static String In_Progress_Tab = "Click In Progress Tab on Hamburger Menu Screen";
-    public static String Cycle_Count_Tab = "Click Cycle Count Tab on Hamburger Menu Screen";
+    public static String Hamburger_Menu = "Hamburger Menu on Hamburger Menu Screen";
+    public static String Add_Equipment_Tab = "Add Equipment Tab on Hamburger Menu Screen";
+    public static String In_Progress_Tab = "In Progress Tab on Hamburger Menu Screen";
+    public static String Cycle_Count_Tab = "Cycle Count Tab on Hamburger Menu Screen";
 
 
     //HomePage
+
     public static String Sreen_Title = "Screen title on Home Screen";
     public static String Serial_Search_Tab = "Click Serial Search Tab on Home Screen";
 
@@ -52,10 +53,12 @@ public class ElementsName extends BaseScreen{
 
     public static String Unit_Search_Tab = "Unit Search Tab on Home Screen";
     public static String Unit_Search_Text = "Unit Search Text on Search Result Screen";
-    public static String Searched_Unit_Number =  "Searched Unit Number on Search Result Screen";
+    public static String Searched_Unit_Number = "Searched Unit Number on Search Result Screen";
+    public static String Barcode_Scan_tab = "Barcode scan Tab on Home Screen";
+    public static String Customer_Name_tab = "Customer name Tab on Home Screen";
 
 
-//EquipmentDetailScreen
+    //EquipmentDetailScreen
     public static String Action_button = "Action button on Equipment Detail Screen";
 
 
@@ -64,44 +67,43 @@ public class ElementsName extends BaseScreen{
     public static String Checkin_Tab = "Checkin tab on Action Screen";
     public static String Inspection_Tab = "Inspection tab on Action Screen";
     public static String Checkout_Tab = "Checkout tab on Action Screen";
-//CheckinSelect form
+    //CheckinSelect form
     public static String Search_By_Form_Name_Box = "Search Box on Checkin Select form Screen";
     public static String Checkin_Default_Form = "Checkin Default Form on Checkin Select form Screen";
     public static String Checkout_Default_Form = "Checkout Default Form on Checkout Select form Screen";
     public static String Inspection_Default_Form = "Inspection Default Form on Inspection Select form Screen";
     public static String Start_New_Dialog = "Start New Dialog on Checkin Select form Screen";
-    public static String Inspection_Default_Option="Inspection Default option on Inspection form";
+    public static String Inspection_Default_Option = "Inspection Default option on Inspection form";
 
-    public static String Start_New_Button ="Start New option on Inspection form";
+    public static String Start_New_Button = "Start New option on Inspection form";
 
-    public static String Cooling_System="Cooling System option on Inspection form";
+    public static String Cooling_System = "Cooling System option on Inspection form";
 
-    public static String ServiceableRadioButton="Serviceable radio button Inspection form";
-    public static String Submit_Button_Inspection_Form="Submit button on Inspection form";
+    public static String ServiceableRadioButton = "Serviceable radio button Inspection form";
+    public static String Submit_Button_Inspection_Form = "Submit button on Inspection form";
 
-    public static String Ok_Button_Inspection_Form="Ok button on Inspection form";
+    public static String Ok_Button_Inspection_Form = "Ok button on Inspection form";
 
-    public static String DriverName ="Enter Driver Name on Signature form";
+    public static String DriverName = "Enter Driver Name on Signature form";
 
-    public static String CustomerNameSign ="Click on Customer Name on Signature form";
-    public static String CustomerName ="Enter Customer Name on Signature form";
+    public static String CustomerNameSign = "Click on Customer Name on Signature form";
+    public static String CustomerName = "Enter Customer Name on Signature form";
 
-//Default Form screen
+    //Default Form screen
     public static String Camera_Icon_Activity_Form = "Camera icon on Default Form screen";
     public static String Submit_Form_Button = "Submit Form Button on Default Checkin Form screen";
     public static String Signature_Tab = "Signature_Tab on Default Checkin Form screen.";
-    public static String Yes_Button_Service_Order ="Yes Button of Service order on Default Checkin Form screen";
-    public static String Activity_Okay_Button ="Activity Okay button on Default Checkin Form screen";
-    public static String Activity_Success_Button ="Activity Success button on Default Checkin Form screen";
-    public static String YardNameSign ="Click on Yard Name on Signature form";
-    public static String Yard_Tab ="Yard Tab on Signature form";
-    public static String Driver_Name ="Driver Name on Signature form";
-    public static String Customer_Name_Signature ="Customer Name on Signature form";
-    public static String Yard_Name_Signature ="Yard Name on Signature form";
-    public static String Signature_Submit_Button ="Signature Submit Button on Signature form";
-    public static String YardName ="Enter Yard Name on Signature form";
-    public static String Signature_Pad ="Signature Pad on Signature form";
-
+    public static String Yes_Button_Service_Order = "Yes Button of Service order on Default Checkin Form screen";
+    public static String Activity_Okay_Button = "Activity Okay button on Default Checkin Form screen";
+    public static String Activity_Success_Button = "Activity Success button on Default Checkin Form screen";
+    public static String YardNameSign = "Click on Yard Name on Signature form";
+    public static String Yard_Tab = "Yard Tab on Signature form";
+    public static String Driver_Name = "Driver Name on Signature form";
+    public static String Customer_Name_Signature = "Customer Name on Signature form";
+    public static String Yard_Name_Signature = "Yard Name on Signature form";
+    public static String Signature_Submit_Button = "Signature Submit Button on Signature form";
+    public static String YardName = "Enter Yard Name on Signature form";
+    public static String Signature_Pad = "Signature Pad on Signature form";
 
 
     //Attach media screen
@@ -111,24 +113,53 @@ public class ElementsName extends BaseScreen{
     public static String Done_Button = "Done Button on Attach media screen";
     public static String Selected_File = "Selected File on Attach media screen";
 
-    public static String Submit_Signature_Name ="Signature Submit button for creation service order";
+    public static String Submit_Signature_Name = "Signature Submit button for creation service order";
 
-    public static String yesButtonOfServiceOrder ="yes Button of ServiceOrder";
+    public static String yesButtonOfServiceOrder = "yes Button of ServiceOrder";
 
-    public static String NoButtonOfServiceOrder ="No Button of ServiceOrder";
+    public static String NoButtonOfServiceOrder = "No Button of ServiceOrder";
     public static String SuccessServiceOrderMessage = "Success Service Order Message on Service order";
 
     public static String OKButtonOfServiceOrder = "Ok button for not creating Service order";
-    public static String   successServiceOrderMessage="Success Regenerate SO Popup is displayed";
-    public static String  verticalMenuOption=" Vertical Menu Options of Equipment History screen";
-    public static String  regenerateSO="Regenerate SO option of Equipment History screen ";
+    public static String successServiceOrderMessage = "Success Regenerate SO Popup is displayed";
+    public static String verticalMenuOption = " Vertical Menu Options of Equipment History screen";
+    public static String regenerateSO = "Regenerate SO option of Equipment History screen ";
 
-    public static String  successRegenerateOrderMessage="Success Regenerate SO Popup is displayed";
-    public static String  equipmentHistory = "Equipment History on Equipment History screen";
+//    Cycle Count Screen
+
+    public static String Back_btn = "Back button on  Cycle count Screen";
+    public static String Single_Scan_Tab = "Single Scan Tab on  Cycle count Screen";
+    public static String Multiple_Scan_Tab = "Multiple Scan Tab on  Cycle count Screen";
+    public static String Serial_number_textbox = "Serial number textbox on  single scans of Cycle count Screen";
+    public static String Serial_number_multiple_textbox = "Serial number textbox on multiple scans of  Cycle count Screen";
+    public static String Go_btn = "Go button on  Cycle count Screen";
+    public static String Cycle_count_Hamburger_Menu = "Hamburger menu on  Cycle count Screen";
+    public static String Finish_scan_btn = "Finish scan button on  Cycle count Screen";
+
+    //    Cycle Count Details Screen
+    public static String Cycle_count_details_first_record = "First record on Cycle count details screen";
+    public static String Cycle_count_details_Hamburger_Menu = "Hamburger menu on  Cycle count details Screen";
+    public static String Cycle_count_details_back_btn = "Back button on  Cycle count details screen";
+
+    //     Submit Scan Screen
+    public static String Submit_scan_btn = "Submit scan button on Scan summary screen";
+    public static String Clear_all_btn = "Clear all button on Scan summary screen";
+    public static String Submit_scan_Hamburger_Menu = "Hamburger menu on Submit scan screen";
+    public static String Submit_scan_back_btn = "Back Btn on Submit scan screen";
+
+    //     Barcode Scan Screen
+    public static String Barcode_scan_Hamburger_Menu = "Hamburger menu on Scan Barcode screen";
+    public static String Barcode_scan_back_btn = "Back Btn on Scan Barcode screen";
+    public static String Barcode_scan_go_btn = "Go button on Scan Barcode screen";
+    public static String Barcode_scan_textbox = "Enter Barcode textbox on  Scan Barcode screen";
+
+
+    public static String successRegenerateOrderMessage = "Success Regenerate SO Popup is displayed";
+    public static String equipmentHistory = "Equipment History on Equipment History screen";
 
     //EquipmentHistoryMenu
-    public static String First_Record_Menu ="First Record Menu on Equipment History Menu screen";
-    public static String Download_Pdf ="Download Pdf on Equipment History Menu screen";
+    public static String First_Record_Menu = "First Record Menu on Equipment History Menu screen";
+    public static String Download_Pdf = "Download Pdf on Equipment History Menu screen";
     public static String Pdf_Doc_Share_Button = "Pdf Doc Share Button on Equipment History Menu screen";
 
 }

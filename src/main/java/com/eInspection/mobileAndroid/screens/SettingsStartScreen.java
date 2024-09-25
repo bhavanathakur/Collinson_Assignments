@@ -8,7 +8,8 @@ import org.openqa.selenium.support.PageFactory;
 
 public class SettingsStartScreen extends BaseScreen {
 
-CustomerConfiguration customerConfiguration;
+    CustomerConfiguration customerConfiguration;
+
     public SettingsStartScreen() {
         PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
         customerConfiguration = new CustomerConfiguration();
@@ -16,61 +17,61 @@ CustomerConfiguration customerConfiguration;
 
     public void clickSettingsBtn() throws Exception {
         WebElement settingsBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/btnYes"));
-        waitForElement(settingsBtn,ElementsName.Settings_Btn);
-        clickOn(settingsBtn,ElementsName.Settings_Btn);
-        addLog(Status.INFO,"Clicked Settings Button");
+        waitForElement(settingsBtn, ElementsName.Settings_Btn);
+        clickOn(settingsBtn, ElementsName.Settings_Btn);
+        addLog(Status.INFO, "Clicked Settings Button");
     }
 
     public void clickSaveBtn() throws Exception {
         WebElement saveBtn = driver.findElement(By.xpath("//android.widget.Button[@text='Save']"));
-        waitForElement(saveBtn,ElementsName.Save_Btn);
-        clickOn(saveBtn,ElementsName.Save_Btn);
-        addLog(Status.INFO,"Clicked Save Button");
+        waitForElement(saveBtn, ElementsName.Save_Btn);
+        clickOn(saveBtn, ElementsName.Save_Btn);
+        addLog(Status.INFO, "Clicked Save Button");
     }
 
     public void clickTestConnectionsBtn() throws Exception {
         WebElement testConnectionsBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/btnSubmit"));
-        waitForElement(testConnectionsBtn,ElementsName.Test_Connections_Btn);
-        clickOn(testConnectionsBtn,ElementsName.Test_Connections_Btn);
-        addLog(Status.INFO,"Clicked Test Connections Button");
+        waitForElement(testConnectionsBtn, ElementsName.Test_Connections_Btn);
+        clickOn(testConnectionsBtn, ElementsName.Test_Connections_Btn);
+        addLog(Status.INFO, "Clicked Test Connections Button");
     }
 
     public void clickPopupYesBtn() throws Exception {
-        try{
-        WebElement popupYesBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/btnYes"));
-        waitForElement(popupYesBtn,ElementsName.Popup_Yes_Btn);
-        clickOn(popupYesBtn,ElementsName.Popup_Yes_Btn);
-        waitFor(5000);
-        addLog(Status.INFO,"Clicked Popup Yes Button");}
-        catch (Exception e){
-            addLog(Status.INFO,"Popup Yes Button is not displayed");
+        try {
+            WebElement popupYesBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/btnYes"));
+            waitForElement(popupYesBtn, ElementsName.Popup_Yes_Btn);
+            clickOn(popupYesBtn, ElementsName.Popup_Yes_Btn);
+            waitFor(5000);
+            addLog(Status.INFO, "Clicked Popup Yes Button");
+        } catch (Exception e) {
+            addLog(Status.INFO, "Popup Yes Button is not displayed");
         }
     }
 
     public void clickPopupNoBtn() throws Exception {
         WebElement popupNoBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/btnNo"));
-        waitForElement(popupNoBtn,ElementsName.Popup_No_Btn);
-        clickOn(popupNoBtn,ElementsName.Popup_No_Btn);
-        addLog(Status.INFO,"Clicked Popup No Button");
+        waitForElement(popupNoBtn, ElementsName.Popup_No_Btn);
+        clickOn(popupNoBtn, ElementsName.Popup_No_Btn);
+        addLog(Status.INFO, "Clicked Popup No Button");
     }
 
     public void enterTenantCode(String tenant_code) throws Exception {
         WebElement enterTenantCodeTextBox = driver.findElement(By.id("com.eemphasys.einspectionplus:id/etTenantCode"));
-        waitForElement(enterTenantCodeTextBox,ElementsName.Enter_Tenant_Code_TextBox);
-        sendKeys(enterTenantCodeTextBox, tenant_code,ElementsName.Enter_Tenant_Code_TextBox);
-        addLog(Status.INFO,"Entered Tenant code");
+        waitForElement(enterTenantCodeTextBox, ElementsName.Enter_Tenant_Code_TextBox);
+        sendKeys(enterTenantCodeTextBox, tenant_code, ElementsName.Enter_Tenant_Code_TextBox);
+        addLog(Status.INFO, "Entered Tenant code");
     }
 
     public void enterServiceURL(String service_url) throws Exception {
         WebElement enterServiceURLTextBox = driver.findElement(By.id("com.eemphasys.einspectionplus:id/etServiceUrl"));
-        waitForElement(enterServiceURLTextBox,ElementsName.Enter_Service_URL_TextBox);
-        sendKeys(enterServiceURLTextBox, service_url,ElementsName.Enter_Service_URL_TextBox);
-        addLog(Status.INFO,"Entered Service URL");
+        waitForElement(enterServiceURLTextBox, ElementsName.Enter_Service_URL_TextBox);
+        sendKeys(enterServiceURLTextBox, service_url, ElementsName.Enter_Service_URL_TextBox);
+        addLog(Status.INFO, "Entered Service URL");
 
     }
 
 
-    public void appSetting() throws Exception{
+    public void appSetting() throws Exception {
         clickSettingsBtn();
         waitFor(3000);
         enterServiceURL(customerConfiguration.getServiceURL());

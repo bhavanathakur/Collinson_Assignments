@@ -12,21 +12,22 @@ public class CustomerConfiguration extends BaseScreen {
     static String ad_login_password;
     static String version;
     static ExcelReader reader;
-    public String abc;
     static String serialNumber;
     static String customerUnitNumber;
     static String customerNameEquipment;
     static String modelName;
     static String modelOption;
     static String lineOfBusiness;
+
     static String unitNumber;
     static String unitNumberSO;
 
+    static String barcodeNumber;
     static String driverName;
-
-  //  static String customerName;
-
     static String yardName;
+
+    //  static String customerName;
+    public String abc;
 
     public CustomerConfiguration() {
         reader = new ExcelReader(Constants.CustomerDetailsFile);
@@ -97,13 +98,13 @@ public class CustomerConfiguration extends BaseScreen {
         return lineOfBusiness;
     }
 
-    public void setUnitNumber(String unitNumber) {
-        reader.setCellData(customerName, "unit_number", 2, unitNumber);
-    }
-
     public String getUnitNumber() {
         this.unitNumber = reader.getCellData(customerName, "unit_number", 2);
         return unitNumber;
+    }
+
+    public void setUnitNumber(String unitNumber) {
+        reader.setCellData(customerName, "unit_number", 2, unitNumber);
     }
 
     public String getUnitNumberForSO() {
@@ -133,5 +134,9 @@ public class CustomerConfiguration extends BaseScreen {
     }
 
 
-    //test
+    public String getBarcodeNumber() {
+        this.barcodeNumber = reader.getCellData(customerName, "barcode_number*", 2);
+        return barcodeNumber;
+    }
+
 }

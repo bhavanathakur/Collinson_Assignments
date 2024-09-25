@@ -21,6 +21,7 @@ public class AddEquipmentTest extends BaseScreen {
     HomeScreen homeScreen;
     HamburgerMenuScreen hamburgerMenuScreen;
     AddEquipmentScreen addEquipmentScreen;
+    SearchResultScreen searchResultScreen;
     LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
     LogDescription.LoginTestLogs loginTestLogs;
     SearchResultScreen searchResultScreen;
@@ -39,13 +40,14 @@ public class AddEquipmentTest extends BaseScreen {
         homeScreen = new HomeScreen();
         hamburgerMenuScreen = new HamburgerMenuScreen();
         addEquipmentScreen = new AddEquipmentScreen();
+        searchResultScreen = new SearchResultScreen();
         addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
         searchResultScreen = new SearchResultScreen();
     }
 
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC02:-Verify Add new Equipment Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC02:-Verify Add new Equipment Test")
     public void verifyAddEquipmentTest() throws Exception {
         addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -79,7 +81,7 @@ public class AddEquipmentTest extends BaseScreen {
         waitFor(2000);
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 1, description = "TC03:-Verify add new equipment with random serial number test started")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC03:-Verify add new equipment with random serial number test started")
     public void verifyAddEquipmentWithRandomSerialNumberTest() throws Exception {
         addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_RANDOM_SERIAL_NUMBER_TEST_START);
         customerConfiguration.setSerialNumber();
