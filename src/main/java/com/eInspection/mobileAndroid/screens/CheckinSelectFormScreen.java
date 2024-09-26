@@ -4,6 +4,7 @@ package com.eInspection.mobileAndroid.screens;
 import com.aventstack.extentreports.Status;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 
@@ -41,17 +42,30 @@ public class CheckinSelectFormScreen extends BaseScreen{
         waitFor(5000);
     }
 
-    public void clickStartNewDialog() throws Exception{
-        try{
-        WebElement startNewDialog = driver.findElement(By.id(cust.getProperty("startNewDialog")));
-        waitForElement(startNewDialog,ElementsName.Start_New_Dialog);
-        clickOn(startNewDialog,ElementsName.Start_New_Dialog);
-        addLog(Status.INFO,"Clicked Start new dialog");
-        waitFor(5000);}
-        catch (Exception e){
-            addLog(Status.INFO,"Start new dialog not displayed.");
-        }
+    public void clickStartNewDialog() throws Exception {
+        try {
+            WebElement startNewDialog = driver.findElement(By.id(cust.getProperty("startNewDialog")));
+            waitForElement(startNewDialog, ElementsName.Start_New_Dialog);
+            clickOn(startNewDialog, ElementsName.Start_New_Dialog);
+            addLog(Status.INFO, "Clicked Start new dialog");
+            waitFor(5000);
+        } catch (NoSuchElementException e) {
+            addLog(Status.INFO, "Start new dialog not displayed. Element not found.");
+        } catch (Exception e) {
+            addLog(Status.INFO,"Start new dialog not displayed.");        }
     }
+
+//    public void clickStartNewDialog() throws Exception{
+//        try{
+//        WebElement startNewDialog = driver.findElement(By.id(cust.getProperty("startNewDialog")));
+//        waitForElement(startNewDialog,ElementsName.Start_New_Dialog);
+//        clickOn(startNewDialog,ElementsName.Start_New_Dialog);
+//        addLog(Status.INFO,"Clicked Start new dialog");
+//        waitFor(5000);}
+//        catch (Exception e){
+//            addLog(Status.INFO,"Start new dialog not displayed.");
+//        }
+//    }
 
 
 
