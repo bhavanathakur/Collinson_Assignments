@@ -133,7 +133,7 @@ public class DefaultFormScreen extends BaseScreen{
     public String getActivitySuccessPopUp() throws Exception{
         WebElement activitySuccessPopup = driver.findElement(By.id(cust.getProperty("activitySuccessPopup")));
         waitForElement(activitySuccessPopup,ElementsName.Activity_Success_Button);
-        waitFor(2000);
+        waitFor(5000);
         return activitySuccessPopup.getText();
     }
 
