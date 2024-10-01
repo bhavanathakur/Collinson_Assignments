@@ -78,7 +78,7 @@ CustomerConfiguration customerConfiguration;
         enterTenantCode(customerConfiguration.getTenant_code());
         waitFor(4000);
         clickSaveBtn();
-        waitFor(4000);
+        waitFor(10000);
         clickPopupYesBtn();
         waitFor(10000);
     }

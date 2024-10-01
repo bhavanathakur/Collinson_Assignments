@@ -27,6 +27,8 @@ public class CreateServiceOrderTest extends BaseScreen
     InspectionScreen inspectionScreen;
     LogDescription.LoginTestLogs loginTestLogs;
     LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
+
+    LogDescription.CreateServiceOrderTestLogs createServiceOrderTestLogs;
     DefaultFormScreen defaultFormScreen;
     SearchResultScreen searchResultScreen;
 
@@ -49,6 +51,7 @@ public class CreateServiceOrderTest extends BaseScreen
         actionScreen = new ActionScreen();
         inspectionScreen=new InspectionScreen();
         addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
+        createServiceOrderTestLogs=new LogDescription().new CreateServiceOrderTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
         searchResultScreen = new SearchResultScreen();
         defaultFormScreen = new DefaultFormScreen();
@@ -57,7 +60,7 @@ public class CreateServiceOrderTest extends BaseScreen
 
     @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC09:-Verify Create Service order Test")
     public void verifyCreateServiceOrderTest() throws Exception {
-        addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_TEST_START);
+        addLog(Status.INFO,createServiceOrderTestLogs.VERIFY_SERVICE_ORDER_TEST_START );
         customerConfiguration.setSerialNumber();
         customerConfiguration.setCustomerUnitNumber();
 
@@ -74,8 +77,8 @@ public class CreateServiceOrderTest extends BaseScreen
 
         //CheckinActivity
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
-        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+        searchResultScreen.enterUnitSearchText("VM0002433");
+        searchResultScreen.clickSearchedUnitNumber("VM0002433");
         equipmentDetailScreen.clickActionButton();
         actionScreen.clickInspectionTab();
         inspectionScreen.clickInspectionDefaultOption();
@@ -99,7 +102,7 @@ public class CreateServiceOrderTest extends BaseScreen
 //        inspectionScreen.performSign();
 //        waitFor(5000);
 //        inspectionScreen.clickSubmitSignatureButton();
-        waitFor(5000);
+        waitFor(30000);
         inspectionScreen.clickYesButtonForServiceOrder();
         waitFor(5000);
         Assert.assertTrue(inspectionScreen.isServiceOrderSuccessMessageDisplayed(),"Success service order message is displayed");

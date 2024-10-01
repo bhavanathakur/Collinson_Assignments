@@ -28,6 +28,8 @@ public class CreateRegenerateSOTest extends BaseScreen {
     EquipmentHistoryScreen equipmentHistoryScreen;
     LogDescription.LoginTestLogs loginTestLogs;
     LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
+
+    LogDescription.CreateRegenerateServiceOrderTestLogs createRegenerateServiceOrderTestLogs;
     SearchResultScreen searchResultScreen;
     DefaultFormScreen defaultFormScreen;
 
@@ -48,15 +50,17 @@ public class CreateRegenerateSOTest extends BaseScreen {
         actionScreen = new ActionScreen();
         inspectionScreen=new InspectionScreen();
         equipmentHistoryScreen=new EquipmentHistoryScreen();
-        addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
+    //    addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
+        createRegenerateServiceOrderTestLogs=new LogDescription().new CreateRegenerateServiceOrderTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
         searchResultScreen = new SearchResultScreen();
         defaultFormScreen = new DefaultFormScreen();
+
     }
 
     @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC11:-Verify Create Regenerate Service order Test")
     public void verifyCreateRegenerateServiceOrderTest() throws Exception {
-        addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_TEST_START);
+        addLog(Status.INFO, createRegenerateServiceOrderTestLogs.VERIFY_REGENERATE_SERVICE_ORDER_TEST_START);
         customerConfiguration.setSerialNumber();
         customerConfiguration.setCustomerUnitNumber();
 
@@ -73,8 +77,8 @@ public class CreateRegenerateSOTest extends BaseScreen {
 
         //CheckinActivity
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumberForSO());
-        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumberForSO());
+        searchResultScreen.enterUnitSearchText("VM0002433");
+        searchResultScreen.clickSearchedUnitNumber("VM0002433");
         equipmentDetailScreen.clickActionButton();
         actionScreen.clickInspectionTab();
         inspectionScreen.clickInspectionDefaultOption();
@@ -104,10 +108,12 @@ public class CreateRegenerateSOTest extends BaseScreen {
         inspectionScreen.clickOkButtonForNoActivity();
         waitFor(5000);
         equipmentHistoryScreen.clickMenuOption();
-        waitFor(5000);
+        waitFor(30000);
         equipmentHistoryScreen.clickRegenerateSOOption();
-        waitFor(5000);
-        Assert.assertTrue(equipmentHistoryScreen.isRegenerateServiceOrderSuccessMessageDisplayed(),"Success Regenerate service order message is displayed");
+        waitFor(30000);
+     //   Assert.assertTrue(equipmentHistoryScreen.isRegenerateServiceOrderSuccessMessageDisplayed(),"Success Regenerate service order message is displayed");
+
+    Assert.assertEquals(equipmentHistoryScreen.isRegenerateServiceOrderSuccessMessageDisplayed(),"Service order created successfully");
     }
     @AfterMethod(alwaysRun = true)
     public void tearDown() {

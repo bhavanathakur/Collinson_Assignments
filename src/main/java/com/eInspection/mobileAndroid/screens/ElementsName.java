@@ -102,7 +102,13 @@ public class ElementsName extends BaseScreen{
     public static String YardName ="Enter Yard Name on Signature form";
     public static String Signature_Pad ="Signature Pad on Signature form";
 
+    public static String meterReadingOption ="Meter Reading Option on Inspection form";
 
+    public static String currentMeterReadingOption="Current Meter Reading Option on Inspection Default Form";
+
+    public static String  yesOptionForMeterReadingOption="Yes for Meter Reading Option on Inspection form";
+
+    public static String  lastMeterReadingOption="Last Meter Reading Option on Inspection Default Form";
 
     //Attach media screen
     public static String Gallery_Icon = "Gallery Icon on Attach media screen";

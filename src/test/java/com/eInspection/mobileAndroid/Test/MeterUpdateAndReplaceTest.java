@@ -1,2 +1,155 @@
-package com.eInspection.mobileAndroid.Test;public class MeterUpdateAndReplaceTest {
+package com.eInspection.mobileAndroid.Test;
+
+import com.aventstack.extentreports.Status;
+import com.eInspection.mobileAndroid.screens.*;
+import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
+import org.testng.Assert;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
+
+public class MeterUpdateAndReplaceTest extends BaseScreen {
+
+    SettingsStartScreen settingsStartScreen;
+    LoginScreen loginScreen;
+    SoftAssert softAssert;
+    CustomerConfiguration customerConfiguration;
+    HomeScreen homeScreen;
+
+    HamburgerMenuScreen hamburgerMenuScreen;
+    AddEquipmentScreen addEquipmentScreen;
+    EquipmentDetailScreen equipmentDetailScreen;
+    ActionScreen actionScreen;
+    InspectionScreen inspectionScreen;
+    LogDescription.LoginTestLogs loginTestLogs;
+    LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
+
+    LogDescription.CreateServiceOrderTestLogs createServiceOrderTestLogs;
+
+    LogDescription.VerifyMeterUpdateAndReplaceTestLogs meterUpdateAndReplaceTestLogs;
+    DefaultFormScreen defaultFormScreen;
+    SearchResultScreen searchResultScreen;
+    public MeterUpdateAndReplaceTest(){
+        super();
+    }
+
+    @BeforeMethod
+    public void setUp() {
+        initialization();
+        customerConfiguration = new CustomerConfiguration();
+        settingsStartScreen = new SettingsStartScreen();
+        loginScreen = new LoginScreen();
+        softAssert = new SoftAssert();
+        homeScreen = new HomeScreen();
+        hamburgerMenuScreen = new HamburgerMenuScreen();
+        addEquipmentScreen = new AddEquipmentScreen();
+        equipmentDetailScreen = new EquipmentDetailScreen();
+        actionScreen = new ActionScreen();
+        inspectionScreen=new InspectionScreen();
+        addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
+        meterUpdateAndReplaceTestLogs=new LogDescription().new VerifyMeterUpdateAndReplaceTestLogs();
+        loginTestLogs = new LogDescription().new LoginTestLogs();
+        searchResultScreen = new SearchResultScreen();
+        defaultFormScreen = new DefaultFormScreen();
+    }
+
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC12:-Validate Meter update and Replace")
+    public void verifyMeterUpdateTest() throws Exception {
+        addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
+        customerConfiguration.setSerialNumber();
+        customerConfiguration.setCustomerUnitNumber();
+        //Login
+        settingsStartScreen.appSetting();
+        waitFor(7000);
+        softAssert.assertEquals(loginScreen.getAppVersion(), customerConfiguration.getVersion());
+        waitFor(10000);
+        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        waitFor(17000);
+        softAssert.assertEquals(homeScreen.getScreenTitle(), prop.getProperty("verify_home"));
+        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
+        waitFor(10000);
+        homeScreen.clickUnitSearch();
+        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
+        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+        equipmentDetailScreen.clickActionButton();
+        actionScreen.clickInspectionTab();
+        inspectionScreen.clickInspectionDefaultOption();
+        inspectionScreen.clickStartNewOption();
+        waitFor(5000);
+        inspectionScreen.clickMeterReadingOption();
+        inspectionScreen.enterCurrentMeterReading("57");
+        waitFor(5000);
+        inspectionScreen.clickSubmitButton();
+        waitFor(10000);
+        inspectionScreen.clickOkButton();
+        waitFor(5000);
+        defaultFormScreen.performActivitySignature();
+        waitFor(30000);
+        Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),"Meter reading updated successfully");
+    }
+
+    public void clickOnMeterReading() throws Exception {
+        equipmentDetailScreen.clickActionButton();
+        actionScreen.clickInspectionTab();
+        inspectionScreen.clickInspectionDefaultOption();
+        inspectionScreen.clickStartNewOption();
+        waitFor(5000);
+        inspectionScreen.clickMeterReadingOption();
+
+    }
+
+
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC12:-Validate Meter update and Replace")
+    public void verifyMeterReplaceTest() throws Exception
+    {
+        addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
+        customerConfiguration.setSerialNumber();
+        customerConfiguration.setCustomerUnitNumber();
+        //Login
+        settingsStartScreen.appSetting();
+        waitFor(7000);
+        softAssert.assertEquals(loginScreen.getAppVersion(), customerConfiguration.getVersion());
+        waitFor(10000);
+        loginScreen.performLogin("rkale1", "Welcome#456");
+        waitFor(17000);
+        softAssert.assertEquals(homeScreen.getScreenTitle(), prop.getProperty("verify_home"));
+        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
+        waitFor(10000);
+        homeScreen.clickUnitSearch();
+        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
+        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+        clickOnMeterReading();
+         inspectionScreen.clickYesForMeterReadingOption();
+        inspectionScreen.enterLastMeterReading("60");
+        waitFor(5000);
+        System.out.println("meter sequence is:  "+ inspectionScreen.getMeterSequence());
+        int meterSequence=inspectionScreen.getMeterSequence();
+        inspectionScreen.clickSubmitButton();
+        waitFor(10000);
+        inspectionScreen.clickOkButton();
+        waitFor(5000);
+        defaultFormScreen.performActivitySignature();
+        waitFor(30000);
+        Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),"Meter reading updated successfully");
+        inspectionScreen.clickOkButtonForNoActivity();
+        waitFor(10000);
+        inspectionScreen.clickOnBackButton();
+        clickOnMeterReading();
+        waitFor(5000);
+        int newMeterReadingSequence=inspectionScreen.getMeterSequence();
+        Assert.assertTrue(newMeterReadingSequence >meterSequence ,
+                "Expected the sequence to increase. Meter: " + meterSequence + ", New Meter Reading Sequence: " + newMeterReadingSequence);
+
+
+    }
+
 }
+
+
+
+
+
+
+
+
+

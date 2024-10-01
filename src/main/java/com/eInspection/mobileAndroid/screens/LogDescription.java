@@ -32,4 +32,17 @@ public class LogDescription {
         public final String VERIFY_INSPECTION_ACTIVITY_TEST_START = "Verify Inspection Activity Test started";
     }
 
+    public class CreateServiceOrderTestLogs {
+        public final String VERIFY_SERVICE_ORDER_TEST_START = "Verify Create Service Order Test Started";
+    }
+
+    public  class CreateRegenerateServiceOrderTestLogs {
+        public final String VERIFY_REGENERATE_SERVICE_ORDER_TEST_START = "Verify Regenerate Create Service Order Test Started";
+    }
+
+    public class VerifyMeterUpdateAndReplaceTestLogs {
+        public final String VERIFY_METER_UPDATE_REPLACE_TEST_START = "Verify Meter Update and Replace Test Started";
+    }
+
+
 }
