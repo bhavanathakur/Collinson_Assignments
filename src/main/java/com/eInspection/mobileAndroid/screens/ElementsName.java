@@ -161,7 +161,7 @@ public class ElementsName extends BaseScreen {
     public static String First_Record_Menu = "First Record Menu on Equipment History Menu screen";
     public static String Download_Pdf = "Download Pdf on Equipment History Menu screen";
     public static String Pdf_Doc_Share_Button = "Pdf Doc Share Button on Equipment History Menu screen";
-
+    public static String Transaction_Id_Text = "Transaction Id Text on  Equipment History Menu screen";
     //Inprogress Activity screen
     public static String Transaction_id = "Transaction_id on Inprogress Activity screen";
     public static String Inprogress_Activity_Menu = "inprogressActivityMenu on Inprogress Activity screen";

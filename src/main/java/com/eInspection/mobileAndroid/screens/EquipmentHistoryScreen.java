@@ -69,6 +69,19 @@ public class EquipmentHistoryScreen extends BaseScreen {
         return pdfDocShareButton.isDisplayed();
     }
 
+    public String getTransactionIdFromFirstRecord() throws Exception{
+        WebElement transactionIdText = driver.findElement(By.id(cust.getProperty("transactionIdTextDate")));
+        waitForElement(transactionIdText, ElementsName.Transaction_Id_Text);
+        waitFor(2000);
+        String transactionNumber = transactionIdText.getText();
+        System.out.println("transactionNumber:"+transactionNumber);
+        waitFor(2000);
+        String transactionId = transactionNumber.split(" ")[0];
+        waitFor(2000);
+        System.out.println("transactionId:"+transactionId);
+        return transactionId;
+    }
+
 
 
 

@@ -18,8 +18,7 @@ public class InprogressActivitiesScreen extends BaseScreen{
         String tid;
         tid = transactionId.getText();
         String[] result = parseTransaction(tid);
-        String transactionIdNumber;
-        return transactionIdNumber = result[0];
+        return result[0];
     }
 
     public String getInprogressActivityName() throws Exception{
@@ -29,8 +28,7 @@ public class InprogressActivitiesScreen extends BaseScreen{
         String tid;
         tid = transactionId.getText();
         String[] result = parseTransaction(tid);
-        String transactionIdNumber;
-        return transactionIdNumber = result[1];
+        return result[1];
     }
 
     public void clickThreeDotMenu() throws Exception{
@@ -68,15 +66,10 @@ public class InprogressActivitiesScreen extends BaseScreen{
     }
 
     public static String[] parseTransaction(String input) {
-        // Split the input string by " / "
         String[] parts = input.split(" / ");
-
-        // parts[0] is the transaction ID, parts[1] is the activity name
         String transactionId = parts[0].trim();
         String activityName = parts[1].trim();
-
         return new String[]{transactionId, activityName};
     }
-
 
 }

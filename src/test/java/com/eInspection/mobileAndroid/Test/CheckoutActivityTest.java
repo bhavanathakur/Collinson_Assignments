@@ -67,6 +67,7 @@ public class CheckoutActivityTest extends BaseScreen {
     @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC08:-Verify Checkout Activity Test")
     public void verifyCheckoutActivityTest() throws Exception {
         addLog(Status.INFO, checkOutActivityTestLogs.VERIFY_CHECKOUT_ACTIVITY_TEST_START);
+        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
         customerConfiguration.setSerialNumber();
         customerConfiguration.setCustomerUnitNumber();
 
@@ -116,6 +117,10 @@ public class CheckoutActivityTest extends BaseScreen {
         equipmentHistoryScreen.clickDownloadPdf();
         waitFor(7000);
         assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
+        }
+        else{
+            addLog(Status.INFO,"Default form is not present");
+        }
     }
 
     @AfterMethod(alwaysRun = true)

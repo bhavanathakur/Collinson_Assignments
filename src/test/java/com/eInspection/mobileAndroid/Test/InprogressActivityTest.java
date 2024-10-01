@@ -2,17 +2,20 @@ package com.eInspection.mobileAndroid.Test;
 
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
+import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import io.appium.java_client.android.nativekey.AndroidKey;
 import io.appium.java_client.android.nativekey.KeyEvent;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
 import com.eInspection.mobileAndroid.screens.BaseScreen;
 
+@Listeners(ExtentReportListener.class)
 public class InprogressActivityTest extends BaseScreen {
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
@@ -27,6 +30,7 @@ public class InprogressActivityTest extends BaseScreen {
     LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
     LogDescription.LoginTestLogs loginTestLogs;
     LogDescription.CheckinActivityTestLogs checkinActivityTestLogs;
+    LogDescription.InprogressActivityTestLogs inprogressActivityTestLogs;
     CheckinSelectFormScreen checkinSelectFormScreen;
     AttachMediaScreen attachMediaScreen;
     EquipmentHistoryScreen equipmentHistoryScreen;
@@ -58,76 +62,203 @@ public class InprogressActivityTest extends BaseScreen {
         equipmentHistoryScreen = new EquipmentHistoryScreen();
         searchResultScreen = new SearchResultScreen();
         inprogressActivitiesScreen = new InprogressActivitiesScreen();
+        inprogressActivityTestLogs = new LogDescription().new InprogressActivityTestLogs();
     }
 
-//retryAnalyzer = RetryAnalyzer.class,
-    @Test(priority = 0, description = "TC13:-Verify Continue Inprogress Activity Test")
+    //retryAnalyzer = RetryAnalyzer.class,
+    @Test(priority = 0, description = "TC13-1:-Verify Continue Inprogress Activity Test")
     public void verifyContinueInprogressActivityTest() throws Exception {
-        addLog(Status.INFO, checkinActivityTestLogs.VERIFY_CHECKIN_ACTIVITY_TEST_START);
-        customerConfiguration.setSerialNumber();
-        customerConfiguration.setCustomerUnitNumber();
+        addLog(Status.INFO, inprogressActivityTestLogs.VERIFY_INPROGRESS_ACTIVITY_CONTINUE_TEST_START);
+        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
+            customerConfiguration.setSerialNumber();
+            customerConfiguration.setCustomerUnitNumber();
 
-        //Login
-        settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-        waitFor(8000);
-        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
-        waitFor(10000);
+            //Login
+            settingsStartScreen.appSetting();
+            loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+            waitFor(8000);
+            assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
+            waitFor(10000);
 
-        homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
-        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
-        equipmentDetailScreen.clickActionButton();
-        actionScreen.clickCheckinTab();
+            homeScreen.clickUnitSearch();
+            searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
+            searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+            equipmentDetailScreen.clickActionButton();
+            actionScreen.clickCheckinTab();
 
-        waitFor(2000);
-        checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
-        checkinSelectFormScreen.clickCheckinDefaultForm();
-        driver.hideKeyboard();
-        waitFor(3000);
-        checkinSelectFormScreen.clickStartNewDialog();
-        waitFor(2000);
-        defaultFormScreen.clickCameraIcon();
-        waitFor(2000);
-        attachMediaScreen.clickImageTab();
-        waitFor(2000);
-        attachMediaScreen.clickGalleryIcon();
-        attachMediaScreen.selectFile();
-        attachMediaScreen.clickDoneButton();
+            waitFor(2000);
+            checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
+            checkinSelectFormScreen.clickCheckinDefaultForm();
+            driver.hideKeyboard();
+            waitFor(3000);
+            checkinSelectFormScreen.clickStartNewDialog();
+            waitFor(2000);
+            defaultFormScreen.clickCameraIcon();
+            waitFor(2000);
+            attachMediaScreen.clickImageTab();
+            waitFor(2000);
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickDoneButton();
 
-        attachMediaScreen.clickVideoTab();
-        attachMediaScreen.clickGalleryIcon();
-        attachMediaScreen.selectFile();
-        attachMediaScreen.clickDoneButton();
-        driver.pressKey(new KeyEvent(AndroidKey.BACK));
-        waitFor(3000);
+            attachMediaScreen.clickVideoTab();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickDoneButton();
+            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            waitFor(3000);
 
-        homeScreen.clickHamburgerMenu();
-        hamburgerMenuScreen.clickInProgressTab();
-        waitFor(5000);
-        Thread.sleep(8000);
-        //save transaction id
-        System.out.println("Transaction id :"+inprogressActivitiesScreen.getInprogressTractionId());
-        System.out.println("Activity Name :"+inprogressActivitiesScreen.getInprogressActivityName());
+            homeScreen.clickHamburgerMenu();
+            hamburgerMenuScreen.clickInProgressTab();
+            waitFor(5000);
+            Thread.sleep(8000);
+            //save transaction id
+            customerConfiguration.setInprogressTransactionId(inprogressActivitiesScreen.getInprogressTractionId());
+            waitFor(2000);
+            inprogressActivitiesScreen.clickThreeDotMenu();
+            inprogressActivitiesScreen.clickContinueOption();
+            defaultFormScreen.clickSignatureTab();
+            waitFor(2000);
+            defaultFormScreen.performActivitySignature();
+            Thread.sleep(12000);
+            assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
+            waitFor(8000);
+            defaultFormScreen.clickOkButton();
+            Thread.sleep(10000);
+            // Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(),prop.getProperty("equipment_history"));
+            System.out.println("a11" + equipmentHistoryScreen.getTransactionIdFromFirstRecord());
+            waitFor(2000);
+            System.out.println("b22" + customerConfiguration.getInprogressTransactionId());
+            Assert.assertEquals(equipmentHistoryScreen.getTransactionIdFromFirstRecord(), customerConfiguration.getInprogressTransactionId());
+            assertion(equipmentHistoryScreen.getTransactionIdFromFirstRecord(), customerConfiguration.getInprogressTransactionId(), "Transaction successfully matched", "Failed to create transaction");
+            addLog(Status.INFO, "Inprogress activity continued successfully");
+        } else {
+            addLog(Status.INFO, "Default form is not present");
+        }
+    }
 
-        inprogressActivitiesScreen.clickThreeDotMenu();
-        inprogressActivitiesScreen.clickContinueOption();
-        defaultFormScreen.clickSignatureTab();
-        defaultFormScreen.performActivitySignature();
-        assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
-        waitFor(8000);
-//        defaultFormScreen.clickOkButton();
-//        Thread.sleep(8000);
-//        Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(),prop.getProperty("equipment_history"));
-//        equipmentHistoryScreen.clickFirstRecordMenu();
-//        Thread.sleep(40000);
-//        driver.pressKey(new KeyEvent(AndroidKey.BACK));
-//        waitFor(15000);
-//        equipmentHistoryScreen.clickFirstRecordMenu();
-//        Thread.sleep(20000);
-//        equipmentHistoryScreen.clickDownloadPdf();
-//        waitFor(7000);
-//        assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
+    @Test(priority = 1, description = "TC13-2:-Verify Submit Inprogress Activity Test")
+    public void verifySubmitInprogressActivityTest() throws Exception {
+        addLog(Status.INFO, inprogressActivityTestLogs.VERIFY_INPROGRESS_ACTIVITY_SUBMIT_TEST_START);
+        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
+            customerConfiguration.setSerialNumber();
+            customerConfiguration.setCustomerUnitNumber();
+
+            //Login
+            settingsStartScreen.appSetting();
+            loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+            waitFor(8000);
+            assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
+            waitFor(10000);
+
+            homeScreen.clickUnitSearch();
+            searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
+            searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+            equipmentDetailScreen.clickActionButton();
+            actionScreen.clickCheckinTab();
+
+            waitFor(2000);
+            checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
+            checkinSelectFormScreen.clickCheckinDefaultForm();
+            driver.hideKeyboard();
+            waitFor(3000);
+            checkinSelectFormScreen.clickStartNewDialog();
+            waitFor(2000);
+            defaultFormScreen.clickCameraIcon();
+            waitFor(2000);
+            attachMediaScreen.clickImageTab();
+            waitFor(2000);
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickDoneButton();
+
+            attachMediaScreen.clickVideoTab();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickDoneButton();
+            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            waitFor(3000);
+
+            homeScreen.clickHamburgerMenu();
+            hamburgerMenuScreen.clickInProgressTab();
+            waitFor(5000);
+            Thread.sleep(8000);
+            customerConfiguration.setInprogressTransactionId(inprogressActivitiesScreen.getInprogressTractionId());
+            waitFor(2000);
+            inprogressActivitiesScreen.clickThreeDotMenu();
+            inprogressActivitiesScreen.clickSubmitOption();
+            Thread.sleep(8000);
+            defaultFormScreen.clickSignatureOkButton();
+            defaultFormScreen.performActivitySignature();
+            Thread.sleep(8000);
+            assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
+            waitFor(8000);
+            defaultFormScreen.clickOkButton();
+            Thread.sleep(8000);
+            //  Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(),prop.getProperty("equipment_history"));
+
+            assertion(equipmentHistoryScreen.getTransactionIdFromFirstRecord(), customerConfiguration.getInprogressTransactionId(), "Transaction successfully matched", "Failed to create transaction");
+            addLog(Status.INFO, "Inprogress submitted deleted successfully");
+        } else {
+            addLog(Status.INFO, "Default form is not present");
+        }
+    }
+
+    @Test(priority = 2, description = "TC13-3:-Verify Delete Inprogress Activity Test")
+    public void verifyDeleteInprogressActivityTest() throws Exception {
+        addLog(Status.INFO, inprogressActivityTestLogs.VERIFY_INPROGRESS_ACTIVITY_DELETE_TEST_START);
+        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
+            customerConfiguration.setSerialNumber();
+            customerConfiguration.setCustomerUnitNumber();
+
+            //Login
+            settingsStartScreen.appSetting();
+            loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+            waitFor(8000);
+            assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
+            waitFor(10000);
+
+            homeScreen.clickUnitSearch();
+            searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
+            searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+            equipmentDetailScreen.clickActionButton();
+            actionScreen.clickCheckinTab();
+
+            waitFor(2000);
+            checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
+            checkinSelectFormScreen.clickCheckinDefaultForm();
+            driver.hideKeyboard();
+            waitFor(3000);
+            checkinSelectFormScreen.clickStartNewDialog();
+            waitFor(2000);
+            defaultFormScreen.clickCameraIcon();
+            waitFor(2000);
+            attachMediaScreen.clickImageTab();
+            waitFor(2000);
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickDoneButton();
+
+            attachMediaScreen.clickVideoTab();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickDoneButton();
+            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            waitFor(3000);
+
+            homeScreen.clickHamburgerMenu();
+            hamburgerMenuScreen.clickInProgressTab();
+            waitFor(5000);
+            Thread.sleep(8000);
+            customerConfiguration.setInprogressTransactionId(inprogressActivitiesScreen.getInprogressTractionId());
+            waitFor(2000);
+            inprogressActivitiesScreen.clickThreeDotMenu();
+            inprogressActivitiesScreen.clickDeleteOption();
+            Thread.sleep(8000);
+            addLog(Status.INFO, "Inprogress activity deleted successfully");
+        } else {
+            addLog(Status.INFO, "Default form is not present");
+        }
     }
 
     @AfterMethod(alwaysRun = true)

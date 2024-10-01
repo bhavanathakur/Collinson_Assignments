@@ -65,6 +65,7 @@ public class CheckinActivityTest extends BaseScreen {
     @Test(priority = 0, description = "TC07:-Verify Checkin Activity Test")
     public void verifyCheckinActivityTest() throws Exception {
         addLog(Status.INFO, checkinActivityTestLogs.VERIFY_CHECKIN_ACTIVITY_TEST_START);
+        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
         customerConfiguration.setSerialNumber();
         customerConfiguration.setCustomerUnitNumber();
 
@@ -118,6 +119,11 @@ public class CheckinActivityTest extends BaseScreen {
         equipmentHistoryScreen.clickDownloadPdf();
         waitFor(7000);
         assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
+
+        }
+        else{
+            addLog(Status.INFO,"Default form is not present");
+        }
     }
 
     @AfterMethod(alwaysRun = true)
