@@ -124,7 +124,7 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
         extentReportListener.sendMail();
 
         test.remove();
-    }    private static ExtentReports extent = init();
+    }
 
     public synchronized void onTestStart(ITestResult result) {
         String methodName = result.getMethod().getMethodName();
@@ -179,7 +179,7 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
         screenshot_List.add("NA");
         pass_testList.add(result.getMethod().getDescription());
         System.out.println(test_statusList.toString());
-    }
+    }    private static ExtentReports extent = init();
 
     public synchronized void onTestFailure(ITestResult result) {
         System.out.println((result.getMethod().getMethodName() + " failed!"));
@@ -354,12 +354,10 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
 
             message.setRecipients(Message.RecipientType.TO,
 //                                  InternetAddress.parse("nmasekar@e-emphasys.com,akshay@mobiuso.com,agangan@vitaledge.com,spathare@e-emphasys.com,rani@mobiuso.com,sagar@mobiuso.com,lsabat@e-emphasys.com,rjoseph@e-emphasys.com,admello@e-emphasys.com"));
-<<<<<<< HEAD
-                    InternetAddress.parse("rani@mobiuso.com"));
-=======
+
                     InternetAddress.parse
                             ("sagar@mobiuso.com"));
->>>>>>> feature/validate_barcode_and_cycle_count
+
             //,sagar@mobiuso.com,bhavana.thakur@mobiuso.com,akshay@mobiuso.com
 
             String subject = "";
@@ -494,6 +492,7 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
             e.printStackTrace();
         }
     }
+
 
 
 

@@ -6,18 +6,26 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 
-public class EquipmentDetailScreen extends BaseScreen{
+public class EquipmentDetailScreen extends BaseScreen {
 
     public EquipmentDetailScreen() {
         PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
     }
 
 
-  public void clickActionButton() throws Exception{
-    WebElement actionButton = driver.findElement(By.id(cust.getProperty("actionButton")));
-    waitForElement(actionButton,ElementsName.Action_button);
-    clickOn(actionButton,ElementsName.Action_button);
-    addLog(Status.INFO,"Clicked on action button.");
-    waitFor(3000);
+    public void clickActionButton() throws Exception {
+        WebElement actionButton = driver.findElement(By.id(cust.getProperty("actionButton")));
+        waitForElement(actionButton, ElementsName.Action_button);
+        clickOn(actionButton, ElementsName.Action_button);
+        addLog(Status.INFO, "Clicked on action button.");
+        waitFor(3000);
     }
+
+    public String getOwnershipStatus() {
+        WebElement ownerShipStatusText = driver.findElement(By.id(cust.getProperty("ownerShipStatusText")));
+        return ownerShipStatusText.getText();
+
+    }
+
+
 }

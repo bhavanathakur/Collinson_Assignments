@@ -40,7 +40,7 @@ public class BaseScreen {
     public static String deviceName;
     public static String customerName;
     public static String environment;
-    
+
     public static String failureMessage;
     static ExcelReader reader;
 
@@ -90,6 +90,7 @@ public class BaseScreen {
         options.setCapability("appWaitPackage", "com.eemphasys.einspectionplus");
         options.setCapability("ignoreHiddenApiPolicyError", true);
         options.setCapability("user", "10");
+        options.setCapability("no-reset", false);
 
         try {
             driver = new AndroidDriver(new URL(" http://127.0.0.1:4723/"), options);
@@ -184,6 +185,7 @@ public class BaseScreen {
         driver.findElement(AppiumBy.androidUIAutomator(
                 "new UiScrollable(new UiSelector().className(\"android.widget.ScrollView\")).scrollToEnd(1)"));
     }
+
     @SneakyThrows
     public void scrollGestureByElement(WebElement element, String elementName) throws Exception {
         try {
@@ -377,8 +379,6 @@ public class BaseScreen {
     }
 
     //public void addLog(Status status, String message){ ExtentReportListener.getTest().log(status ,message );}
-
-
 
 
 }

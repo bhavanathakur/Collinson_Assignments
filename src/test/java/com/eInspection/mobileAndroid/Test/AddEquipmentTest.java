@@ -24,7 +24,7 @@ public class AddEquipmentTest extends BaseScreen {
     SearchResultScreen searchResultScreen;
     LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
     LogDescription.LoginTestLogs loginTestLogs;
-    SearchResultScreen searchResultScreen;
+    
 
     public AddEquipmentTest() {
         super();
@@ -43,7 +43,7 @@ public class AddEquipmentTest extends BaseScreen {
         searchResultScreen = new SearchResultScreen();
         addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
-        searchResultScreen = new SearchResultScreen();
+
     }
 
 
@@ -77,7 +77,7 @@ public class AddEquipmentTest extends BaseScreen {
         waitFor(8000);
         customerConfiguration.setUnitNumber(addEquipmentScreen.getUnitNumberText());
         waitFor(4000);
-        addLog(Status.INFO,"Unit number is: "+customerConfiguration.getUnitNumber());
+        addLog(Status.INFO, "Unit number is: " + customerConfiguration.getUnitNumber());
         waitFor(2000);
     }
 
@@ -110,7 +110,7 @@ public class AddEquipmentTest extends BaseScreen {
         waitFor(8000);
         customerConfiguration.setUnitNumber(addEquipmentScreen.getUnitNumberText());
         waitFor(4000);
-        addLog(Status.INFO,"Unit number is: "+customerConfiguration.getUnitNumber());
+        addLog(Status.INFO, "Unit number is: " + customerConfiguration.getUnitNumber());
         waitFor(2000);
     }
 
