@@ -42,6 +42,10 @@ public class LogDescription {
 
     public class VerifyMeterUpdateAndReplaceTestLogs {
         public final String VERIFY_METER_UPDATE_REPLACE_TEST_START = "Verify Meter Update and Replace Test Started";
+        public final String METER_UPDATE_SUCCESSFUL = "Meter reading updated successfully";
+        public final String METER_REPLACE_SUCCESSFUL = "Meter sequence count is increased, Meter Replaced successful";
+        public final String METER_REPLACE_FAILED = "Meter sequence count is not increased, Meter Replaced is failed";
+
     }
 
 

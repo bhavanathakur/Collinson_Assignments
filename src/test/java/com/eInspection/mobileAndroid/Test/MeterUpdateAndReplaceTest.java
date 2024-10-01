@@ -2,12 +2,15 @@ package com.eInspection.mobileAndroid.Test;
 
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
+import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
+@Listeners(ExtentReportListener.class)
 public class MeterUpdateAndReplaceTest extends BaseScreen {
 
     SettingsStartScreen settingsStartScreen;
@@ -85,7 +88,8 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         waitFor(5000);
         defaultFormScreen.performActivitySignature();
         waitFor(30000);
-        Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),"Meter reading updated successfully");
+        Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),
+                meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL) ;
     }
 
     public void clickOnMeterReading() throws Exception {
@@ -130,17 +134,18 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         waitFor(5000);
         defaultFormScreen.performActivitySignature();
         waitFor(30000);
-        Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),"Meter reading updated successfully");
+        Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL);
         inspectionScreen.clickOkButtonForNoActivity();
         waitFor(10000);
         inspectionScreen.clickOnBackButton();
+        waitFor(5000);
         clickOnMeterReading();
         waitFor(5000);
+        inspectionScreen.scrollToMeterReading();
+        waitFor(5000);
         int newMeterReadingSequence=inspectionScreen.getMeterSequence();
-        Assert.assertTrue(newMeterReadingSequence >meterSequence ,
-                "Expected the sequence to increase. Meter: " + meterSequence + ", New Meter Reading Sequence: " + newMeterReadingSequence);
-
-
+        assertTrue(newMeterReadingSequence >meterSequence,
+                meterUpdateAndReplaceTestLogs.METER_REPLACE_SUCCESSFUL, meterUpdateAndReplaceTestLogs.METER_REPLACE_FAILED);
     }
 
 }
