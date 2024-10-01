@@ -14,6 +14,8 @@
             <class name="com.eInspection.mobileAndroid.Test.CreateServiceOrderTest"/>
             <class name="com.eInspection.mobileAndroid.Test.InspectionActivityTest"/>
             <class name="com.eInspection.mobileAndroid.Test.CreateRegenerateSOTest"/>
+            <class name="com.eInspection.mobileAndroid.Test.CycleCountTest"/>
+            <class name="com.eInspection.mobileAndroid.Test.BarcodeScanTest"/>
         </classes>
     </test>
 </suite>

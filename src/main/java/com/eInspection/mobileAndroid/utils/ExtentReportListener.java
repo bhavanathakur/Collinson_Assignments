@@ -355,9 +355,13 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
             message.setRecipients(Message.RecipientType.TO,
 //                                  InternetAddress.parse("nmasekar@e-emphasys.com,akshay@mobiuso.com,agangan@vitaledge.com,spathare@e-emphasys.com,rani@mobiuso.com,sagar@mobiuso.com,lsabat@e-emphasys.com,rjoseph@e-emphasys.com,admello@e-emphasys.com"));
 
+<<<<<<< HEAD
                     InternetAddress.parse
                             ("sagar@mobiuso.com"));
 
+=======
+                    InternetAddress.parse("rani@mobiuso.com"));
+>>>>>>> ad887810321fec469092fa9c33a52ffccdd933b6
             //,sagar@mobiuso.com,bhavana.thakur@mobiuso.com,akshay@mobiuso.com
 
             String subject = "";

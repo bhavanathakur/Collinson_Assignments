@@ -61,8 +61,8 @@ public class CheckinActivityTest extends BaseScreen {
         searchResultScreen = new SearchResultScreen();
     }
 
-
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC07:-Verify Checkin Activity Test")
+///retryAnalyzer = RetryAnalyzer.class,
+    @Test(priority = 0, description = "TC07:-Verify Checkin Activity Test")
     public void verifyCheckinActivityTest() throws Exception {
         addLog(Status.INFO, checkinActivityTestLogs.VERIFY_CHECKIN_ACTIVITY_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -81,10 +81,11 @@ public class CheckinActivityTest extends BaseScreen {
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         equipmentDetailScreen.clickActionButton();
         actionScreen.clickCheckinTab();
-
-        waitFor(2000);
+        waitFor(3000);
         checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
         checkinSelectFormScreen.clickCheckinDefaultForm();
+        driver.hideKeyboard();
+        waitFor(3000);
         checkinSelectFormScreen.clickStartNewDialog();
         waitFor(2000);
         defaultFormScreen.clickCameraIcon();

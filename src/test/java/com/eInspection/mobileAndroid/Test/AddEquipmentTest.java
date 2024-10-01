@@ -24,7 +24,7 @@ public class AddEquipmentTest extends BaseScreen {
     SearchResultScreen searchResultScreen;
     LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
     LogDescription.LoginTestLogs loginTestLogs;
-    
+
 
     public AddEquipmentTest() {
         super();
