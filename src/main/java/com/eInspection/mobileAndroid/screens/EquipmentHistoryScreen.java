@@ -70,7 +70,7 @@ public class EquipmentHistoryScreen extends BaseScreen {
     }
 
     public String getTransactionIdFromFirstRecord() throws Exception{
-        WebElement transactionIdText = driver.findElement(By.id(cust.getProperty("transactionIdTextDate")));
+        WebElement transactionIdText = driver.findElement(By.xpath(cust.getProperty("transactionIdTextDate")));
         waitForElement(transactionIdText, ElementsName.Transaction_Id_Text);
         waitFor(2000);
         String transactionNumber = transactionIdText.getText();
