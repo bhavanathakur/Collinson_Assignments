@@ -36,10 +36,10 @@ public class ElementsName extends BaseScreen {
 
 
     //HamburgerMenuPage
-    public static String Hamburger_Menu = "Hamburger Menu on Hamburger Menu Screen";
-    public static String Add_Equipment_Tab = "Add Equipment Tab on Hamburger Menu Screen";
-    public static String In_Progress_Tab = "In Progress Tab on Hamburger Menu Screen";
-    public static String Cycle_Count_Tab = "Cycle Count Tab on Hamburger Menu Screen";
+    public static String Hamburger_Menu = "Click Hamburger Menu on Hamburger Menu Screen";
+    public static String Add_Equipment_Tab = "Click Add Equipment Tab on Hamburger Menu Screen";
+    public static String In_Progress_Tab = "Click In Progress Tab on Hamburger Menu Screen";
+    public static String Cycle_Count_Tab = "Click Cycle Count Tab on Hamburger Menu Screen";
 
 
     //HomePage
@@ -105,6 +105,13 @@ public class ElementsName extends BaseScreen {
     public static String YardName = "Enter Yard Name on Signature form";
     public static String Signature_Pad = "Signature Pad on Signature form";
 
+    public static String meterReadingOption ="Meter Reading Option on Inspection form";
+
+    public static String currentMeterReadingOption="Current Meter Reading Option on Inspection Default Form";
+
+    public static String  yesOptionForMeterReadingOption="Yes for Meter Reading Option on Inspection form";
+
+    public static String  lastMeterReadingOption="Last Meter Reading Option on Inspection Default Form";
 
     //Attach media screen
     public static String Gallery_Icon = "Gallery Icon on Attach media screen";

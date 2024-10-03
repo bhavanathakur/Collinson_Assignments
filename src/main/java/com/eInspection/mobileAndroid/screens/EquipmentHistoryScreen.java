@@ -29,13 +29,14 @@ public class EquipmentHistoryScreen extends BaseScreen {
         waitFor(10000);
     }
 
-    public boolean isRegenerateServiceOrderSuccessMessageDisplayed() throws Exception
+    public String isRegenerateServiceOrderSuccessMessageDisplayed() throws Exception
     {
         waitFor(15000);
         WebElement successRegenerateOrderMessage= driver.findElement(By.xpath(cust.getProperty("successRegenerateOrderMessage")));
         waitForElement(successRegenerateOrderMessage,ElementsName.successRegenerateOrderMessage);
+        String successString=successRegenerateOrderMessage.getText();
         addLog(Status.INFO,"Success Regenerate SO Order Popup is displayed");
-        return successRegenerateOrderMessage.isDisplayed();
+        return successString;
     }
 
     public String getEquipmentHistoryTitle() throws Exception{

@@ -381,6 +381,14 @@ public class BaseScreen {
     //public void addLog(Status status, String message){ ExtentReportListener.getTest().log(status ,message );}
 
 
+    public void clickUsingAction(WebElement element)
+    {
+        Actions actions = new Actions(driver);
+        actions.moveToElement(element).click().perform();
+    }
+
+
+
 }
 
 

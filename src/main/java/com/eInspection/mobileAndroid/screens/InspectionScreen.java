@@ -2,9 +2,16 @@ package com.eInspection.mobileAndroid.screens;
 
 
 import com.aventstack.extentreports.Status;
+import io.appium.java_client.TouchAction;
+import io.appium.java_client.android.nativekey.AndroidKey;
+import io.appium.java_client.android.nativekey.KeyEvent;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
+import io.appium.java_client.touch.offset.ElementOption;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+//import io.appium.java_client.MobileElement;
+
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.PageFactory;
 
 public class InspectionScreen extends BaseScreen {
@@ -43,7 +50,7 @@ public class InspectionScreen extends BaseScreen {
     }
 
     public void clickCoolingSystemOption() throws Exception {
-        waitFor(5000);
+        waitFor(10000);
         WebElement coolingSystemOption= driver.findElement(By.xpath(cust.getProperty("coolingSystem")));
         waitForElement(coolingSystemOption,ElementsName.Cooling_System);
         clickOn(coolingSystemOption,ElementsName.Cooling_System);
@@ -189,5 +196,109 @@ public class InspectionScreen extends BaseScreen {
         System.out.println(serviceOrder);
         return serviceOrder;
     }
+
+    public void clickMeterReadingOption() throws Exception {
+        waitFor(15000);
+        scrollGesture("Meter Reading");
+        waitFor(5000);
+        WebElement meterReadingOption= driver.findElement(By.xpath(cust.getProperty("meterReadingOption")));
+        waitForElement(meterReadingOption,ElementsName.meterReadingOption);
+        clickOn(meterReadingOption,ElementsName.meterReadingOption);
+        addLog(Status.INFO,"Clicked on Meter Reading form option");
+        waitFor(3000);
+    }
+
+    public void enterCurrentMeterReading(String meterReading) throws Exception {
+        waitFor(5000);
+        scrollGesture("Current Meter Reading");
+        waitFor(10000);
+        WebElement currentMeterReadingOption = driver.findElement(By.xpath(cust.getProperty("currentMeterReadingOption")));
+        if (currentMeterReadingOption.isEnabled()) {
+            // Tap to focus using W3C Actions
+            clickUsingAction(currentMeterReadingOption);
+            // Clear existing text
+            currentMeterReadingOption.clear();
+            // Enter new value
+            currentMeterReadingOption.sendKeys(meterReading);
+            // Optionally, hide the keyboard
+            driver.hideKeyboard();
+            addLog(Status.INFO, "Entered Current Meter Reading Option on Inspection Default Form");
+            waitFor(5000);
+        }
+        else{
+            System.out.println("element not available");
+        }
+    }
+    public String isMeterReadingUpdatedSuccessMessageDisplayed() throws Exception {
+
+        waitFor(5000);
+        WebElement meterReadingUpdatedSuccessOption= driver.findElement(By.xpath(cust.getProperty("meterReadingUpdatedSuccessOption")));
+        waitForElement(meterReadingUpdatedSuccessOption, ElementsName.SuccessServiceOrderMessage);
+        String successString=meterReadingUpdatedSuccessOption.getText();
+        addLog(Status.INFO,"Success  is displayed");
+        return successString;
+    }
+
+    public void clickYesForMeterReadingOption() throws Exception {
+        waitFor(5000);
+        scrollGesture("Current Meter Reading");
+        WebElement yesOptionForMeterReadingOption= driver.findElement(By.xpath(cust.getProperty("yesOptionForMeterReadingOption")));
+        waitForElement(yesOptionForMeterReadingOption,ElementsName.yesOptionForMeterReadingOption);
+        clickOn(yesOptionForMeterReadingOption,ElementsName.yesOptionForMeterReadingOption);
+        addLog(Status.INFO,"Clicked on Yes for Meter Reading form option");
+        waitFor(3000);
+    }
+
+    public void scrollToMeterReading() throws Exception {
+        waitFor(5000);
+        scrollGesture("Current Meter Reading");
+    }
+
+    public void enterLastMeterReading(String meterReading) throws Exception {
+        waitFor(5000);
+        WebElement lastMeterReadingOption= driver.findElement(By.xpath(cust.getProperty("lastMeterReadingOption")));
+        waitFor(5000);
+
+        if (lastMeterReadingOption.isEnabled())
+        {
+            clickUsingAction(lastMeterReadingOption);
+            waitFor(5000);
+            lastMeterReadingOption.clear();
+            waitFor(3000);
+            lastMeterReadingOption.sendKeys(meterReading);
+            waitFor(3000);
+            driver.hideKeyboard();
+        }
+        else {
+            System.out.println("element not available to click");
+        }
+        addLog(Status.INFO,"Entered Last Meter Reading Option on Inspection Default Form");
+        waitFor(5000);
+    }
+
+    public int getMeterSequence() throws Exception {
+        waitFor(5000);
+        WebElement meterSequenceLabel= driver.findElement(By.xpath(cust.getProperty("meterSequenceLabel")));
+        waitFor(5000);
+        String meterSequence=meterSequenceLabel.getText();
+        int colonIndex = meterSequence.indexOf(':');
+        // Extract the substring starting after the colon and trim any whitespace
+        int meterSequenceValue = Integer.parseInt(meterSequence.substring(colonIndex + 1).trim());
+        return meterSequenceValue;
+    }
+
+
+    public void clickOnBackButton() throws Exception {
+
+        waitFor(5000);
+        WebElement backButtonDashBoard= driver.findElement(By.xpath(cust.getProperty("backButtonDashBoard")));
+        waitFor(5000);
+        backButtonDashBoard.click();
+    }
+
+
+
+
+
 
 }
