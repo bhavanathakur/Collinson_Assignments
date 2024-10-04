@@ -12,6 +12,7 @@ public class ElementsName extends BaseScreen {
     public static String Enter_Password_TextBox = "Enter Enter Password TextBox on Login Screen";
     public static String App_Version = "App Version on Login Screen";
 
+
     //SettingsStartScreen
     public static String Settings_Btn = "Enter Settings Btn on Settings Start Screen";
     public static String Save_Btn = "Enter Save Btn on Settings Start Screen";
@@ -20,6 +21,7 @@ public class ElementsName extends BaseScreen {
     public static String Popup_No_Btn = "Enter Popup No Btn on Settings Start Screen";
     public static String Enter_Tenant_Code_TextBox = "Enter Tenant Code TextBox on Settings Start Screen";
     public static String Enter_Service_URL_TextBox = "Enter Service URL TextBox on Settings Start Screen";
+    public static String Diagnostics_Btn = "Diagnostics Btn on Settings Start Screen";
 
 
     //AddEquipmentPage
@@ -40,6 +42,7 @@ public class ElementsName extends BaseScreen {
     public static String Add_Equipment_Tab = "Add Equipment Tab on Hamburger Menu Screen";
     public static String In_Progress_Tab = "In Progress Tab on Hamburger Menu Screen";
     public static String Cycle_Count_Tab = "Cycle Count Tab on Hamburger Menu Screen";
+    public static String Collect_Diagnostics_Btn = "Collect diagnostics btn on Hamburger Menu Screen";
 
 
     //HomePage
@@ -161,5 +164,11 @@ public class ElementsName extends BaseScreen {
     public static String First_Record_Menu = "First Record Menu on Equipment History Menu screen";
     public static String Download_Pdf = "Download Pdf on Equipment History Menu screen";
     public static String Pdf_Doc_Share_Button = "Pdf Doc Share Button on Equipment History Menu screen";
+
+    //    Test Network speed
+    public static String Send_Report_Btn = "Send Report Btn on Test network speed screen";
+    public static String Test_Again_Btn = "Test Again Btn on Test network speed screen";
+    public static String Test_Completed_Text = "Test Completed Text on Test network speed screen";
+    public static String Diagnostics_Attachment_zip = "Diagnostics attachment zip on Test network speed screen";
 
 }

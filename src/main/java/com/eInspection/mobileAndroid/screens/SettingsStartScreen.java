@@ -83,4 +83,14 @@ public class SettingsStartScreen extends BaseScreen {
         clickPopupYesBtn();
         waitFor(10000);
     }
+
+    public void clickDiagnosticsBtn() throws Exception {
+        WebElement diagnosticsBtn = driver.findElement(By.id("diagnosticsBtn"));
+//        WebElement diagnosticsBtn = driver.findElement(By.xpath("diagnosticsBtn"));
+        waitForElement(diagnosticsBtn, ElementsName.Diagnostics_Btn);
+        clickOn(diagnosticsBtn, ElementsName.Diagnostics_Btn);
+        addLog(Status.INFO, "Clicked Diagnostics Button");
+    }
+
 }
+

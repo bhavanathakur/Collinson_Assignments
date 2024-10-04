@@ -47,5 +47,11 @@ public class LogDescription {
 
     }
 
+    public class TestNetworkSpeedLogs {
+        public final String COLLECT_DIAGNOSTICS_SUCCESS_MESSAGE = "Collect Diagnostics test ran success message matches with expected value.";
+        public final String COLLECT_DIAGNOSTICS_FAIL_MESSAGE = "Collect Diagnostics test didn't ran. Test failed.";
+
+    }
+
 
 }
