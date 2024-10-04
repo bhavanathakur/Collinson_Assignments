@@ -203,6 +203,7 @@ public class InspectionScreen extends BaseScreen {
         waitFor(5000);
         WebElement meterReadingOption= driver.findElement(By.xpath(cust.getProperty("meterReadingOption")));
         waitForElement(meterReadingOption,ElementsName.meterReadingOption);
+        waitFor(5000);
         clickOn(meterReadingOption,ElementsName.meterReadingOption);
         addLog(Status.INFO,"Clicked on Meter Reading form option");
         waitFor(3000);
@@ -241,7 +242,8 @@ public class InspectionScreen extends BaseScreen {
 
     public void clickYesForMeterReadingOption() throws Exception {
         waitFor(5000);
-        scrollGesture("Current Meter Reading");
+        scrollGesture("Total Meter Reading");
+        waitFor(3000);
         WebElement yesOptionForMeterReadingOption= driver.findElement(By.xpath(cust.getProperty("yesOptionForMeterReadingOption")));
         waitForElement(yesOptionForMeterReadingOption,ElementsName.yesOptionForMeterReadingOption);
         clickOn(yesOptionForMeterReadingOption,ElementsName.yesOptionForMeterReadingOption);

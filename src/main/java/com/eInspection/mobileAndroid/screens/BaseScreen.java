@@ -161,7 +161,10 @@ public class BaseScreen {
 
     public void scrollToText(String text) {
         try {
-            driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector()).scrollIntoView(text(\"" + text + "\"));"));
+            //driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector()).scrollIntoView(text(\"" + text + "\"));"));
+            driver.findElement(AppiumBy.androidUIAutomator( "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text(\"" + text + "\"));"));
+
+
         } catch (Exception e) {
 //            addLog(Status.FAIL, Constants.ErrorMessage);
             throw e;
@@ -171,9 +174,11 @@ public class BaseScreen {
     @SneakyThrows
     public void scrollGesture(String text) throws Exception {
         try {
-            driver.findElement(AppiumBy.androidUIAutomator(
-                    "new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"" + text + "\"));"
-            ));
+//            driver.findElement(AppiumBy.androidUIAutomator(
+//                    "new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"" + text + "\"));"
+//
+            driver.findElement(AppiumBy.androidUIAutomator( "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text(\"" + text + "\"));"));
+
             waitFor(2000);
         } catch (Exception e) {
             throw e;
@@ -202,6 +207,7 @@ public class BaseScreen {
             throw e;
         }
     }
+
 
 
     @SneakyThrows

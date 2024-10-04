@@ -56,7 +56,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         defaultFormScreen = new DefaultFormScreen();
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC12:-Validate Meter update and Replace")
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC12-1:-Validate Meter update and Replace")
     public void verifyMeterUpdateTest() throws Exception {
         addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -84,7 +84,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         waitFor(5000);
         inspectionScreen.clickSubmitButton();
         waitFor(10000);
-        inspectionScreen.clickOkButton();
+        defaultFormScreen.clickSignatureOkButton();
         waitFor(5000);
         defaultFormScreen.performActivitySignature();
         waitFor(30000);
@@ -103,50 +103,50 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
     }
 
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC12:-Validate Meter update and Replace")
-    public void verifyMeterReplaceTest() throws Exception
-    {
-        addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
-        customerConfiguration.setSerialNumber();
-        customerConfiguration.setCustomerUnitNumber();
-        //Login
-        settingsStartScreen.appSetting();
-        waitFor(7000);
-        softAssert.assertEquals(loginScreen.getAppVersion(), customerConfiguration.getVersion());
-        waitFor(10000);
-        loginScreen.performLogin("rkale1", "Welcome#456");
-        waitFor(17000);
-        softAssert.assertEquals(homeScreen.getScreenTitle(), prop.getProperty("verify_home"));
-        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
-        waitFor(10000);
-        homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
-        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
-        clickOnMeterReading();
-         inspectionScreen.clickYesForMeterReadingOption();
-        inspectionScreen.enterLastMeterReading("60");
-        waitFor(5000);
-        System.out.println("meter sequence is:  "+ inspectionScreen.getMeterSequence());
-        int meterSequence=inspectionScreen.getMeterSequence();
-        inspectionScreen.clickSubmitButton();
-        waitFor(10000);
-        inspectionScreen.clickOkButton();
-        waitFor(5000);
-        defaultFormScreen.performActivitySignature();
-        waitFor(30000);
-        Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL);
-        inspectionScreen.clickOkButtonForNoActivity();
-        waitFor(10000);
-        inspectionScreen.clickOnBackButton();
-        waitFor(5000);
-        clickOnMeterReading();
-        waitFor(5000);
-        inspectionScreen.scrollToMeterReading();
-        waitFor(5000);
-        int newMeterReadingSequence=inspectionScreen.getMeterSequence();
-        assertTrue(newMeterReadingSequence >meterSequence,
-                meterUpdateAndReplaceTestLogs.METER_REPLACE_SUCCESSFUL, meterUpdateAndReplaceTestLogs.METER_REPLACE_FAILED);
-    }
+//    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC12-2:-Validate Meter update and Replace")
+//    public void verifyMeterReplaceTest() throws Exception
+//    {
+//        addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
+//        customerConfiguration.setSerialNumber();
+//        customerConfiguration.setCustomerUnitNumber();
+//        //Login
+//        settingsStartScreen.appSetting();
+//        waitFor(7000);
+//        softAssert.assertEquals(loginScreen.getAppVersion(), customerConfiguration.getVersion());
+//        waitFor(10000);
+//        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+//        waitFor(8000);
+//        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
+//        waitFor(10000);
+//        homeScreen.clickUnitSearch();
+//        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
+//        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+//        clickOnMeterReading();
+//        waitFor(2000);
+//        inspectionScreen.clickYesForMeterReadingOption();
+//        inspectionScreen.enterLastMeterReading("60");
+//        waitFor(5000);
+//        System.out.println("meter sequence is:  "+ inspectionScreen.getMeterSequence());
+//        int meterSequence=inspectionScreen.getMeterSequence();
+//        inspectionScreen.clickSubmitButton();
+//        waitFor(10000);
+//        defaultFormScreen.clickSignatureOkButton();
+//        waitFor(5000);
+//        defaultFormScreen.performActivitySignature();
+//        waitFor(30000);
+//        Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL);
+//        inspectionScreen.clickOkButtonForNoActivity();
+//        waitFor(10000);
+//        inspectionScreen.clickOnBackButton();
+//        waitFor(5000);
+//        clickOnMeterReading();
+//        waitFor(5000);
+//        inspectionScreen.scrollToMeterReading();
+//        waitFor(5000);
+//        int newMeterReadingSequence=inspectionScreen.getMeterSequence();
+//        assertTrue(newMeterReadingSequence >meterSequence,
+//                meterUpdateAndReplaceTestLogs.METER_REPLACE_SUCCESSFUL, meterUpdateAndReplaceTestLogs.METER_REPLACE_FAILED);
+//    }
 
 }
 

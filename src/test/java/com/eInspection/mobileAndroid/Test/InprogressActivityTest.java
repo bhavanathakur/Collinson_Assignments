@@ -233,9 +233,9 @@ public class InprogressActivityTest extends BaseScreen {
             checkinSelectFormScreen.clickStartNewDialog();
             waitFor(2000);
             defaultFormScreen.clickCameraIcon();
-            waitFor(2000);
+            waitFor(3000);
             attachMediaScreen.clickImageTab();
-            waitFor(2000);
+            waitFor(3000);
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
