@@ -82,4 +82,45 @@ CustomerConfiguration customerConfiguration;
         clickPopupYesBtn();
         waitFor(10000);
     }
+
+    public void ClickOnOfflineModeToggle() throws Exception {
+        waitFor(5000);
+        WebElement offlineModeToggle= driver.findElement(By.xpath(cust.getProperty("offlineModeToggle")));
+        waitFor(5000);
+        clickOn(offlineModeToggle,ElementsName.Offline_Toggle);
+        addLog(Status.INFO,"Clicked on Offline Mode button");
+
+    }
+
+    public void clickPopupYesBtnForOfflineMode() throws Exception {
+        try{
+            WebElement yesForOfflineMode= driver.findElement(By.xpath(cust.getProperty("yesForOfflineMode")));
+            waitForElement(yesForOfflineMode,ElementsName.Popup_Yes_Btn);
+            clickOn(yesForOfflineMode,ElementsName.Popup_Yes_Btn);
+            waitFor(5000);
+            addLog(Status.INFO,"Clicked Popup Yes Button");}
+        catch (Exception e){
+            addLog(Status.INFO,"Popup Yes Button is not displayed");
+        }
+    }
+
+    public void clickOnSettingsIcon() throws Exception {
+        waitFor(5000);
+        WebElement settingsIcon= driver.findElement(By.xpath(cust.getProperty("settingsIcon")));
+        waitFor(5000);
+        clickOn(settingsIcon,ElementsName.Settings_Btn);
+        addLog(Status.INFO,"Clicked on Settings Icon on Hamburger Menu");
+
+
+    }
+
+    public String getOfflineSuccessMessage() throws Exception
+    {
+        waitFor(5000);
+        WebElement offlineModeSuccessMessage= driver.findElement(By.xpath(cust.getProperty("offlineModeSuccessMessage")));
+        waitForElement(offlineModeSuccessMessage, ElementsName.OfflineModeActivated);
+        String successString=offlineModeSuccessMessage.getText();
+        return successString;
+    }
+
 }

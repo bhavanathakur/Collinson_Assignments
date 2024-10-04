@@ -20,4 +20,55 @@ public class EquipmentDetailScreen extends BaseScreen{
     addLog(Status.INFO,"Clicked on action button.");
     waitFor(3000);
     }
+
+    public void clickDownloadOfflineButton() throws Exception {
+        WebElement downloadOfflineButton = driver.findElement(By.xpath(cust.getProperty("downloadOfflineButton")));
+        waitForElement(downloadOfflineButton,ElementsName.Download_Offline_Button);
+        clickOn(downloadOfflineButton,ElementsName.Download_Offline_Button);
+        addLog(Status.INFO,"Clicked on Download Offline button.");
+        waitFor(3000);
+    }
+
+    public void clickButtonAndWaitForLoadingIcon() throws Exception {
+        // Locate the button element
+        clickDownloadOfflineButton();
+        int waitTime = 10;
+        // Wait for the loading icon to appear
+        waitFor(5000);
+        while (isLoadingIconPresent(By.xpath(cust.getProperty("loadingIcon")), 10)) {
+            // If loading icon is still present, increase wait time by 10 seconds
+            waitTime += 10;
+        }
+    }
+
+    public String getDownloadSuccessMessage() throws Exception
+    {
+
+        waitFor(5000);
+        WebElement successDownloadMessage= driver.findElement(By.xpath(cust.getProperty("successDownloadMessage")));
+        waitForElement(successDownloadMessage, ElementsName.SuccessServiceOrderMessage);
+        String successString=successDownloadMessage.getText();
+        return successString;
+    }
+
+    public void clickOkButton() throws Exception {
+        waitFor(5000);
+        WebElement okButtonForSuccessDownload= driver.findElement(By.xpath(cust.getProperty("okButtonForSuccessDownload")));
+        waitForElement(okButtonForSuccessDownload,ElementsName.Ok_Button_Download_Offline);
+        clickOn(okButtonForSuccessDownload,ElementsName.Ok_Button_Download_Offline);
+        addLog(Status.INFO,"Clicked on Ok button on Download offline popup");
+        waitFor(5000);
+    }
+
+    public void clickOnBackButton() throws Exception {
+
+        waitFor(5000);
+        WebElement backButtonDashBoard= driver.findElement(By.xpath(cust.getProperty("backButtonDashBoard")));
+        waitFor(5000);
+        backButtonDashBoard.click();
+        addLog(Status.INFO,"Clicked on back button");
+
+    }
+
+
 }

@@ -20,6 +20,12 @@ public class ElementsName extends BaseScreen{
     public static String Popup_No_Btn = "Enter Popup No Btn on Settings Start Screen";
     public static String Enter_Tenant_Code_TextBox = "Enter Tenant Code TextBox on Settings Start Screen";
     public static String Enter_Service_URL_TextBox = "Enter Service URL TextBox on Settings Start Screen";
+    public static String Offline_Toggle = "Clicked on Offline Toggle button";
+
+    public static String OfflineModeActivated = "Success Offline mode activated message is shown";
+
+
+    public static String OfflineFailedModeActivated = "Failed Offline mode activated message is shown";
 
 
     //AddEquipmentPage
@@ -57,6 +63,15 @@ public class ElementsName extends BaseScreen{
 
 //EquipmentDetailScreen
     public static String Action_button = "Action button on Equipment Detail Screen";
+
+    public static String Download_Offline_Button = "Download Offline button on Equipment Detail Screen";
+
+    public static String SuccessMessage_Download_Offline = "Success message on Download offline popup";
+
+    public static String FailureMessage_Download_Offline = "Failure message on download offline popup ";
+
+
+    public static String Ok_Button_Download_Offline="Ok button on Download Offline popup";
 
 
 //ActionScreen
@@ -104,6 +119,7 @@ public class ElementsName extends BaseScreen{
 
     public static String meterReadingOption ="Meter Reading Option on Inspection form";
 
+
     public static String currentMeterReadingOption="Current Meter Reading Option on Inspection Default Form";
 
     public static String  yesOptionForMeterReadingOption="Yes for Meter Reading Option on Inspection form";
@@ -123,6 +139,8 @@ public class ElementsName extends BaseScreen{
 
     public static String NoButtonOfServiceOrder ="No Button of ServiceOrder";
     public static String SuccessServiceOrderMessage = "Success Service Order Message on Service order";
+
+
 
     public static String OKButtonOfServiceOrder = "Ok button for not creating Service order";
     public static String   successServiceOrderMessage="Success Regenerate SO Popup is displayed";

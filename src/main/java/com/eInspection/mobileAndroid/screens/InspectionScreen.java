@@ -235,7 +235,7 @@ public class InspectionScreen extends BaseScreen {
         WebElement meterReadingUpdatedSuccessOption= driver.findElement(By.xpath(cust.getProperty("meterReadingUpdatedSuccessOption")));
         waitForElement(meterReadingUpdatedSuccessOption, ElementsName.SuccessServiceOrderMessage);
         String successString=meterReadingUpdatedSuccessOption.getText();
-        addLog(Status.INFO,"Success  is displayed");
+        addLog(Status.INFO,"Success message is displayed");
         return successString;
     }
 
@@ -294,11 +294,8 @@ public class InspectionScreen extends BaseScreen {
         WebElement backButtonDashBoard= driver.findElement(By.xpath(cust.getProperty("backButtonDashBoard")));
         waitFor(5000);
         backButtonDashBoard.click();
+        addLog(Status.INFO,"Clicked on back button from Equipment History screen");
+
     }
-
-
-
-
-
 
 }

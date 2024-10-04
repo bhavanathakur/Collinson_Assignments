@@ -49,4 +49,17 @@ public class LogDescription {
     }
 
 
+    public class VerifyOfflineCheckInInspectionCheckOutTestLogs {
+        public final String VERIFY_OFFLINE_CHECKIn_INSPECTION_CHECKOUT_TEST_START = "Verify Offline CheckIn, Inspection and Checkout Test Started";
+
+        public final String SUCCESS_DOWNLOAD_OFFLINE = "Unit configurations are saved for offline use.";
+
+        public final String SUCCESS_OFFLINE_Mode = "Offline Mode is Activated";
+
+        public final String SUCCESS_ONLINE_Mode = "Switched to Online mode successfully";
+
+        public final String Failed_ONLINE_Mode = "Failed to Switch to Online mode successfully";
+
+    }
+
 }
