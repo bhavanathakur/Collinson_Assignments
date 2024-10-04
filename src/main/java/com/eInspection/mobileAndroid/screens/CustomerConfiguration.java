@@ -25,6 +25,8 @@ public class CustomerConfiguration extends BaseScreen {
     static String barcodeNumber;
     static String driverName;
     static String yardName;
+    static String inprogressTransactionId;
+    static String isDefaultFormPresentStatus;
 
     //  static String customerName;
     public String abc;
@@ -139,4 +141,17 @@ public class CustomerConfiguration extends BaseScreen {
         return barcodeNumber;
     }
 
+    public void setInprogressTransactionId(String inprogressTransactionId) {
+        reader.setCellData(customerName, "inprogress_Transaction_Id", 2, inprogressTransactionId);
+    }
+
+    public String getInprogressTransactionId() {
+        this.inprogressTransactionId = reader.getCellData(customerName, "inprogress_Transaction_Id", 2);
+        return inprogressTransactionId;
+    }
+
+    public String getDefaultFormPresentStatus() {
+        this.isDefaultFormPresentStatus = reader.getCellData(customerName, "is_default_form_present_status_present*", 2);
+        return isDefaultFormPresentStatus;
+    }
 }

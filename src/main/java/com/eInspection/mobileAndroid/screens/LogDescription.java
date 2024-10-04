@@ -47,6 +47,16 @@ public class LogDescription {
 
     }
 
+    public class InprogressActivityTestLogs {
+        public final String VERIFY_INPROGRESS_ACTIVITY_CONTINUE_TEST_START = "Verify Checkin Activity Test started";
+
+        public final String VERIFY_INPROGRESS_ACTIVITY_SUBMIT_TEST_START = "Verify Checkin Activity Test started";
+
+        public final String VERIFY_INPROGRESS_ACTIVITY_DELETE_TEST_START = "Verify Checkin Activity Test started";
+
+    }
+
+
 
     public class CreateServiceOrderTestLogs {
         public final String VERIFY_SERVICE_ORDER_TEST_START = "Verify Create Service Order Test Started";
@@ -66,3 +76,4 @@ public class LogDescription {
 
 
 }
+

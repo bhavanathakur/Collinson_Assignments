@@ -65,14 +65,13 @@ public class InspectionActivityTest extends BaseScreen {
     @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC10:-Verify Inspection Activity Test")
     public void verifyInspectionActivityTest() throws Exception {
         addLog(Status.INFO, inspectionActivityTestLogs.VERIFY_INSPECTION_ACTIVITY_TEST_START);
+        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
         customerConfiguration.setSerialNumber();
         customerConfiguration.setCustomerUnitNumber();
 
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-        waitFor(8000);
-        //assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
         waitFor(10000);
 
         homeScreen.clickUnitSearch();
@@ -101,6 +100,7 @@ public class InspectionActivityTest extends BaseScreen {
         waitFor(4000);
         defaultFormScreen.clickSignatureTab();
         defaultFormScreen.performActivitySignature();
+        waitFor(8000);
         assertion(defaultFormScreen.getActivitySuccessPopUp(),prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
         waitFor(8000);
         defaultFormScreen.clickOkButton();
@@ -115,7 +115,10 @@ public class InspectionActivityTest extends BaseScreen {
         equipmentHistoryScreen.clickDownloadPdf();
         waitFor(7000);
         assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
-
+    }
+        else{
+        addLog(Status.INFO,"Default form is not present");
+    }
     }
 
     @AfterMethod(alwaysRun = true)

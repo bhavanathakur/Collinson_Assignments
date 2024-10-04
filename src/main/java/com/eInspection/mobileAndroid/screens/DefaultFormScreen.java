@@ -131,20 +131,29 @@ public class DefaultFormScreen extends BaseScreen{
 
 
     public String getActivitySuccessPopUp() throws Exception{
-        WebElement activitySuccessPopup = driver.findElement(By.id(cust.getProperty("activitySuccessPopup")));
+        WebElement activitySuccessPopup = driver.findElement(By.xpath(cust.getProperty("activitySuccessPopup")));
         waitForElement(activitySuccessPopup,ElementsName.Activity_Success_Button);
-        waitFor(2000);
+        waitFor(5000);
         return activitySuccessPopup.getText();
     }
 
-    public void clickOkButton() throws Exception{
+    public void clickSignatureOkButton() throws Exception{
         waitFor(3000);
-        WebElement activityOkButton = driver.findElement(By.id(cust.getProperty("activityOkButton")));
+        WebElement activityOkButton = driver.findElement(By.id(cust.getProperty("signatureWarningOkButton")));
         waitForElement(activityOkButton, ElementsName.Activity_Okay_Button);
-        waitFor(3000);
+        waitFor(5000);
         clickOn(activityOkButton, ElementsName.Activity_Okay_Button);
-        waitFor(8000);
+        waitFor(5000);
         addLog(Status.INFO,"Clicked on Activity Okay button");
+    }
+
+    public void clickOkButton() throws Exception {
+        waitFor(10000);
+        WebElement submitButton= driver.findElement(By.xpath(cust.getProperty("OkButton")));
+        waitForElement(submitButton,ElementsName.Ok_Button_Inspection_Form);
+        clickOn(submitButton,ElementsName.Ok_Button_Inspection_Form);
+        addLog(Status.INFO,"Clicked on Ok button");
+        waitFor(5000);
     }
 
 }

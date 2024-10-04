@@ -1,6 +1,7 @@
 package com.eInspection.mobileAndroid.screens;
 
 
+import com.aventstack.extentreports.Status;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -32,7 +33,8 @@ public class HamburgerMenuScreen extends BaseScreen {
         WebElement inProgressTab = driver.findElement(By.id(cust.getProperty("inProgressTab")));
         waitForElement(inProgressTab, ElementsName.In_Progress_Tab);
         clickOn(inProgressTab, ElementsName.In_Progress_Tab);
-        waitFor(3000);
+        addLog(Status.INFO,"Clicked on inprogress tab");
+        waitFor(6000);
     }
 
     public void clickCycleCountTab() throws Exception {
