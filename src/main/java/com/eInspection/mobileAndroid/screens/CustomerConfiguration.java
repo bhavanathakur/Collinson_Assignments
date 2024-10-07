@@ -25,6 +25,7 @@ public class CustomerConfiguration extends BaseScreen {
     static String barcodeNumber;
     static String driverName;
     static String yardName;
+    static String rentalUnitNumber;
 
     //  static String customerName;
     public String abc;
@@ -137,6 +138,11 @@ public class CustomerConfiguration extends BaseScreen {
     public String getBarcodeNumber() {
         this.barcodeNumber = reader.getCellData(customerName, "barcode_number*", 2);
         return barcodeNumber;
+    }
+
+    public String getRentalUnitNumber() {
+        this.rentalUnitNumber = reader.getCellData(customerName, "rental_unit_number*", 2);
+        return rentalUnitNumber;
     }
 
 }
