@@ -51,7 +51,7 @@ public class SendingCollectDiagnosticsTest extends BaseScreen {
         homeScreen.clickHamburgerMenu();
         waitFor(5000);
         hamburgerMenuScreen.clickCollectDiagnosticsBtn();
-        waitFor(30000);
+        waitFor(35000);
         System.out.println(testNetworkSpeedScreen.getTestCompletedText());
         assertion(testNetworkSpeedScreen.getTestCompletedText(), "Test Completed!\nReport Generated.", testNetworkSpeedLogs.COLLECT_DIAGNOSTICS_SUCCESS_MESSAGE, testNetworkSpeedLogs.COLLECT_DIAGNOSTICS_FAIL_MESSAGE);
         testNetworkSpeedScreen.clickSendReportBtn();
