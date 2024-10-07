@@ -240,10 +240,10 @@ public class InspectionScreen extends BaseScreen {
         return successString;
     }
 
-    public void clickYesForMeterReadingOption() throws Exception {
+    public void clickYesForMeterReadingOption(String currentMeterValue) throws Exception {
         waitFor(5000);
-        scrollGesture("Total Meter Reading");
-        waitFor(3000);
+        scrollGesture("Current Meter Reading : "+currentMeterValue+".00");
+        waitFor(4000);
         WebElement yesOptionForMeterReadingOption= driver.findElement(By.xpath(cust.getProperty("yesOptionForMeterReadingOption")));
         waitForElement(yesOptionForMeterReadingOption,ElementsName.yesOptionForMeterReadingOption);
         clickOn(yesOptionForMeterReadingOption,ElementsName.yesOptionForMeterReadingOption);
@@ -258,6 +258,8 @@ public class InspectionScreen extends BaseScreen {
 
     public void enterLastMeterReading(String meterReading) throws Exception {
         waitFor(5000);
+        scrollGesture("Last Meter Reading : 57.00");
+        waitFor(2000);
         WebElement lastMeterReadingOption= driver.findElement(By.xpath(cust.getProperty("lastMeterReadingOption")));
         waitFor(5000);
 
@@ -283,9 +285,11 @@ public class InspectionScreen extends BaseScreen {
         WebElement meterSequenceLabel= driver.findElement(By.xpath(cust.getProperty("meterSequenceLabel")));
         waitFor(5000);
         String meterSequence=meterSequenceLabel.getText();
+        System.out.println("meterSequence value: "+meterSequence);
         int colonIndex = meterSequence.indexOf(':');
         // Extract the substring starting after the colon and trim any whitespace
         int meterSequenceValue = Integer.parseInt(meterSequence.substring(colonIndex + 1).trim());
+        waitFor(2000);
         return meterSequenceValue;
     }
 

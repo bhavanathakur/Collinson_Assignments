@@ -27,6 +27,9 @@ public class CustomerConfiguration extends BaseScreen {
     static String yardName;
     static String inprogressTransactionId;
     static String isDefaultFormPresentStatus;
+    static String currentMeterReadingValue;
+    static String lastMeterReadingValue;
+
 
     //  static String customerName;
     public String abc;
@@ -154,4 +157,15 @@ public class CustomerConfiguration extends BaseScreen {
         this.isDefaultFormPresentStatus = reader.getCellData(customerName, "is_default_form_present_status_present*", 2);
         return isDefaultFormPresentStatus;
     }
+
+    public String getCurrentMeterReadingValue() {
+        this.currentMeterReadingValue = reader.getCellData(customerName, "current_meter_reading_value*", 2);
+        return currentMeterReadingValue;
+    }
+
+    public String getLastMeterReadingValue() {
+        this.lastMeterReadingValue = reader.getCellData(customerName, "last_meter_reading_value*", 2);
+        return lastMeterReadingValue;
+    }
+
 }

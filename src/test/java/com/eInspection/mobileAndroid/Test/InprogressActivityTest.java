@@ -65,7 +65,7 @@ public class InprogressActivityTest extends BaseScreen {
         inprogressActivityTestLogs = new LogDescription().new InprogressActivityTestLogs();
     }
 
-    //retryAnalyzer = RetryAnalyzer.class,
+
     @Test(priority = 0, description = "TC13-1:-Verify Continue Inprogress Activity Test")
     public void verifyContinueInprogressActivityTest() throws Exception {
         addLog(Status.INFO, inprogressActivityTestLogs.VERIFY_INPROGRESS_ACTIVITY_CONTINUE_TEST_START);
