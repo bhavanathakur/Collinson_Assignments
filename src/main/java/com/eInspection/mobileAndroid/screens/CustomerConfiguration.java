@@ -162,7 +162,7 @@ public class CustomerConfiguration extends BaseScreen {
         return isDefaultFormPresentStatus;
     }
 
-<<<<<<< HEAD
+
     public String getRentalUnitNumber() {
         this.rentalUnitNumber = reader.getCellData(customerName, "rental_unit_number*", 2);
         return rentalUnitNumber;
