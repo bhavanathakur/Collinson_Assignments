@@ -12,6 +12,7 @@ public class ElementsName extends BaseScreen {
     public static String Enter_Password_TextBox = "Enter Enter Password TextBox on Login Screen";
     public static String App_Version = "App Version on Login Screen";
 
+
     //SettingsStartScreen
     public static String Settings_Btn = "Enter Settings Btn on Settings Start Screen";
     public static String Save_Btn = "Enter Save Btn on Settings Start Screen";
@@ -20,6 +21,7 @@ public class ElementsName extends BaseScreen {
     public static String Popup_No_Btn = "Enter Popup No Btn on Settings Start Screen";
     public static String Enter_Tenant_Code_TextBox = "Enter Tenant Code TextBox on Settings Start Screen";
     public static String Enter_Service_URL_TextBox = "Enter Service URL TextBox on Settings Start Screen";
+    public static String Diagnostics_Btn = "Diagnostics Btn on Settings Start Screen";
 
 
     //AddEquipmentPage
@@ -36,10 +38,12 @@ public class ElementsName extends BaseScreen {
 
 
     //HamburgerMenuPage
-    public static String Hamburger_Menu = "Click Hamburger Menu on Hamburger Menu Screen";
-    public static String Add_Equipment_Tab = "Click Add Equipment Tab on Hamburger Menu Screen";
-    public static String In_Progress_Tab = "Click In Progress Tab on Hamburger Menu Screen";
-    public static String Cycle_Count_Tab = "Click Cycle Count Tab on Hamburger Menu Screen";
+
+    public static String Hamburger_Menu = "Hamburger Menu on Hamburger Menu Screen";
+    public static String Add_Equipment_Tab = "Add Equipment Tab on Hamburger Menu Screen";
+    public static String In_Progress_Tab = "In Progress Tab on Hamburger Menu Screen";
+    public static String Cycle_Count_Tab = "Cycle Count Tab on Hamburger Menu Screen";
+    public static String Collect_Diagnostics_Btn = "Collect diagnostics btn on Hamburger Menu Screen";
 
 
     //HomePage
@@ -105,13 +109,13 @@ public class ElementsName extends BaseScreen {
     public static String YardName = "Enter Yard Name on Signature form";
     public static String Signature_Pad = "Signature Pad on Signature form";
 
-    public static String meterReadingOption ="Meter Reading Option on Inspection form";
+    public static String meterReadingOption = "Meter Reading Option on Inspection form";
 
-    public static String currentMeterReadingOption="Current Meter Reading Option on Inspection Default Form";
+    public static String currentMeterReadingOption = "Current Meter Reading Option on Inspection Default Form";
 
-    public static String  yesOptionForMeterReadingOption="Yes for Meter Reading Option on Inspection form";
+    public static String yesOptionForMeterReadingOption = "Yes for Meter Reading Option on Inspection form";
 
-    public static String  lastMeterReadingOption="Last Meter Reading Option on Inspection Default Form";
+    public static String lastMeterReadingOption = "Last Meter Reading Option on Inspection Default Form";
 
     //Attach media screen
     public static String Gallery_Icon = "Gallery Icon on Attach media screen";
@@ -176,5 +180,11 @@ public class ElementsName extends BaseScreen {
     public static String Submit_Option = "submitOption on Inprogress Activity screen";
     public static String Delete_Option = "deleteOption on Inprogress Activity screen";
 
+
+    //    Test Network speed
+    public static String Send_Report_Btn = "Send Report Btn on Test network speed screen";
+    public static String Test_Again_Btn = "Test Again Btn on Test network speed screen";
+    public static String Test_Completed_Text = "Test Completed Text on Test network speed screen";
+    public static String Diagnostics_Attachment_zip = "Diagnostics attachment zip on Test network speed screen";
 
 }

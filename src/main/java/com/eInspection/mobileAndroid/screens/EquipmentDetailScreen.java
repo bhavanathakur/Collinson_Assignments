@@ -27,5 +27,11 @@ public class EquipmentDetailScreen extends BaseScreen {
 
     }
 
+    public String getRentalLineStatus() {
+        WebElement rentalLineStatusText = driver.findElement(By.id(cust.getProperty("ownerShipStatusText")));
+        return rentalLineStatusText.getText();
+
+    }
+
 
 }

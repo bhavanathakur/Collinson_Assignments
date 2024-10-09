@@ -11,7 +11,6 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
-import org.testng.asserts.SoftAssert;
 
 @Listeners(ExtentReportListener.class)
 public class RentalUnitActivityTest extends BaseScreen {
@@ -64,8 +63,8 @@ public class RentalUnitActivityTest extends BaseScreen {
         checkoutSelectFormScreen = new CheckoutSelectFormScreen();
     }
 
-
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC07:-Verify Checkin Activity Test")
+    //    retryAnalyzer = RetryAnalyzer.class
+    @Test(priority = 0, description = "TC07:-Verify Rental Unit Activity Test")
     public void verifyRentalUnitActivityTest() throws Exception {
         addLog(Status.INFO, checkinActivityTestLogs.VERIFY_CHECKIN_ACTIVITY_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -77,44 +76,62 @@ public class RentalUnitActivityTest extends BaseScreen {
         waitFor(8000);
 
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText("EQ0000660");
-        searchResultScreen.clickSearchedUnitNumber("EQ0000660");
-        equipmentDetailScreen.getOwnershipStatus();
+
+        searchResultScreen.enterUnitSearchText("EQ0011098");
+        searchResultScreen.clickSearchedUnitNumber("EQ0011098");
+        scrollToLastElement();
+        System.out.println("Rental line status : " + equipmentDetailScreen.getOwnershipStatus());
+        scrollGesture("Model");
+
         equipmentDetailScreen.clickActionButton();
 
-
-//       Check-in activity
-
-        actionScreen.clickCheckinTab();
-        waitFor(2000);
-        checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
-        checkinSelectFormScreen.clickCheckinDefaultForm();
-        checkinSelectFormScreen.clickStartNewDialog();
-        waitFor(2000);
-        defaultFormScreen.clickSignatureTab();
-        defaultFormScreen.performActivitySignature();
-        assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
-        waitFor(8000);
-        defaultFormScreen.clickOkButton();
-
-
 //      Check out activity
+        addLog(Status.INFO, "Starting Check-out activity");
         actionScreen.clickCheckoutTab();
         waitFor(2000);
         checkoutSelectFormScreen.searchCheckoutDefaultForm(prop.getProperty("checkout_form"));
         checkoutSelectFormScreen.clickCheckoutDefaultForm();
         checkoutSelectFormScreen.clickStartNewDialog();
         waitFor(2000);
+        defaultFormScreen.clickCameraIcon();
+        waitFor(2000);
+        attachMediaScreen.clickImageTab();
+        waitFor(2000);
+        attachMediaScreen.clickGalleryIcon();
+        waitFor(5000);
+        attachMediaScreen.selectFile();
+        waitFor(2000);
+        attachMediaScreen.clickDoneButton();
+        waitFor(2000);
+        attachMediaScreen.clickVideoTab();
+        attachMediaScreen.clickGalleryIcon();
+        waitFor(5000);
+        attachMediaScreen.selectFile();
+        waitFor(2000);
+        attachMediaScreen.clickDoneButton();
+        waitFor(2000);
+        driver.pressKey(new KeyEvent(AndroidKey.BACK));
+        waitFor(3000);
         defaultFormScreen.clickSignatureTab();
         defaultFormScreen.performActivitySignature();
-//        assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"));
-        waitFor(8000);
+        waitFor(5000);
         defaultFormScreen.clickOkButton();
+        Thread.sleep(5000);
+        equipmentHistoryScreen.clickBackBtn();
+        scrollToLastElement();
+        assertion(equipmentDetailScreen.getOwnershipStatus(), "Delivered", "Status changed successfully from Linked to delivery to delivered", "Status not changed");
+        System.out.println("Rental line status : " + equipmentDetailScreen.getOwnershipStatus());
+        scrollGesture("Model");
+        equipmentDetailScreen.clickActionButton();
 
-
-//++++++++++++++++++++++++++++++++++++++++++++++++
+        //       Check-in activity
+        addLog(Status.INFO, "Starting Check-in activity");
+        actionScreen.clickCheckinTab();
+        waitFor(3000);
         checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
         checkinSelectFormScreen.clickCheckinDefaultForm();
+        driver.hideKeyboard();
+        waitFor(3000);
         checkinSelectFormScreen.clickStartNewDialog();
         waitFor(2000);
         defaultFormScreen.clickCameraIcon();
@@ -123,30 +140,32 @@ public class RentalUnitActivityTest extends BaseScreen {
         waitFor(2000);
         attachMediaScreen.clickGalleryIcon();
         attachMediaScreen.selectFile();
+        waitFor(2000);
         attachMediaScreen.clickDoneButton();
-
+        waitFor(2000);
         attachMediaScreen.clickVideoTab();
+        waitFor(2000);
         attachMediaScreen.clickGalleryIcon();
+        waitFor(2000);
         attachMediaScreen.selectFile();
+        waitFor(2000);
         attachMediaScreen.clickDoneButton();
+        waitFor(2000);
         driver.pressKey(new KeyEvent(AndroidKey.BACK));
         waitFor(3000);
         defaultFormScreen.clickSignatureTab();
+        waitFor(2000);
         defaultFormScreen.performActivitySignature();
-        assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
-        waitFor(8000);
+        waitFor(5000);
         defaultFormScreen.clickOkButton();
-        Thread.sleep(8000);
-        Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(), prop.getProperty("equipment_history"));
-        equipmentHistoryScreen.clickFirstRecordMenu();
-        Thread.sleep(40000);
-        driver.pressKey(new KeyEvent(AndroidKey.BACK));
-        waitFor(15000);
-        equipmentHistoryScreen.clickFirstRecordMenu();
-        Thread.sleep(20000);
-        equipmentHistoryScreen.clickDownloadPdf();
-        waitFor(7000);
-        assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
+        Thread.sleep(5000);
+        equipmentHistoryScreen.clickBackBtn();
+        scrollToLastElement();
+        System.out.println("Rental line status : " + equipmentDetailScreen.getOwnershipStatus());
+        assertion(equipmentDetailScreen.getOwnershipStatus(), "Own Stock", "Status changed successfully from delivered to on stock", "Status not changed");
+        waitFor(4000);
+
+
     }
 
     @AfterMethod(alwaysRun = true)

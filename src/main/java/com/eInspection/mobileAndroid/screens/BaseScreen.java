@@ -162,7 +162,7 @@ public class BaseScreen {
     public void scrollToText(String text) {
         try {
             //driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector()).scrollIntoView(text(\"" + text + "\"));"));
-            driver.findElement(AppiumBy.androidUIAutomator( "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text(\"" + text + "\"));"));
+            driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text(\"" + text + "\"));"));
 
 
         } catch (Exception e) {
@@ -176,8 +176,10 @@ public class BaseScreen {
         try {
 //            driver.findElement(AppiumBy.androidUIAutomator(
 //                    "new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"" + text + "\"));"
-//
-            driver.findElement(AppiumBy.androidUIAutomator( "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text(\"" + text + "\"));"));
+
+
+            driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text(\"" + text + "\"));"));
+
 
             waitFor(2000);
         } catch (Exception e) {
@@ -207,7 +209,6 @@ public class BaseScreen {
             throw e;
         }
     }
-
 
 
     @SneakyThrows
@@ -387,12 +388,10 @@ public class BaseScreen {
     //public void addLog(Status status, String message){ ExtentReportListener.getTest().log(status ,message );}
 
 
-    public void clickUsingAction(WebElement element)
-    {
+    public void clickUsingAction(WebElement element) {
         Actions actions = new Actions(driver);
         actions.moveToElement(element).click().perform();
     }
-
 
 
 }

@@ -179,7 +179,7 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
         screenshot_List.add("NA");
         pass_testList.add(result.getMethod().getDescription());
         System.out.println(test_statusList.toString());
-    }    private static ExtentReports extent = init();
+    }
 
     public synchronized void onTestFailure(ITestResult result) {
         System.out.println((result.getMethod().getMethodName() + " failed!"));
@@ -236,7 +236,7 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
         test.get().skip(result.getThrowable());
         test.get().skip("Test Skipped");
 
-    }
+    }    private static ExtentReports extent = init();
 
     private Date getTime(long millis) {
         Calendar calendar = Calendar.getInstance();
@@ -356,8 +356,8 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
 //                                  InternetAddress.parse("nmasekar@e-emphasys.com,akshay@mobiuso.com,agangan@vitaledge.com,spathare@e-emphasys.com,rani@mobiuso.com,sagar@mobiuso.com,lsabat@e-emphasys.com,rjoseph@e-emphasys.com,admello@e-emphasys.com"));
 
 
-
                     InternetAddress.parse("rani@mobiuso.com"));
+
             //,sagar@mobiuso.com,bhavana.thakur@mobiuso.com,akshay@mobiuso.com
 
             String subject = "";

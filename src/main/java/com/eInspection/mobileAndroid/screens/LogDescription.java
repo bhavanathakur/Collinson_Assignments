@@ -47,6 +47,7 @@ public class LogDescription {
 
     }
 
+
     public class InprogressActivityTestLogs {
         public final String VERIFY_INPROGRESS_ACTIVITY_CONTINUE_TEST_START = "Verify Checkin Activity Test started";
 
@@ -57,12 +58,11 @@ public class LogDescription {
     }
 
 
-
     public class CreateServiceOrderTestLogs {
         public final String VERIFY_SERVICE_ORDER_TEST_START = "Verify Create Service Order Test Started";
     }
 
-    public  class CreateRegenerateServiceOrderTestLogs {
+    public class CreateRegenerateServiceOrderTestLogs {
         public final String VERIFY_REGENERATE_SERVICE_ORDER_TEST_START = "Verify Regenerate Create Service Order Test Started";
     }
 
@@ -72,8 +72,14 @@ public class LogDescription {
         public final String METER_REPLACE_SUCCESSFUL = "Meter sequence count is increased, Meter Replaced successful";
         public final String METER_REPLACE_FAILED = "Meter sequence count is not increased, Meter Replaced is failed";
 
+
     }
 
+    public class TestNetworkSpeedLogs {
+        public final String COLLECT_DIAGNOSTICS_SUCCESS_MESSAGE = "Collect Diagnostics test ran success message matches with expected value.";
+        public final String COLLECT_DIAGNOSTICS_FAIL_MESSAGE = "Collect Diagnostics test didn't ran. Test failed.";
 
+
+    }
 }
 

@@ -45,4 +45,12 @@ public class HamburgerMenuScreen extends BaseScreen {
         waitFor(3000);
     }
 
+    public void clickCollectDiagnosticsBtn() throws Exception {
+
+        WebElement collectDiagnosticBtn = driver.findElement(By.xpath(cust.getProperty("collectDiagnosticBtn")));
+        waitForElement(collectDiagnosticBtn, ElementsName.Collect_Diagnostics_Btn);
+        clickOn(collectDiagnosticBtn, ElementsName.Collect_Diagnostics_Btn);
+        waitFor(3000);
+    }
+
 }
