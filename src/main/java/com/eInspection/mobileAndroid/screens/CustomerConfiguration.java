@@ -28,6 +28,9 @@ public class CustomerConfiguration extends BaseScreen {
 
     static String inprogressTransactionId;
     static String isDefaultFormPresentStatus;
+    static String currentMeterReadingValue;
+    static String lastMeterReadingValue;
+
 
     static String rentalUnitNumber;
 
@@ -159,9 +162,21 @@ public class CustomerConfiguration extends BaseScreen {
         return isDefaultFormPresentStatus;
     }
 
+<<<<<<< HEAD
     public String getRentalUnitNumber() {
         this.rentalUnitNumber = reader.getCellData(customerName, "rental_unit_number*", 2);
         return rentalUnitNumber;
+    }
+
+
+    public String getCurrentMeterReadingValue() {
+        this.currentMeterReadingValue = reader.getCellData(customerName, "current_meter_reading_value*", 2);
+        return currentMeterReadingValue;
+    }
+
+    public String getLastMeterReadingValue() {
+        this.lastMeterReadingValue = reader.getCellData(customerName, "last_meter_reading_value*", 2);
+        return lastMeterReadingValue;
     }
 
 
