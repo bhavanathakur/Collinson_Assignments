@@ -76,8 +76,8 @@ public class RentalUnitActivityTest extends BaseScreen {
         waitFor(8000);
 
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText("EQ0011097");
-        searchResultScreen.clickSearchedUnitNumber("EQ0011097");
+        searchResultScreen.enterUnitSearchText("EQ0011098");
+        searchResultScreen.clickSearchedUnitNumber("EQ0011098");
         scrollToLastElement();
         System.out.println("Rental line status : " + equipmentDetailScreen.getOwnershipStatus());
         scrollGesture("Model");
