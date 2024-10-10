@@ -116,7 +116,7 @@ CustomerConfiguration customerConfiguration;
 
     public String getOfflineSuccessMessage() throws Exception
     {
-        waitFor(5000);
+        waitFor(10000);
         WebElement offlineModeSuccessMessage= driver.findElement(By.xpath(cust.getProperty("offlineModeSuccessMessage")));
         waitForElement(offlineModeSuccessMessage, ElementsName.OfflineModeActivated);
         String successString=offlineModeSuccessMessage.getText();
