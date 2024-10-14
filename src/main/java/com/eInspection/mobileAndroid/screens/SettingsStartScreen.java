@@ -113,6 +113,16 @@ public class SettingsStartScreen extends BaseScreen {
         }
     }
 
+
+    public void clickOnSettingsIconHamburger() throws Exception {
+        waitFor(5000);
+        WebElement settingsIcon= driver.findElement(By.xpath(cust.getProperty("settingsIconHamburger")));
+        waitFor(5000);
+        clickOn(settingsIcon,ElementsName.Settings_Btn);
+        addLog(Status.INFO,"Clicked on Settings Icon on Hamburger Menu");
+
+
+    }
     public void clickOnSettingsIcon() throws Exception {
         waitFor(5000);
         WebElement settingsIcon= driver.findElement(By.xpath(cust.getProperty("settingsIcon")));

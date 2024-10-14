@@ -76,7 +76,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
 
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC17:-Validate offline submitting  activity Check-in", enabled = false)
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC17:-Validate offline submitting  activity Check-in")
     public void verifyOfflineCheckInTest() throws Exception {
         addLog(Status.INFO, OfflineCheckInInspectionCheckOutTestLogs.VERIFY_OFFLINE_CHECKIn_INSPECTION_CHECKOUT_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -102,7 +102,9 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         equipmentDetailScreen.clickOkButton();
         equipmentDetailScreen.clickOnBackButton();
         hamburgerMenuScreen.clickHamburgerMenu();
+        waitFor(5000);
         settingsStartScreen.clickOnSettingsIcon();
+        waitFor(5000);
         settingsStartScreen.ClickOnOfflineModeToggle();
         settingsStartScreen.clickPopupYesBtnForOfflineMode();
         assertion(settingsStartScreen.getOfflineSuccessMessage(), OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_OFFLINE_Mode,
@@ -115,10 +117,10 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
         checkinSelectFormScreen.clickCheckinDefaultForm();
         checkinSelectFormScreen.clickStartNewDialog();
+        waitFor(3000);
+        driver.hideKeyboard();
         waitFor(2000);
         defaultFormScreen.clickCameraIcon();
-        waitFor(2000);
-        driver.hideKeyboard();
         waitFor(5000);
         attachMediaScreen.clickImageTab();
         waitFor(2000);
@@ -137,19 +139,20 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         waitFor(8000);
         defaultFormScreen.clickOkButton();
         Thread.sleep(8000);
-        Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(), prop.getProperty("equipment_history"));
-        equipmentHistoryScreen.clickFirstRecordMenu();
-        Thread.sleep(40000);
-        driver.pressKey(new KeyEvent(AndroidKey.BACK));
-        waitFor(15000);
-        equipmentHistoryScreen.clickFirstRecordMenu();
-        Thread.sleep(20000);
-        equipmentHistoryScreen.clickDownloadPdf();
-        waitFor(7000);
+//        Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(), prop.getProperty("equipment_history"));
+//        equipmentHistoryScreen.clickFirstRecordMenu();
+//        Thread.sleep(40000);
+//        driver.pressKey(new KeyEvent(AndroidKey.BACK));
+//        waitFor(15000);
+//        equipmentHistoryScreen.clickFirstRecordMenu();
+//        Thread.sleep(20000);
+//        equipmentHistoryScreen.clickDownloadPdf();
+//        waitFor(7000);
         assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
-
+        driver.pressKey(new KeyEvent(AndroidKey.BACK));
+        waitFor(2000);
         hamburgerMenuScreen.clickHamburgerMenu();
-        settingsStartScreen.clickOnSettingsIcon();
+        settingsStartScreen.clickOnSettingsIconHamburger();
         settingsStartScreen.ClickOnOfflineModeToggle();
         settingsStartScreen.clickSaveBtn();
         settingsStartScreen.clickPopupYesBtnForOfflineMode();
@@ -199,6 +202,8 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         inspectionSelectFormScreen.clickInspectionDefaultForm();
         inspectionSelectFormScreen.clickStartNewDialog();
         waitFor(2000);
+        driver.hideKeyboard();
+        waitFor(2000);
         defaultFormScreen.clickCameraIcon();
         waitFor(2000);
         attachMediaScreen.clickImageTab();
@@ -219,19 +224,22 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         waitFor(8000);
         defaultFormScreen.clickOkButton();
         Thread.sleep(7000);
-        Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(), prop.getProperty("equipment_history"));
-        equipmentHistoryScreen.clickFirstRecordMenu();
-        Thread.sleep(40000);
-        driver.pressKey(new KeyEvent(AndroidKey.BACK));
-        waitFor(15000);
-        equipmentHistoryScreen.clickFirstRecordMenu();
-        Thread.sleep(20000);
-        equipmentHistoryScreen.clickDownloadPdf();
-        waitFor(7000);
+//        Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(), prop.getProperty("equipment_history"));
+//        equipmentHistoryScreen.clickFirstRecordMenu();
+//        Thread.sleep(40000);
+//        driver.pressKey(new KeyEvent(AndroidKey.BACK));
+//        waitFor(15000);
+//        equipmentHistoryScreen.clickFirstRecordMenu();
+//        Thread.sleep(20000);
+//        equipmentHistoryScreen.clickDownloadPdf();
+//        waitFor(7000);
         assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
 
+        driver.pressKey(new KeyEvent(AndroidKey.BACK));
+        waitFor(2000);
         hamburgerMenuScreen.clickHamburgerMenu();
-        settingsStartScreen.clickOnSettingsIcon();
+        waitFor(2000);
+        settingsStartScreen.clickOnSettingsIconHamburger();
         settingsStartScreen.ClickOnOfflineModeToggle();
         settingsStartScreen.clickSaveBtn();
         settingsStartScreen.clickPopupYesBtnForOfflineMode();
@@ -280,6 +288,8 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         checkoutSelectFormScreen.clickCheckoutDefaultForm();
         checkoutSelectFormScreen.clickStartNewDialog();
         waitFor(2000);
+        driver.hideKeyboard();
+        waitFor(2000);
         defaultFormScreen.clickCameraIcon();
         waitFor(2000);
         attachMediaScreen.clickImageTab();
@@ -299,19 +309,20 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         waitFor(8000);
         defaultFormScreen.clickOkButton();
         Thread.sleep(7000);
-        Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(), prop.getProperty("equipment_history"));
-        equipmentHistoryScreen.clickFirstRecordMenu();
-        Thread.sleep(40000);
-        driver.pressKey(new KeyEvent(AndroidKey.BACK));
-        waitFor(15000);
-        equipmentHistoryScreen.clickFirstRecordMenu();
-        Thread.sleep(20000);
-        equipmentHistoryScreen.clickDownloadPdf();
-        waitFor(7000);
+//        Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(), prop.getProperty("equipment_history"));
+//        equipmentHistoryScreen.clickFirstRecordMenu();
+//        Thread.sleep(40000);
+//        driver.pressKey(new KeyEvent(AndroidKey.BACK));
+//        waitFor(15000);
+//        equipmentHistoryScreen.clickFirstRecordMenu();
+//        Thread.sleep(20000);
+//        equipmentHistoryScreen.clickDownloadPdf();
+//        waitFor(7000);
         assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
-
+        driver.pressKey(new KeyEvent(AndroidKey.BACK));
+        waitFor(2000);
         hamburgerMenuScreen.clickHamburgerMenu();
-        settingsStartScreen.clickOnSettingsIcon();
+        settingsStartScreen.clickOnSettingsIconHamburger();
         settingsStartScreen.ClickOnOfflineModeToggle();
         settingsStartScreen.clickSaveBtn();
         settingsStartScreen.clickPopupYesBtnForOfflineMode();

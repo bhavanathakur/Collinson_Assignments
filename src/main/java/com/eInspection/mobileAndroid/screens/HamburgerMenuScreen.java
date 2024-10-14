@@ -15,7 +15,7 @@ public class HamburgerMenuScreen extends BaseScreen {
 
 
     public void clickHamburgerMenu() throws Exception {
-
+        waitFor(2000);
         WebElement hamburgerMenu = driver.findElement(By.id(cust.getProperty("hamburgerMenu")));
         waitForElement(hamburgerMenu, ElementsName.Hamburger_Menu);
         clickOn(hamburgerMenu, ElementsName.Hamburger_Menu);
