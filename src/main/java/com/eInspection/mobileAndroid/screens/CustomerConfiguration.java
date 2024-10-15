@@ -30,6 +30,7 @@ public class CustomerConfiguration extends BaseScreen {
     static String isDefaultFormPresentStatus;
     static String currentMeterReadingValue;
     static String lastMeterReadingValue;
+    static String isRentReady;
 
 
     static String rentalUnitNumber;
@@ -177,6 +178,11 @@ public class CustomerConfiguration extends BaseScreen {
     public String getLastMeterReadingValue() {
         this.lastMeterReadingValue = reader.getCellData(customerName, "last_meter_reading_value*", 2);
         return lastMeterReadingValue;
+    }
+
+    public String getIsRentReady() {
+        this.isRentReady = reader.getCellData(customerName, "is_rent_ready", 2);
+        return isRentReady;
     }
 
 

@@ -66,7 +66,7 @@ public class RentalUnitActivityTest extends BaseScreen {
     //    retryAnalyzer = RetryAnalyzer.class
     @Test(priority = 0, description = "TC07:-Verify Rental Unit Activity Test")
     public void verifyRentalUnitActivityTest() throws Exception {
-        addLog(Status.INFO, checkinActivityTestLogs.VERIFY_CHECKIN_ACTIVITY_TEST_START);
+        
         customerConfiguration.setSerialNumber();
         customerConfiguration.setCustomerUnitNumber();
 
@@ -77,8 +77,8 @@ public class RentalUnitActivityTest extends BaseScreen {
 
         homeScreen.clickUnitSearch();
 
-        searchResultScreen.enterUnitSearchText("EQ0011098");
-        searchResultScreen.clickSearchedUnitNumber("EQ0011098");
+        searchResultScreen.enterUnitSearchText("EQ0011323");
+        searchResultScreen.clickSearchedUnitNumber("EQ0011323");
         scrollToLastElement();
         System.out.println("Rental line status : " + equipmentDetailScreen.getOwnershipStatus());
         scrollGesture("Model");

@@ -81,5 +81,12 @@ public class LogDescription {
 
 
     }
+
+    public class AutoUpdateRentReady {
+        public final String RENT_READY_TOGGLE_PRESENT_SUCCESS = "Rent Ready toggle is displayed.";
+        public final String RENT_READY_TOGGLE_FAIL = "Rent Ready toggle is not displayed.";
+
+
+    }
 }
 
