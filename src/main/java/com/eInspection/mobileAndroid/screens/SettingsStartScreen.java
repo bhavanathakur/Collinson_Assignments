@@ -142,6 +142,15 @@ public class SettingsStartScreen extends BaseScreen {
         return successString;
     }
 
+    public String getOfflineSyncSuccessMessage() throws Exception
+    {
+        waitFor(10000);
+        WebElement OfflineDataSyncMessage= driver.findElement(By.xpath(cust.getProperty("OfflineDataSyncMessage")));
+        waitForElement(OfflineDataSyncMessage, ElementsName.OfflineModeActivated);
+        String successString=OfflineDataSyncMessage.getText();
+        return successString;
+    }
+
 }
 
 

@@ -230,6 +230,15 @@ public class InspectionScreen extends BaseScreen {
             System.out.println("element not available");
         }
     }
+
+    public String getMeterReadingUpdatedValue() throws Exception {
+        waitFor(5000);
+        scrollGesture("Current Meter Reading");
+        waitFor(10000);
+        WebElement currentMeterReadingOption = driver.findElement(By.xpath(cust.getProperty("currentMeterReadingOption")));
+        return currentMeterReadingOption.getText();
+
+    }
     public String isMeterReadingUpdatedSuccessMessageDisplayed() throws Exception {
 
         waitFor(5000);

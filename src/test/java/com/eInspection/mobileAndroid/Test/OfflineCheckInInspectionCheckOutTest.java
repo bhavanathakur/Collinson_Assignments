@@ -154,13 +154,17 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         hamburgerMenuScreen.clickHamburgerMenu();
         settingsStartScreen.clickOnSettingsIconHamburger();
         settingsStartScreen.ClickOnOfflineModeToggle();
+        waitFor(40000);
+        assertion(settingsStartScreen.getOfflineSyncSuccessMessage(),ElementsName.OfflineSyncMessage,OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode,
+                OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
+        waitFor(5000);
         settingsStartScreen.clickSaveBtn();
+        waitFor(5000);
         settingsStartScreen.clickPopupYesBtnForOfflineMode();
+        waitFor(10000);
         assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"),
                 OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode, OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
-
     }
-
 
     @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC17:-Validate offline submitting  activity Check-in")
     public void verifyOfflineInspectionTest() throws Exception {
@@ -241,8 +245,14 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         waitFor(2000);
         settingsStartScreen.clickOnSettingsIconHamburger();
         settingsStartScreen.ClickOnOfflineModeToggle();
+        waitFor(40000);
+        assertion(settingsStartScreen.getOfflineSyncSuccessMessage(),ElementsName.OfflineSyncMessage,OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode,
+                OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
+        waitFor(5000);
         settingsStartScreen.clickSaveBtn();
+        waitFor(5000);
         settingsStartScreen.clickPopupYesBtnForOfflineMode();
+        waitFor(10000);
         assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"),
                 OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode, OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
     }
@@ -277,6 +287,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         settingsStartScreen.clickOnSettingsIcon();
         settingsStartScreen.ClickOnOfflineModeToggle();
         settingsStartScreen.clickPopupYesBtnForOfflineMode();
+        waitFor(10000);
         assertion(settingsStartScreen.getOfflineSuccessMessage(), OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_OFFLINE_Mode,
                 ElementsName.OfflineModeActivated, ElementsName.OfflineFailedModeActivated);
         equipmentDetailScreen.clickOnBackButton();
@@ -324,8 +335,14 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         hamburgerMenuScreen.clickHamburgerMenu();
         settingsStartScreen.clickOnSettingsIconHamburger();
         settingsStartScreen.ClickOnOfflineModeToggle();
+        waitFor(40000);
+        assertion(settingsStartScreen.getOfflineSyncSuccessMessage(),ElementsName.OfflineSyncMessage,OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode,
+                OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
+        waitFor(5000);
         settingsStartScreen.clickSaveBtn();
+        waitFor(5000);
         settingsStartScreen.clickPopupYesBtnForOfflineMode();
+        waitFor(10000);
         assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"),
                 OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode, OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
 

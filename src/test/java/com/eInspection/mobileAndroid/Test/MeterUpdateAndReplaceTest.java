@@ -76,7 +76,8 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         clickOnMeterReading();
-        inspectionScreen.enterCurrentMeterReading("57");
+        String meterReading="62.00";
+        inspectionScreen.enterCurrentMeterReading(meterReading);
         waitFor(5000);
         inspectionScreen.clickSubmitButton();
         waitFor(10000);
@@ -84,8 +85,19 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         waitFor(5000);
         defaultFormScreen.performActivitySignature();
         waitFor(30000);
-        Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),
-                meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL) ;
+        inspectionScreen.clickOkButtonForNoActivity();
+        waitFor(5000);
+        inspectionScreen.clickOnBackButton();
+        waitFor(5000);
+        clickOnMeterReading();
+        waitFor(5000);
+        System.out.println("actual value: "+inspectionScreen.getMeterReadingUpdatedValue());
+       assertion(inspectionScreen.getMeterReadingUpdatedValue(),meterReading,meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL,
+               meterUpdateAndReplaceTestLogs.METER_UPDATE_Failed);
+
+
+        // Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),
+         //       meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL) ;
     }
 
     public void clickOnMeterReading() throws Exception {
@@ -97,7 +109,6 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         inspectionScreen.clickMeterReadingOption();
 
     }
-
 
     @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC12:-Validate Meter Replace Test",enabled = false)
     public void verifyMeterReplaceTest() throws Exception

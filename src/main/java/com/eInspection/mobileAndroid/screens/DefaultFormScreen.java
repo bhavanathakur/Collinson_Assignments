@@ -52,6 +52,7 @@ public class DefaultFormScreen extends BaseScreen{
         performSign();
         enterYardName("YardName");
         performSign();
+        waitFor(8000);
         clickSubmitSignatureButton();
         waitFor(8000);
     }

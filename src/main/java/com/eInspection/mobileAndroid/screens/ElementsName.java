@@ -25,6 +25,7 @@ public class ElementsName extends BaseScreen {
 
     public static String OfflineModeActivated = "Success Offline mode activated message is shown";
 
+    public static String OfflineSyncMessage = "Offline data sync completed successfully";
 
     public static String OfflineFailedModeActivated = "Failed Offline mode activated message is shown";
     public static String Diagnostics_Btn = "Diagnostics Btn on Settings Start Screen";
