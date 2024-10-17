@@ -231,14 +231,37 @@ public class InspectionScreen extends BaseScreen {
         }
     }
 
-    public String getMeterReadingUpdatedValue() throws Exception {
+    public double getMeterReadingUpdatedValue(String locator) throws Exception {
         waitFor(5000);
         scrollGesture("Current Meter Reading");
         waitFor(10000);
-        WebElement currentMeterReadingOption = driver.findElement(By.xpath(cust.getProperty("currentMeterReadingOption")));
-        return currentMeterReadingOption.getText();
-
+        WebElement currentMeterReadingOption = driver.findElement(By.xpath(locator));
+        String meterCurrentMeterReading=currentMeterReadingOption.getText();
+        double currentReading=Double.parseDouble(meterCurrentMeterReading);
+        double updatedMeterReading=currentReading+1.00;
+        System.out.println("updated Meter Reading: "+updatedMeterReading);
+        return updatedMeterReading;
     }
+
+    public String getLastMeterReadingValue() throws Exception {
+        waitFor(5000);
+        scrollGesture("Last Meter Reading");
+        waitFor(10000);
+        WebElement currentMeterReadingOption = driver.findElement(By.xpath(cust.getProperty("currentMeterReadingOption")));
+        String meterLastMeterReading=currentMeterReadingOption.getText();
+    return meterLastMeterReading;
+    }
+
+    public String getCurrentMeterReading() throws Exception {
+        String updatedValue= String.valueOf(getMeterReadingUpdatedValue(cust.getProperty("currentMeterReadingOption")));
+        return updatedValue;
+    }
+
+    public String getLastMeterReading() throws Exception {
+        String updatedValue= String.valueOf(getMeterReadingUpdatedValue(cust.getProperty("lastMeterReadingOption")));
+        return updatedValue;
+    }
+
     public String isMeterReadingUpdatedSuccessMessageDisplayed() throws Exception {
 
         waitFor(5000);
@@ -251,7 +274,7 @@ public class InspectionScreen extends BaseScreen {
 
     public void clickYesForMeterReadingOption(String currentMeterValue) throws Exception {
         waitFor(5000);
-        scrollGesture("Current Meter Reading : "+currentMeterValue+".00");
+        scrollGesture("Current Meter Reading : "+currentMeterValue);
         waitFor(4000);
         WebElement yesOptionForMeterReadingOption= driver.findElement(By.xpath(cust.getProperty("yesOptionForMeterReadingOption")));
         waitForElement(yesOptionForMeterReadingOption,ElementsName.yesOptionForMeterReadingOption);
@@ -267,7 +290,7 @@ public class InspectionScreen extends BaseScreen {
 
     public void enterLastMeterReading(String meterReading,String lastMeterReading) throws Exception {
         waitFor(5000);
-        scrollGesture("Last Meter Reading : "+lastMeterReading+".00");
+        //scrollGesture("Last Meter Reading : "+lastMeterReading+".00");
         waitFor(2000);
         WebElement lastMeterReadingOption= driver.findElement(By.xpath(cust.getProperty("lastMeterReadingOption")));
         waitFor(5000);

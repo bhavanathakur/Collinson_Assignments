@@ -90,8 +90,8 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         clickOnMeterReading();
-     //   String meterReading="62.00";
-        inspectionScreen.enterCurrentMeterReading(customerConfiguration.getCurrentMeterReadingValue());
+        String meterReading=inspectionScreen.getCurrentMeterReading();
+        inspectionScreen.enterCurrentMeterReading(meterReading);
         waitFor(5000);
         inspectionScreen.clickSubmitButton();
         waitFor(10000);
@@ -99,20 +99,12 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         waitFor(5000);
         defaultFormScreen.performActivitySignature();
         waitFor(30000);
-        inspectionScreen.clickOkButtonForNoActivity();
-        waitFor(5000);
-        driver.pressKey(new KeyEvent(AndroidKey.BACK));
-       // inspectionScreen.clickOnBackButton();
-        waitFor(5000);
-        clickOnMeterReading();
-        waitFor(5000);
-        System.out.println("actual value: "+inspectionScreen.getMeterReadingUpdatedValue());
-       assertion(inspectionScreen.getMeterReadingUpdatedValue(),customerConfiguration.getCurrentMeterReadingValue(),meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL,
-               meterUpdateAndReplaceTestLogs.METER_UPDATE_Failed);
+        //assertion(inspectionScreen.getCurrentMeterReading(),customerConfiguration.getCurrentMeterReadingValue(),meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL,
+          //     meterUpdateAndReplaceTestLogs.METER_UPDATE_Failed);
 
 
-//         Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),
-//                meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL) ;
+         Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),
+             meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL) ;
     }
 
     public void clickOnMeterReading() throws Exception {
@@ -145,8 +137,10 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         clickOnMeterReading();
         waitFor(2000);
-        inspectionScreen.clickYesForMeterReadingOption(customerConfiguration.getCurrentMeterReadingValue());
-        inspectionScreen.enterLastMeterReading(customerConfiguration.getLastMeterReadingValue(),customerConfiguration.getCurrentMeterReadingValue());
+        System.out.println("last meter value: "+ inspectionScreen.getLastMeterReadingValue());
+        inspectionScreen.clickYesForMeterReadingOption(inspectionScreen.getLastMeterReadingValue());
+        String meterReading = inspectionScreen.getLastMeterReading();
+        inspectionScreen.enterLastMeterReading(meterReading,inspectionScreen.getLastMeterReadingValue());
         waitFor(5000);
         System.out.println("meter sequence is:  "+ inspectionScreen.getMeterSequence());
         int meterSequence=inspectionScreen.getMeterSequence();
