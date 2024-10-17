@@ -54,7 +54,7 @@ public class DefaultFormScreen extends BaseScreen{
         performSign();
         waitFor(8000);
         clickSubmitSignatureButton();
-        waitFor(8000);
+        waitFor(10000);
     }
 
     public void enterDriverName(String dName) throws Exception {
@@ -134,7 +134,7 @@ public class DefaultFormScreen extends BaseScreen{
     public String getActivitySuccessPopUp() throws Exception{
         WebElement activitySuccessPopup = driver.findElement(By.xpath(cust.getProperty("activitySuccessPopup")));
         waitForElement(activitySuccessPopup,ElementsName.Activity_Success_Button);
-        waitFor(5000);
+        waitFor(8000);
         return activitySuccessPopup.getText();
     }
 

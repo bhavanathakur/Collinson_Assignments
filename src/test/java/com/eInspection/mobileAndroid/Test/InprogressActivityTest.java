@@ -66,7 +66,7 @@ public class InprogressActivityTest extends BaseScreen {
     }
 
 
-    @Test(priority = 0, description = "TC13-1:-Verify Continue Inprogress Activity Test")
+    @Test(priority = 0, description = "TC11:-Verify Continue Inprogress Activity Test")
     public void verifyContinueInprogressActivityTest() throws Exception {
         addLog(Status.INFO, inprogressActivityTestLogs.VERIFY_INPROGRESS_ACTIVITY_CONTINUE_TEST_START);
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
@@ -138,7 +138,7 @@ public class InprogressActivityTest extends BaseScreen {
         }
     }
 
-    @Test(priority = 1, description = "TC13-2:-Verify Submit Inprogress Activity Test")
+    @Test(priority = 1, description = "TC12:-Verify Submit Inprogress Activity Test")
     public void verifySubmitInprogressActivityTest() throws Exception {
         addLog(Status.INFO, inprogressActivityTestLogs.VERIFY_INPROGRESS_ACTIVITY_SUBMIT_TEST_START);
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
@@ -205,7 +205,7 @@ public class InprogressActivityTest extends BaseScreen {
         }
     }
 
-    @Test(priority = 2, description = "TC13-3:-Verify Delete Inprogress Activity Test")
+    @Test(priority = 2, description = "TC13:-Verify Delete Inprogress Activity Test")
     public void verifyDeleteInprogressActivityTest() throws Exception {
         addLog(Status.INFO, inprogressActivityTestLogs.VERIFY_INPROGRESS_ACTIVITY_DELETE_TEST_START);
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {

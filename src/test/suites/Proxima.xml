@@ -11,11 +11,17 @@
             <class name="com.eInspection.mobileAndroid.Test.AddEquipmentTest"/>
             <class name="com.eInspection.mobileAndroid.Test.CheckinActivityTest"/>
             <class name="com.eInspection.mobileAndroid.Test.CheckoutActivityTest"/>
-            <class name="com.eInspection.mobileAndroid.Test.CreateServiceOrderTest"/>
             <class name="com.eInspection.mobileAndroid.Test.InspectionActivityTest"/>
+            <class name="com.eInspection.mobileAndroid.Test.CreateServiceOrderTest"/>
             <class name="com.eInspection.mobileAndroid.Test.CreateRegenerateSOTest"/>
             <class name="com.eInspection.mobileAndroid.Test.CycleCountTest"/>
             <class name="com.eInspection.mobileAndroid.Test.BarcodeScanTest"/>
+            <class name="com.eInspection.mobileAndroid.Test.InprogressActivityTest"/>
+            <class name="com.eInspection.mobileAndroid.Test.MeterUpdateAndReplaceTest"/>
+            <class name="com.eInspection.mobileAndroid.Test.OfflineCheckInInspectionCheckOutTest"/>
+            <class name="com.eInspection.mobileAndroid.Test.RentalUnitActivityTest"/>
+            <class name="com.eInspection.mobileAndroid.Test.SendingCollectDiagnosticsTest"/>
+
         </classes>
     </test>
 </suite>

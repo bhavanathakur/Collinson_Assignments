@@ -265,9 +265,9 @@ public class InspectionScreen extends BaseScreen {
         scrollGesture("Current Meter Reading");
     }
 
-    public void enterLastMeterReading(String meterReading) throws Exception {
+    public void enterLastMeterReading(String meterReading,String lastMeterReading) throws Exception {
         waitFor(5000);
-        scrollGesture("Last Meter Reading : 57.00");
+        scrollGesture("Last Meter Reading : "+lastMeterReading+".00");
         waitFor(2000);
         WebElement lastMeterReadingOption= driver.findElement(By.xpath(cust.getProperty("lastMeterReadingOption")));
         waitFor(5000);

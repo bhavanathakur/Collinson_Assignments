@@ -1,12 +1,14 @@
 package com.eInspection.mobileAndroid.Test;
 
 import com.eInspection.mobileAndroid.screens.*;
+import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
-//@Listeners(ExtentReportListener.class)
+@Listeners(ExtentReportListener.class)
 public class BarcodeScanTest extends BaseScreen {
 
     SettingsStartScreen settingsStartScreen;
@@ -46,7 +48,7 @@ public class BarcodeScanTest extends BaseScreen {
     }
 
     //    retryAnalyzer = RetryAnalyzer.class,
-    @Test(priority = 0, description = "TC06:-Verify barcode scan test")
+    @Test(priority = 0, description = "TC10:-Verify barcode scan test")
     public void verifyBarcodeScanTest() throws Exception {
 
         //Login

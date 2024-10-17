@@ -7,7 +7,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
-//@Listeners(ExtentReportListener.class)
+@Listeners(ExtentReportListener.class)
 public class SendingCollectDiagnosticsTest extends BaseScreen {
 
     SettingsStartScreen settingsStartScreen;
@@ -39,7 +39,7 @@ public class SendingCollectDiagnosticsTest extends BaseScreen {
     }
 
     //    retryAnalyzer = RetryAnalyzer.class,
-    @Test(priority = 0, description = "TC07:-Verify Checkin Activity Test")
+    @Test(priority = 0, description = "TC20:-Verify Checkin Activity Test")
     public void verifySendingCollectDiagnosticsTest() throws Exception {
 
 

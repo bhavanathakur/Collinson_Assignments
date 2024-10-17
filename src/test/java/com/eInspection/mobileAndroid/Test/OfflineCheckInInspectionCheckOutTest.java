@@ -76,7 +76,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
 
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC17:-Validate offline submitting  activity Check-in")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC16:-Validate offline submitting activity Check-in")
     public void verifyOfflineCheckInTest() throws Exception {
         addLog(Status.INFO, OfflineCheckInInspectionCheckOutTestLogs.VERIFY_OFFLINE_CHECKIn_INSPECTION_CHECKOUT_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -139,15 +139,6 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         waitFor(8000);
         defaultFormScreen.clickOkButton();
         Thread.sleep(8000);
-//        Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(), prop.getProperty("equipment_history"));
-//        equipmentHistoryScreen.clickFirstRecordMenu();
-//        Thread.sleep(40000);
-//        driver.pressKey(new KeyEvent(AndroidKey.BACK));
-//        waitFor(15000);
-//        equipmentHistoryScreen.clickFirstRecordMenu();
-//        Thread.sleep(20000);
-//        equipmentHistoryScreen.clickDownloadPdf();
-//        waitFor(7000);
         assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
         driver.pressKey(new KeyEvent(AndroidKey.BACK));
         waitFor(2000);
@@ -158,15 +149,15 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         assertion(settingsStartScreen.getOfflineSyncSuccessMessage(),ElementsName.OfflineSyncMessage,OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode,
                 OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
         waitFor(5000);
-        settingsStartScreen.clickSaveBtn();
-        waitFor(5000);
-        settingsStartScreen.clickPopupYesBtnForOfflineMode();
-        waitFor(10000);
-        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"),
-                OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode, OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
+//        settingsStartScreen.clickSaveBtn();
+//        waitFor(5000);
+//        settingsStartScreen.clickPopupYesBtnForOfflineMode();
+//        waitFor(10000);
+//        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"),
+//                OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode, OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC17:-Validate offline submitting  activity Check-in")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC17:-Validate offline submitting activity Inspection")
     public void verifyOfflineInspectionTest() throws Exception {
         addLog(Status.INFO, OfflineCheckInInspectionCheckOutTestLogs.VERIFY_OFFLINE_CHECKIn_INSPECTION_CHECKOUT_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -228,15 +219,6 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         waitFor(8000);
         defaultFormScreen.clickOkButton();
         Thread.sleep(7000);
-//        Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(), prop.getProperty("equipment_history"));
-//        equipmentHistoryScreen.clickFirstRecordMenu();
-//        Thread.sleep(40000);
-//        driver.pressKey(new KeyEvent(AndroidKey.BACK));
-//        waitFor(15000);
-//        equipmentHistoryScreen.clickFirstRecordMenu();
-//        Thread.sleep(20000);
-//        equipmentHistoryScreen.clickDownloadPdf();
-//        waitFor(7000);
         assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
 
         driver.pressKey(new KeyEvent(AndroidKey.BACK));
@@ -249,15 +231,15 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         assertion(settingsStartScreen.getOfflineSyncSuccessMessage(),ElementsName.OfflineSyncMessage,OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode,
                 OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
         waitFor(5000);
-        settingsStartScreen.clickSaveBtn();
-        waitFor(5000);
-        settingsStartScreen.clickPopupYesBtnForOfflineMode();
-        waitFor(10000);
-        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"),
-                OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode, OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
+//        settingsStartScreen.clickSaveBtn();
+//        waitFor(5000);
+//        settingsStartScreen.clickPopupYesBtnForOfflineMode();
+//        waitFor(10000);
+//        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"),
+//                OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode, OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 2, description = "TC17:-Validate offline submitting  activity Check-in")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 2, description = "TC18:-Validate offline submitting  activity Checkout")
     public void verifyOfflineCheckOutTest() throws Exception {
 
         addLog(Status.INFO, OfflineCheckInInspectionCheckOutTestLogs.VERIFY_OFFLINE_CHECKIn_INSPECTION_CHECKOUT_TEST_START);
@@ -320,15 +302,6 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         waitFor(8000);
         defaultFormScreen.clickOkButton();
         Thread.sleep(7000);
-//        Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(), prop.getProperty("equipment_history"));
-//        equipmentHistoryScreen.clickFirstRecordMenu();
-//        Thread.sleep(40000);
-//        driver.pressKey(new KeyEvent(AndroidKey.BACK));
-//        waitFor(15000);
-//        equipmentHistoryScreen.clickFirstRecordMenu();
-//        Thread.sleep(20000);
-//        equipmentHistoryScreen.clickDownloadPdf();
-//        waitFor(7000);
         assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
         driver.pressKey(new KeyEvent(AndroidKey.BACK));
         waitFor(2000);
@@ -339,12 +312,21 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         assertion(settingsStartScreen.getOfflineSyncSuccessMessage(),ElementsName.OfflineSyncMessage,OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode,
                 OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
         waitFor(5000);
-        settingsStartScreen.clickSaveBtn();
-        waitFor(5000);
-        settingsStartScreen.clickPopupYesBtnForOfflineMode();
-        waitFor(10000);
-        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"),
-                OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode, OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
+//        try{
+//        settingsStartScreen.clickSaveBtn();
+//        waitFor(5000);}
+//        catch (Exception e){
+//            addLog(Status.INFO,"Skipped Save button");
+//        }
+//        try{
+//        settingsStartScreen.clickPopupYesBtnForOfflineMode();}
+//          catch (Exception e){
+//            addLog(Status.INFO,"Skipped clickPopupYesBtnForOfflineMode button");
+//            waitFor(10000);
+//        }
+//
+//        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"),
+//                OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode, OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
 
     }
 

@@ -11,6 +11,20 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
+import com.eInspection.mobileAndroid.screens.BaseScreen;
+import com.aventstack.extentreports.Status;
+import com.eInspection.mobileAndroid.screens.*;
+import com.eInspection.mobileAndroid.utils.ExtentReportListener;
+import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
+import io.appium.java_client.android.nativekey.AndroidKey;
+import io.appium.java_client.android.nativekey.KeyEvent;
+import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
+import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
+
 @Listeners(ExtentReportListener.class)
 public class MeterUpdateAndReplaceTest extends BaseScreen {
 
@@ -57,7 +71,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         defaultFormScreen = new DefaultFormScreen();
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC12:-Validate Meter update test")
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC14:-Validate Meter update test")
     public void verifyMeterUpdateTest() throws Exception {
         addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -76,8 +90,8 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         clickOnMeterReading();
-        String meterReading="62.00";
-        inspectionScreen.enterCurrentMeterReading(meterReading);
+     //   String meterReading="62.00";
+        inspectionScreen.enterCurrentMeterReading(customerConfiguration.getCurrentMeterReadingValue());
         waitFor(5000);
         inspectionScreen.clickSubmitButton();
         waitFor(10000);
@@ -87,17 +101,18 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         waitFor(30000);
         inspectionScreen.clickOkButtonForNoActivity();
         waitFor(5000);
-        inspectionScreen.clickOnBackButton();
+        driver.pressKey(new KeyEvent(AndroidKey.BACK));
+       // inspectionScreen.clickOnBackButton();
         waitFor(5000);
         clickOnMeterReading();
         waitFor(5000);
         System.out.println("actual value: "+inspectionScreen.getMeterReadingUpdatedValue());
-       assertion(inspectionScreen.getMeterReadingUpdatedValue(),meterReading,meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL,
+       assertion(inspectionScreen.getMeterReadingUpdatedValue(),customerConfiguration.getCurrentMeterReadingValue(),meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL,
                meterUpdateAndReplaceTestLogs.METER_UPDATE_Failed);
 
 
-        // Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),
-         //       meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL) ;
+//         Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),
+//                meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL) ;
     }
 
     public void clickOnMeterReading() throws Exception {
@@ -110,7 +125,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
 
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC12:-Validate Meter Replace Test",enabled = false)
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 1, description = "TC15:-Validate Meter Replace Test")
     public void verifyMeterReplaceTest() throws Exception
     {
         addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
@@ -131,7 +146,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         clickOnMeterReading();
         waitFor(2000);
         inspectionScreen.clickYesForMeterReadingOption(customerConfiguration.getCurrentMeterReadingValue());
-        inspectionScreen.enterLastMeterReading(customerConfiguration.getLastMeterReadingValue());
+        inspectionScreen.enterLastMeterReading(customerConfiguration.getLastMeterReadingValue(),customerConfiguration.getCurrentMeterReadingValue());
         waitFor(5000);
         System.out.println("meter sequence is:  "+ inspectionScreen.getMeterSequence());
         int meterSequence=inspectionScreen.getMeterSequence();
@@ -144,7 +159,8 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL);
         inspectionScreen.clickOkButtonForNoActivity();
         waitFor(10000);
-        inspectionScreen.clickOnBackButton();
+       // inspectionScreen.clickOnBackButton();
+        driver.pressKey(new KeyEvent(AndroidKey.BACK));
         waitFor(5000);
         clickOnMeterReading();
         waitFor(5000);

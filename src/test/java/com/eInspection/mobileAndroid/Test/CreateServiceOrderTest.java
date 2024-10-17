@@ -58,7 +58,7 @@ public class CreateServiceOrderTest extends BaseScreen
     }
 
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC09:-Verify Create Service order Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC06:-Verify Create Service order Test")
     public void verifyCreateServiceOrderTest() throws Exception {
         addLog(Status.INFO,createServiceOrderTestLogs.VERIFY_SERVICE_ORDER_TEST_START );
         customerConfiguration.setSerialNumber();

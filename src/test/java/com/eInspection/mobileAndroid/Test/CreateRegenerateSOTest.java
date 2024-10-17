@@ -58,7 +58,7 @@ public class CreateRegenerateSOTest extends BaseScreen {
 
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC11:-Verify Create Regenerate Service order Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC07:-Verify Create Regenerate Service order Test")
     public void verifyCreateRegenerateServiceOrderTest() throws Exception {
         addLog(Status.INFO, createRegenerateServiceOrderTestLogs.VERIFY_REGENERATE_SERVICE_ORDER_TEST_START);
         customerConfiguration.setSerialNumber();
