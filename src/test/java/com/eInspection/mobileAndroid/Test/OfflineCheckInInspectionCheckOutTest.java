@@ -76,7 +76,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
 
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC16:-Validate offline submitting activity Check-in")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC16:-Validate offline Check-in submitting activity")
     public void verifyOfflineCheckInTest() throws Exception {
         addLog(Status.INFO, OfflineCheckInInspectionCheckOutTestLogs.VERIFY_OFFLINE_CHECKIn_INSPECTION_CHECKOUT_TEST_START);
         customerConfiguration.setSerialNumber();

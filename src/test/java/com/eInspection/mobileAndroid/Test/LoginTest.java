@@ -43,7 +43,7 @@ public class LoginTest extends BaseScreen {
         addLog(Status.INFO,loginTestLogs.VERIFY_LOGIN_TEST_START);
         settingsStartScreen.appSetting();
         assertion(loginScreen.getAppVersion(), customerConfiguration.getVersion(),loginTestLogs.APP_VERSION_SUCCESS, loginTestLogs.APP_VERSION_FAILED);
-        loginScreen.performLogin("rkale1", "Welcome#456");
+        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
         waitFor(8000);
         assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
         waitFor(2000);
