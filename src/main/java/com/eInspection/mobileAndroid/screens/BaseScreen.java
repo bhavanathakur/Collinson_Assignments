@@ -58,10 +58,11 @@ public class BaseScreen {
             FileInputStream cu = new FileInputStream(Constants.Customer_Path);
             cust.load(cu);
 
-            customerName = "Proxima";
+//            customerName = "Proxima";
 //            deviceName = "Test Device";
-            deviceName = "estAndroid";
-            // customerName = System.getProperty("customer", prop.getProperty("customer"));
+//            deviceName = "estAndroid";
+            customerName = System.getProperty("customer", prop.getProperty("customer"));
+            deviceName = System.getProperty("device", prop.getProperty("device"));
 
         } catch (FileNotFoundException e) {
             e.printStackTrace();

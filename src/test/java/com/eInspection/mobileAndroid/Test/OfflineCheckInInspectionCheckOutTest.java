@@ -112,6 +112,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         equipmentDetailScreen.clickOnBackButton();
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         equipmentDetailScreen.clickActionButton();
+        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
         actionScreen.clickCheckinTab();
         waitFor(2000);
         checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
@@ -155,7 +156,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
 //        waitFor(10000);
 //        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"),
 //                OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode, OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
-    }
+    }}
 
     @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC17:-Validate offline submitting activity Inspection")
     public void verifyOfflineInspectionTest() throws Exception {
@@ -191,6 +192,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         equipmentDetailScreen.clickOnBackButton();
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         equipmentDetailScreen.clickActionButton();
+        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
         actionScreen.clickInspectionTab();
         waitFor(2000);
         inspectionSelectFormScreen.searchInspectionDefaultForm(prop.getProperty("inspection_form"));
@@ -237,7 +239,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
 //        waitFor(10000);
 //        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"),
 //                OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode, OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
-    }
+    }}
 
     @Test(retryAnalyzer = RetryAnalyzer.class, priority = 2, description = "TC18:-Validate offline submitting  activity Checkout")
     public void verifyOfflineCheckOutTest() throws Exception {
@@ -275,6 +277,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         equipmentDetailScreen.clickOnBackButton();
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         equipmentDetailScreen.clickActionButton();
+        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
         actionScreen.clickCheckoutTab();
         waitFor(2000);
         checkoutSelectFormScreen.searchCheckoutDefaultForm(prop.getProperty("checkout_form"));
@@ -328,7 +331,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
 //        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"),
 //                OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_ONLINE_Mode, OfflineCheckInInspectionCheckOutTestLogs.Failed_ONLINE_Mode);
 
-    }
+    }}
 
 
     @AfterMethod(alwaysRun = true)

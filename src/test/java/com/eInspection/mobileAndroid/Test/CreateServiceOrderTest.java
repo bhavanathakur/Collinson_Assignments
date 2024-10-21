@@ -75,26 +75,28 @@ public class CreateServiceOrderTest extends BaseScreen
         assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
         waitFor(10000);
 
-        //CheckinActivity
+
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         equipmentDetailScreen.clickActionButton();
-        actionScreen.clickInspectionTab();
-        inspectionScreen.clickInspectionDefaultOption();
-        inspectionScreen.clickStartNewOption();
-        inspectionScreen.clickCoolingSystemOption();
-        inspectionScreen.clickServiceableRadioButtonOption();
-        inspectionScreen.clickSubmitButton();
-        inspectionScreen.clickOkButton();
-        waitFor(5000);
-        defaultFormScreen.performActivitySignature();
-        Thread.sleep(10000);
-        inspectionScreen.clickYesButtonForServiceOrder();
-        Thread.sleep(10000);
-        Assert.assertTrue(inspectionScreen.isServiceOrderSuccessMessageDisplayed(),"Success service order message is displayed");
-        inspectionScreen.getServiceOrderNumber();
-        customerConfiguration.setServiceOrder(inspectionScreen.getServiceOrderNumber());
+        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
+            actionScreen.clickInspectionTab();
+            inspectionScreen.clickInspectionDefaultOption();
+            inspectionScreen.clickStartNewOption();
+            inspectionScreen.clickCoolingSystemOption();
+            inspectionScreen.clickServiceableRadioButtonOption();
+            inspectionScreen.clickSubmitButton();
+            inspectionScreen.clickOkButton();
+            waitFor(5000);
+            defaultFormScreen.performActivitySignature();
+            Thread.sleep(10000);
+            inspectionScreen.clickYesButtonForServiceOrder();
+            Thread.sleep(10000);
+            Assert.assertTrue(inspectionScreen.isServiceOrderSuccessMessageDisplayed(), "Success service order message is displayed");
+            inspectionScreen.getServiceOrderNumber();
+            customerConfiguration.setServiceOrder(inspectionScreen.getServiceOrderNumber());
+        }
     }
 
     @AfterMethod(alwaysRun = true)

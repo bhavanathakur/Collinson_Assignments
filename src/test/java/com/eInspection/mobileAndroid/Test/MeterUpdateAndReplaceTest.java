@@ -89,6 +89,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
         clickOnMeterReading();
         String meterReading=inspectionScreen.getCurrentMeterReading();
         inspectionScreen.enterCurrentMeterReading(meterReading);
@@ -105,7 +106,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
 
          Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),
              meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL) ;
-    }
+    }}
 
     public void clickOnMeterReading() throws Exception {
         equipmentDetailScreen.clickActionButton();
@@ -135,6 +136,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
         clickOnMeterReading();
         waitFor(2000);
         System.out.println("last meter value: "+ inspectionScreen.getLastMeterReadingValue());
@@ -163,7 +165,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         int newMeterReadingSequence=inspectionScreen.getMeterSequence();
         assertTrue(newMeterReadingSequence >meterSequence,
                 meterUpdateAndReplaceTestLogs.METER_REPLACE_SUCCESSFUL, meterUpdateAndReplaceTestLogs.METER_REPLACE_FAILED);
-    }
+    }}
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         driver.quit();

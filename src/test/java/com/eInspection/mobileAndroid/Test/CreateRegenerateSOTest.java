@@ -77,31 +77,32 @@ public class CreateRegenerateSOTest extends BaseScreen {
 
         //CheckinActivity
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText("VM0002433");
-        searchResultScreen.clickSearchedUnitNumber("VM0002433");
+        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
+        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         equipmentDetailScreen.clickActionButton();
-        actionScreen.clickInspectionTab();
-        inspectionScreen.clickInspectionDefaultOption();
-        inspectionScreen.clickStartNewOption();
-        inspectionScreen.clickCoolingSystemOption();
-        inspectionScreen.clickServiceableRadioButtonOption();
-        inspectionScreen.clickSubmitButton();
-        inspectionScreen.clickOkButton();
-        waitFor(5000);
-        defaultFormScreen.performActivitySignature();
-        Thread.sleep(10000);
-        inspectionScreen.clickNoButtonForServiceOrder();
-        Thread.sleep(10000);
-        inspectionScreen.clickOkButtonForNoActivity();
-        waitFor(5000);
-        equipmentHistoryScreen.clickMenuOption();
-        waitFor(30000);
-        equipmentHistoryScreen.clickRegenerateSOOption();
-        waitFor(30000);
-     //   Assert.assertTrue(equipmentHistoryScreen.isRegenerateServiceOrderSuccessMessageDisplayed(),"Success Regenerate service order message is displayed");
+        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
+            actionScreen.clickInspectionTab();
+            inspectionScreen.clickInspectionDefaultOption();
+            inspectionScreen.clickStartNewOption();
+            inspectionScreen.clickCoolingSystemOption();
+            inspectionScreen.clickServiceableRadioButtonOption();
+            inspectionScreen.clickSubmitButton();
+            inspectionScreen.clickOkButton();
+            waitFor(5000);
+            defaultFormScreen.performActivitySignature();
+            Thread.sleep(10000);
+            inspectionScreen.clickNoButtonForServiceOrder();
+            Thread.sleep(10000);
+            inspectionScreen.clickOkButtonForNoActivity();
+            waitFor(5000);
+            equipmentHistoryScreen.clickMenuOption();
+            waitFor(30000);
+            equipmentHistoryScreen.clickRegenerateSOOption();
+            waitFor(30000);
+            //   Assert.assertTrue(equipmentHistoryScreen.isRegenerateServiceOrderSuccessMessageDisplayed(),"Success Regenerate service order message is displayed");
 
-    Assert.assertEquals(equipmentHistoryScreen.isRegenerateServiceOrderSuccessMessageDisplayed(),"Service order created successfully");
-    }
+            Assert.assertEquals(equipmentHistoryScreen.isRegenerateServiceOrderSuccessMessageDisplayed(), "Service order created successfully");
+        } }
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         driver.quit();

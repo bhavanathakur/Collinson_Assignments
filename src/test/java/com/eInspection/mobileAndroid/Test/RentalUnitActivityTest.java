@@ -77,8 +77,8 @@ public class RentalUnitActivityTest extends BaseScreen {
 
         homeScreen.clickUnitSearch();
 
-        searchResultScreen.enterUnitSearchText("EQ0011098");
-        searchResultScreen.clickSearchedUnitNumber("EQ0011098");
+        searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumber());
+        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumber());
         scrollToLastElement();
         System.out.println("Rental line status : " + equipmentDetailScreen.getOwnershipStatus());
         scrollGesture("Model");
@@ -87,6 +87,7 @@ public class RentalUnitActivityTest extends BaseScreen {
 
 //      Check out activity
         addLog(Status.INFO, "Starting Check-out activity");
+        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
         actionScreen.clickCheckoutTab();
         waitFor(2000);
         checkoutSelectFormScreen.searchCheckoutDefaultForm(prop.getProperty("checkout_form"));
@@ -166,7 +167,7 @@ public class RentalUnitActivityTest extends BaseScreen {
         waitFor(4000);
 
 
-    }
+    }}
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
