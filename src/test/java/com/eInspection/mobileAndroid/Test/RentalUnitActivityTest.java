@@ -66,7 +66,7 @@ public class RentalUnitActivityTest extends BaseScreen {
     //    retryAnalyzer = RetryAnalyzer.class
     @Test(priority = 0, description = "TC19:-Verify Rental Unit Activity Test")
     public void verifyRentalUnitActivityTest() throws Exception {
-        addLog(Status.INFO, checkinActivityTestLogs.VERIFY_CHECKIN_ACTIVITY_TEST_START);
+
         customerConfiguration.setSerialNumber();
         customerConfiguration.setCustomerUnitNumber();
 
@@ -77,8 +77,11 @@ public class RentalUnitActivityTest extends BaseScreen {
 
         homeScreen.clickUnitSearch();
 
+
         searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumber());
+
+
         scrollToLastElement();
         System.out.println("Rental line status : " + equipmentDetailScreen.getOwnershipStatus());
         scrollGesture("Model");
@@ -88,86 +91,87 @@ public class RentalUnitActivityTest extends BaseScreen {
 //      Check out activity
         addLog(Status.INFO, "Starting Check-out activity");
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
-        actionScreen.clickCheckoutTab();
-        waitFor(2000);
-        checkoutSelectFormScreen.searchCheckoutDefaultForm(prop.getProperty("checkout_form"));
-        checkoutSelectFormScreen.clickCheckoutDefaultForm();
-        checkoutSelectFormScreen.clickStartNewDialog();
-        waitFor(2000);
-        defaultFormScreen.clickCameraIcon();
-        waitFor(2000);
-        attachMediaScreen.clickImageTab();
-        waitFor(2000);
-        attachMediaScreen.clickGalleryIcon();
-        waitFor(5000);
-        attachMediaScreen.selectFile();
-        waitFor(2000);
-        attachMediaScreen.clickDoneButton();
-        waitFor(2000);
-        attachMediaScreen.clickVideoTab();
-        attachMediaScreen.clickGalleryIcon();
-        waitFor(5000);
-        attachMediaScreen.selectFile();
-        waitFor(2000);
-        attachMediaScreen.clickDoneButton();
-        waitFor(2000);
-        driver.pressKey(new KeyEvent(AndroidKey.BACK));
-        waitFor(3000);
-        defaultFormScreen.clickSignatureTab();
-        defaultFormScreen.performActivitySignature();
-        waitFor(5000);
-        defaultFormScreen.clickOkButton();
-        Thread.sleep(5000);
-        equipmentHistoryScreen.clickBackBtn();
-        scrollToLastElement();
-        assertion(equipmentDetailScreen.getOwnershipStatus(), "Delivered", "Status changed successfully from Linked to delivery to delivered", "Status not changed");
-        System.out.println("Rental line status : " + equipmentDetailScreen.getOwnershipStatus());
-        scrollGesture("Model");
-        equipmentDetailScreen.clickActionButton();
+            actionScreen.clickCheckoutTab();
+            waitFor(2000);
+            checkoutSelectFormScreen.searchCheckoutDefaultForm(prop.getProperty("checkout_form"));
+            checkoutSelectFormScreen.clickCheckoutDefaultForm();
+            checkoutSelectFormScreen.clickStartNewDialog();
+            waitFor(2000);
+            defaultFormScreen.clickCameraIcon();
+            waitFor(2000);
+            attachMediaScreen.clickImageTab();
+            waitFor(2000);
+            attachMediaScreen.clickGalleryIcon();
+            waitFor(5000);
+            attachMediaScreen.selectFile();
+            waitFor(2000);
+            attachMediaScreen.clickDoneButton();
+            waitFor(2000);
+            attachMediaScreen.clickVideoTab();
+            attachMediaScreen.clickGalleryIcon();
+            waitFor(5000);
+            attachMediaScreen.selectFile();
+            waitFor(2000);
+            attachMediaScreen.clickDoneButton();
+            waitFor(2000);
+            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            waitFor(3000);
+            defaultFormScreen.clickSignatureTab();
+            defaultFormScreen.performActivitySignature();
+            waitFor(5000);
+            defaultFormScreen.clickOkButton();
+            Thread.sleep(5000);
+            equipmentHistoryScreen.clickBackBtn();
+            scrollToLastElement();
+            assertion(equipmentDetailScreen.getOwnershipStatus(), "Delivered", "Status changed successfully from Linked to delivery to delivered", "Status not changed");
+            System.out.println("Rental line status : " + equipmentDetailScreen.getOwnershipStatus());
+            scrollGesture("Model");
+            equipmentDetailScreen.clickActionButton();
 
-        //       Check-in activity
-        addLog(Status.INFO, "Starting Check-in activity");
-        actionScreen.clickCheckinTab();
-        waitFor(3000);
-        checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
-        checkinSelectFormScreen.clickCheckinDefaultForm();
-        driver.hideKeyboard();
-        waitFor(3000);
-        checkinSelectFormScreen.clickStartNewDialog();
-        waitFor(2000);
-        defaultFormScreen.clickCameraIcon();
-        waitFor(2000);
-        attachMediaScreen.clickImageTab();
-        waitFor(2000);
-        attachMediaScreen.clickGalleryIcon();
-        attachMediaScreen.selectFile();
-        waitFor(2000);
-        attachMediaScreen.clickDoneButton();
-        waitFor(2000);
-        attachMediaScreen.clickVideoTab();
-        waitFor(2000);
-        attachMediaScreen.clickGalleryIcon();
-        waitFor(2000);
-        attachMediaScreen.selectFile();
-        waitFor(2000);
-        attachMediaScreen.clickDoneButton();
-        waitFor(2000);
-        driver.pressKey(new KeyEvent(AndroidKey.BACK));
-        waitFor(3000);
-        defaultFormScreen.clickSignatureTab();
-        waitFor(2000);
-        defaultFormScreen.performActivitySignature();
-        waitFor(5000);
-        defaultFormScreen.clickOkButton();
-        Thread.sleep(5000);
-        equipmentHistoryScreen.clickBackBtn();
-        scrollToLastElement();
-        System.out.println("Rental line status : " + equipmentDetailScreen.getOwnershipStatus());
-        assertion(equipmentDetailScreen.getOwnershipStatus(), "Own Stock", "Status changed successfully from delivered to on stock", "Status not changed");
-        waitFor(4000);
+            //       Check-in activity
+            addLog(Status.INFO, "Starting Check-in activity");
+            actionScreen.clickCheckinTab();
+            waitFor(3000);
+            checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
+            checkinSelectFormScreen.clickCheckinDefaultForm();
+            driver.hideKeyboard();
+            waitFor(3000);
+            checkinSelectFormScreen.clickStartNewDialog();
+            waitFor(2000);
+            defaultFormScreen.clickCameraIcon();
+            waitFor(2000);
+            attachMediaScreen.clickImageTab();
+            waitFor(2000);
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            waitFor(2000);
+            attachMediaScreen.clickDoneButton();
+            waitFor(2000);
+            attachMediaScreen.clickVideoTab();
+            waitFor(2000);
+            attachMediaScreen.clickGalleryIcon();
+            waitFor(2000);
+            attachMediaScreen.selectFile();
+            waitFor(2000);
+            attachMediaScreen.clickDoneButton();
+            waitFor(2000);
+            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            waitFor(3000);
+            defaultFormScreen.clickSignatureTab();
+            waitFor(2000);
+            defaultFormScreen.performActivitySignature();
+            waitFor(5000);
+            defaultFormScreen.clickOkButton();
+            Thread.sleep(5000);
+            equipmentHistoryScreen.clickBackBtn();
+            scrollToLastElement();
+            System.out.println("Rental line status : " + equipmentDetailScreen.getOwnershipStatus());
+            assertion(equipmentDetailScreen.getOwnershipStatus(), "Own Stock", "Status changed successfully from delivered to on stock", "Status not changed");
+            waitFor(4000);
 
 
-    }}
+        }
+    }
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {

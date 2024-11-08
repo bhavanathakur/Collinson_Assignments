@@ -27,6 +27,18 @@ public class EquipmentDetailScreen extends BaseScreen {
 
     }
 
+    public boolean checkRentReadyToggle() {
+        try {
+            WebElement rentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
+            return rentReadyToggle.isDisplayed();
+        } catch (Exception e) {
+            System.out.println("Auto rent ready toggle is not present");
+            return false;
+        }
+
+
+    }
+
     public String getRentalLineStatus() {
         WebElement rentalLineStatusText = driver.findElement(By.id(cust.getProperty("ownerShipStatusText")));
         return rentalLineStatusText.getText();

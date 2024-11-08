@@ -19,9 +19,7 @@ public class BarcodeScanTest extends BaseScreen {
     HamburgerMenuScreen hamburgerMenuScreen;
     ScanBarcodeScreen scanBarcodeScreen;
     SearchResultScreen searchResultScreen;
-
     LogDescription.LoginTestLogs loginTestLogs;
-
     LogDescription.CycleCountScreenLogs cycleCountScreenLogs;
     LogDescription.BarcodeScanLogs barcodeScanLogs;
 
@@ -40,7 +38,6 @@ public class BarcodeScanTest extends BaseScreen {
         hamburgerMenuScreen = new HamburgerMenuScreen();
         scanBarcodeScreen = new ScanBarcodeScreen();
         searchResultScreen = new SearchResultScreen();
-
         cycleCountScreenLogs = new LogDescription().new CycleCountScreenLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
         barcodeScanLogs = new LogDescription().new BarcodeScanLogs();
@@ -55,7 +52,6 @@ public class BarcodeScanTest extends BaseScreen {
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
         waitFor(7000);
-
         homeScreen.clickBarcodeScan();
         waitFor(4000);
         scanBarcodeScreen.enterBarcodeNumber(customerConfiguration.getBarcodeNumber());
