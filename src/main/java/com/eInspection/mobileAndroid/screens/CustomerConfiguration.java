@@ -181,7 +181,7 @@ public class CustomerConfiguration extends BaseScreen {
     }
 
     public String getIsRentReady() {
-        this.isRentReady = reader.getCellData(customerName, "is_rent_ready", 2);
+        this.isRentReady = reader.getCellData(customerName, "is_rent_ready*", 2);
         return isRentReady;
     }
 
