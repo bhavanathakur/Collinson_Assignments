@@ -29,6 +29,14 @@ public class SettingsStartScreen extends BaseScreen {
         addLog(Status.INFO, "Clicked Save Button");
     }
 
+    public void clickSaveSettingsBtn() throws Exception {
+        WebElement saveBtn = driver.findElement(By.xpath("//android.widget.Button[@text='SAVE SETTINGS']"));
+        waitForElement(saveBtn, ElementsName.Save_Btn);
+        clickOn(saveBtn, ElementsName.Save_Btn);
+        addLog(Status.INFO, "Clicked Save Settings Button");
+    }
+
+
     public void clickTestConnectionsBtn() throws Exception {
         WebElement testConnectionsBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/btnSubmit"));
         waitForElement(testConnectionsBtn, ElementsName.Test_Connections_Btn);
@@ -78,7 +86,8 @@ public class SettingsStartScreen extends BaseScreen {
         waitFor(3000);
         enterTenantCode(customerConfiguration.getTenant_code());
         waitFor(4000);
-        clickSaveBtn();
+//        clickSaveBtn();
+        clickSaveSettingsBtn();
         waitFor(10000);
         clickPopupYesBtn();
         waitFor(10000);
@@ -94,60 +103,59 @@ public class SettingsStartScreen extends BaseScreen {
 
     public void ClickOnOfflineModeToggle() throws Exception {
         waitFor(5000);
-        WebElement offlineModeToggle= driver.findElement(By.xpath(cust.getProperty("offlineModeToggle")));
+        WebElement offlineModeToggle = driver.findElement(By.xpath(cust.getProperty("offlineModeToggle")));
         waitFor(5000);
-        clickOn(offlineModeToggle,ElementsName.Offline_Toggle);
-        addLog(Status.INFO,"Clicked on Offline Mode button");
+        clickOn(offlineModeToggle, ElementsName.Offline_Toggle);
+        addLog(Status.INFO, "Clicked on Offline Mode button");
 
     }
 
     public void clickPopupYesBtnForOfflineMode() throws Exception {
-        try{
-            WebElement yesForOfflineMode= driver.findElement(By.xpath(cust.getProperty("yesForOfflineMode")));
-            waitForElement(yesForOfflineMode,ElementsName.Popup_Yes_Btn);
-            clickOn(yesForOfflineMode,ElementsName.Popup_Yes_Btn);
+        try {
+            WebElement yesForOfflineMode = driver.findElement(By.xpath(cust.getProperty("yesForOfflineMode")));
+            waitForElement(yesForOfflineMode, ElementsName.Popup_Yes_Btn);
+            clickOn(yesForOfflineMode, ElementsName.Popup_Yes_Btn);
             waitFor(5000);
-            addLog(Status.INFO,"Clicked Popup Yes Button");}
-        catch (Exception e){
-            addLog(Status.INFO,"Popup Yes Button is not displayed");
+            addLog(Status.INFO, "Clicked Popup Yes Button");
+        } catch (Exception e) {
+            addLog(Status.INFO, "Popup Yes Button is not displayed");
         }
     }
 
 
     public void clickOnSettingsIconHamburger() throws Exception {
         waitFor(5000);
-        WebElement settingsIcon= driver.findElement(By.xpath(cust.getProperty("settingsIconHamburger")));
+        WebElement settingsIcon = driver.findElement(By.xpath(cust.getProperty("settingsIconHamburger")));
         waitFor(5000);
-        clickOn(settingsIcon,ElementsName.Settings_Btn);
-        addLog(Status.INFO,"Clicked on Settings Icon on Hamburger Menu");
+        clickOn(settingsIcon, ElementsName.Settings_Btn);
+        addLog(Status.INFO, "Clicked on Settings Icon on Hamburger Menu");
 
 
     }
+
     public void clickOnSettingsIcon() throws Exception {
         waitFor(5000);
-        WebElement settingsIcon= driver.findElement(By.xpath(cust.getProperty("settingsIcon")));
+        WebElement settingsIcon = driver.findElement(By.xpath(cust.getProperty("settingsIcon")));
         waitFor(5000);
-        clickOn(settingsIcon,ElementsName.Settings_Btn);
-        addLog(Status.INFO,"Clicked on Settings Icon on Hamburger Menu");
+        clickOn(settingsIcon, ElementsName.Settings_Btn);
+        addLog(Status.INFO, "Clicked on Settings Icon on Hamburger Menu");
 
 
     }
 
-    public String getOfflineSuccessMessage() throws Exception
-    {
+    public String getOfflineSuccessMessage() throws Exception {
         waitFor(10000);
-        WebElement offlineModeSuccessMessage= driver.findElement(By.xpath(cust.getProperty("offlineModeSuccessMessage")));
+        WebElement offlineModeSuccessMessage = driver.findElement(By.xpath(cust.getProperty("offlineModeSuccessMessage")));
         waitForElement(offlineModeSuccessMessage, ElementsName.OfflineModeActivated);
-        String successString=offlineModeSuccessMessage.getText();
+        String successString = offlineModeSuccessMessage.getText();
         return successString;
     }
 
-    public String getOfflineSyncSuccessMessage() throws Exception
-    {
+    public String getOfflineSyncSuccessMessage() throws Exception {
         waitFor(10000);
-        WebElement OfflineDataSyncMessage= driver.findElement(By.xpath(cust.getProperty("OfflineDataSyncMessage")));
+        WebElement OfflineDataSyncMessage = driver.findElement(By.xpath(cust.getProperty("OfflineDataSyncMessage")));
         waitForElement(OfflineDataSyncMessage, ElementsName.OfflineModeActivated);
-        String successString=OfflineDataSyncMessage.getText();
+        String successString = OfflineDataSyncMessage.getText();
         return successString;
     }
 
