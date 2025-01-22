@@ -8,7 +8,8 @@ public class Constants extends BaseScreen {
     public static final String ConfigFile_Path = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "java" + File.separator + "com" + File.separator + "eInspection" + File.separator + "mobileAndroid" + File.separator + "config" + File.separator + "config.properties";
     public static final String Customer_Path = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "java" + File.separator + "com" + File.separator + "eInspection" + File.separator + "mobileAndroid" + File.separator + "config" + File.separator + "proxima.properties";
     //Client apk path
-    public static final String Apk_Path = "C:" + File.separator + "Automation" + File.separator + "eInspectionAndroidApk" + File.separator + "eInspectionPlus.apk";
+//    public static final String Apk_Path = "C:" + File.separator + "Automation" + File.separator + "eInspectionAndroidApk" + File.separator + "eInspectionPlus.apk";
+    public static final String Apk_Path = "D:\\eInspectionPlus.apk";
     //    public static final String Apk_Path =  "C:" + File.separator + "Automation" + File.separator + "eInspectionAndroidApk" + File.separator + "eInspectionPlus.apk";
     public static final String appDataPath = System.getenv("APPDATA");
     public static final String AppiumJs_Path = appDataPath + File.separator + "npm" + File.separator + "node_modules" + File.separator +

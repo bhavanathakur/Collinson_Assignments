@@ -235,13 +235,13 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
         test.get().skip(result.getThrowable());
         test.get().skip("Test Skipped");
 
-    }    private static ExtentReports extent = init();
+    }
 
     private Date getTime(long millis) {
         Calendar calendar = Calendar.getInstance();
         calendar.setTimeInMillis(millis);
         return calendar.getTime();
-    }
+    }    private static ExtentReports extent = init();
 
     public void onTestFailedButWithinSuccessPercentage(ITestResult result) {
 
@@ -355,7 +355,7 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
 //                                  InternetAddress.parse("nmasekar@e-emphasys.com,akshay@mobiuso.com,agangan@vitaledge.com,spathare@e-emphasys.com,rani@mobiuso.com,sagar@mobiuso.com,lsabat@e-emphasys.com,rjoseph@e-emphasys.com,admello@e-emphasys.com"));
 
 
-                    InternetAddress.parse("rani@mobiuso.com"));
+                    InternetAddress.parse("sagar@mobiuso.com"));
 
             //,sagar@mobiuso.com,bhavana.thakur@mobiuso.com,akshay@mobiuso.com
 
