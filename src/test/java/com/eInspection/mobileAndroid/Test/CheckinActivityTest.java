@@ -35,6 +35,7 @@ public class CheckinActivityTest extends BaseScreen {
     EquipmentHistoryScreen equipmentHistoryScreen;
     SearchResultScreen searchResultScreen;
 
+
     public CheckinActivityTest() {
         super();
     }
@@ -71,6 +72,7 @@ public class CheckinActivityTest extends BaseScreen {
 
             //Login
             settingsStartScreen.appSetting();
+            System.out.println("Checkin form:" + customerConfiguration.getDefaultCheckInForm());
             loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
             waitFor(8000);
             assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
@@ -83,12 +85,13 @@ public class CheckinActivityTest extends BaseScreen {
             equipmentDetailScreen.clickActionButton();
             actionScreen.clickCheckinTab();
             waitFor(3000);
-            checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
+            checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
+            waitFor(3000);
             checkinSelectFormScreen.clickCheckinDefaultForm();
             driver.hideKeyboard();
             waitFor(3000);
             checkinSelectFormScreen.clickStartNewDialog();
-            waitFor(2000);
+            waitFor(5000);
             defaultFormScreen.clickCameraIcon();
             waitFor(2000);
             attachMediaScreen.clickImageTab();

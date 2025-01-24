@@ -79,7 +79,7 @@ public class ElementsName extends BaseScreen {
     public static String FailureMessage_Download_Offline = "Failure message on download offline popup ";
 
 
-    public static String Ok_Button_Download_Offline="Ok button on Download Offline popup";
+    public static String Ok_Button_Download_Offline = "Ok button on Download Offline popup";
 
 
 //ActionScreen
@@ -128,7 +128,7 @@ public class ElementsName extends BaseScreen {
     public static String meterReadingOption = "Meter Reading Option on Inspection form";
 
 
-    public static String currentMeterReadingOption="Current Meter Reading Option on Inspection Default Form";
+    public static String currentMeterReadingOption = "Current Meter Reading Option on Inspection Default Form";
 
     public static String yesOptionForMeterReadingOption = "Yes for Meter Reading Option on Inspection form";
 
@@ -163,6 +163,8 @@ public class ElementsName extends BaseScreen {
     public static String Go_btn = "Go button on  Cycle count Screen";
     public static String Cycle_count_Hamburger_Menu = "Hamburger menu on  Cycle count Screen";
     public static String Finish_scan_btn = "Finish scan button on  Cycle count Screen";
+    public static String Toast_message = "Toast message after scan on  Cycle count Screen";
+
 
     //    Cycle Count Details Screen
     public static String Cycle_count_details_first_record = "First record on Cycle count details screen";
@@ -203,5 +205,11 @@ public class ElementsName extends BaseScreen {
     public static String Test_Again_Btn = "Test Again Btn on Test network speed screen";
     public static String Test_Completed_Text = "Test Completed Text on Test network speed screen";
     public static String Diagnostics_Attachment_zip = "Diagnostics attachment zip on Test network speed screen";
+
+//    General settings
+
+    public static String General_Settings_Tab = "General Setting tab on home screen settings.";
+    public static String Back_Btn_General_Settings = "Back Btn on General Setting tab on home screen settings.";
+
 
 }

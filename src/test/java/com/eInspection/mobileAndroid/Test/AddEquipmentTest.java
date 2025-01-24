@@ -74,7 +74,7 @@ public class AddEquipmentTest extends BaseScreen {
         addEquipmentScreen.enterCustomerUnit(customerConfiguration.getCustomerUnitNumber());
         addEquipmentScreen.selectLineOfBusiness(customerConfiguration.getLineOfBusiness());
         addEquipmentScreen.clickAddEquipmentButton();
-        waitFor(8000);
+        waitFor(12000);
         customerConfiguration.setUnitNumber(addEquipmentScreen.getUnitNumberText());
         waitFor(4000);
         addLog(Status.INFO, "Unit number is: " + customerConfiguration.getUnitNumber());
@@ -107,7 +107,7 @@ public class AddEquipmentTest extends BaseScreen {
         addEquipmentScreen.enterCustomerUnit(customerConfiguration.getCustomerUnitNumber());
         addEquipmentScreen.selectLineOfBusiness(customerConfiguration.getLineOfBusiness());
         addEquipmentScreen.clickAddEquipmentButton();
-        waitFor(8000);
+        waitFor(30000);
         customerConfiguration.setUnitNumber(addEquipmentScreen.getUnitNumberText());
         waitFor(4000);
         addLog(Status.INFO, "Unit number is: " + customerConfiguration.getUnitNumber());

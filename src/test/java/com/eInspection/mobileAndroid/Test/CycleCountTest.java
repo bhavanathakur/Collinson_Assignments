@@ -91,7 +91,7 @@ public class CycleCountTest extends BaseScreen {
         cycleCountScreen.clickGoBtn();
         waitFor(6000);
         cycleCountDetailsScreen.clickFirstRecord();
-        waitFor(1000);
+//        waitFor(2000);
         assertion(cycleCountScreen.getToastSuccessMessage(), "Item counted successfully!", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE);
         waitFor(2000);
         cycleCountScreen.enterSerialNoMultiTextbox("1505");
@@ -99,13 +99,13 @@ public class CycleCountTest extends BaseScreen {
         cycleCountScreen.clickGoBtn();
         waitFor(6000);
         cycleCountDetailsScreen.clickFirstRecord();
-        waitFor(1000);
+//        waitFor(1000);
         assertion(cycleCountScreen.getToastSuccessMessage(), "Item counted successfully!", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE);
         waitFor(2000);
         cycleCountScreen.clickFinishScanBtn();
         waitFor(4000);
         scanSummaryScreen.clickSubmitScanBtn();
-        waitFor(1000);
+        waitFor(2000);
         assertion(scanSummaryScreen.getToastSuccessMessage(), "2 Items submitted successfully.", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE_MULTI, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE_MULTI);
         waitFor(5000);
     }
