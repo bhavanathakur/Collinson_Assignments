@@ -8,37 +8,38 @@ import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 
-public class CheckinSelectFormScreen extends BaseScreen{
+public class CheckinSelectFormScreen extends BaseScreen {
 
     public CheckinSelectFormScreen() {
         PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
     }
 
-    public void clickCheckinTab() throws Exception{
+    public void clickCheckinTab() throws Exception {
         WebElement checkinTab = driver.findElement(By.xpath(cust.getProperty("checkinTab")));
-        waitForElement(checkinTab,ElementsName.Checkin_Tab);
-        clickOn(checkinTab,ElementsName.Checkin_Tab);
-        addLog(Status.INFO,"Clicked on checkin Tab");
+        waitForElement(checkinTab, ElementsName.Checkin_Tab);
+        clickOn(checkinTab, ElementsName.Checkin_Tab);
+        addLog(Status.INFO, "Clicked on checkin Tab");
         waitFor(2000);
     }
 
-    public void searchCheckinDefaultForm(String defaultForm) throws Exception{
+    public void searchCheckinDefaultForm(String defaultForm) throws Exception {
         WebElement searchBoxCheckin = driver.findElement(By.id(cust.getProperty("searchByFormNameBox")));
-        waitForElement(searchBoxCheckin,ElementsName.Search_By_Form_Name_Box);
+        waitForElement(searchBoxCheckin, ElementsName.Search_By_Form_Name_Box);
         System.out.println("Clicked search");
-        clickOn(searchBoxCheckin,ElementsName.Search_By_Form_Name_Box);
+        clickOn(searchBoxCheckin, ElementsName.Search_By_Form_Name_Box);
         waitFor(2000);
-        sendKeys(searchBoxCheckin,defaultForm,ElementsName.Search_By_Form_Name_Box);
-        addLog(Status.INFO,"Entered search text for checkin form");
+        System.out.println("Form type" + defaultForm);
+        sendKeys(searchBoxCheckin, defaultForm, ElementsName.Search_By_Form_Name_Box);
+        addLog(Status.INFO, "Entered search text for checkin form");
         System.out.println("Entered search text for checkin form");
         waitFor(2000);
     }
 
-    public void clickCheckinDefaultForm() throws Exception{
+    public void clickCheckinDefaultForm() throws Exception {
         WebElement checkingDefaultForm = driver.findElement(By.xpath(cust.getProperty("checkinForm")));
-        waitForElement(checkingDefaultForm,ElementsName.Checkin_Default_Form);
-        clickOn(checkingDefaultForm,ElementsName.Checkin_Default_Form);
-        addLog(Status.INFO,"Clicked on Checkin default form");
+        waitForElement(checkingDefaultForm, ElementsName.Checkin_Default_Form);
+        clickOn(checkingDefaultForm, ElementsName.Checkin_Default_Form);
+        addLog(Status.INFO, "Clicked on Checkin default form");
         waitFor(5000);
     }
 
@@ -52,7 +53,8 @@ public class CheckinSelectFormScreen extends BaseScreen{
         } catch (NoSuchElementException e) {
             addLog(Status.INFO, "Start new dialog not displayed. Element not found.");
         } catch (Exception e) {
-            addLog(Status.INFO,"Start new dialog not displayed.");        }
+            addLog(Status.INFO, "Start new dialog not displayed.");
+        }
     }
 
 //    public void clickStartNewDialog() throws Exception{
@@ -66,10 +68,6 @@ public class CheckinSelectFormScreen extends BaseScreen{
 //            addLog(Status.INFO,"Start new dialog not displayed.");
 //        }
 //    }
-
-
-
-
 
 
 }

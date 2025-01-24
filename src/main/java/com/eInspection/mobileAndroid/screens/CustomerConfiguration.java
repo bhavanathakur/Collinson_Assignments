@@ -31,6 +31,9 @@ public class CustomerConfiguration extends BaseScreen {
     static String currentMeterReadingValue;
     static String lastMeterReadingValue;
     static String isRentReady;
+    static String defaultCheckInForm;
+    static String defaultCheckOutForm;
+    static String defaultInspectionForm;
 
 
     static String rentalUnitNumber;
@@ -183,6 +186,21 @@ public class CustomerConfiguration extends BaseScreen {
     public String getIsRentReady() {
         this.isRentReady = reader.getCellData(customerName, "is_rent_ready*", 2);
         return isRentReady;
+    }
+
+    public String getDefaultCheckInForm() {
+        this.defaultCheckInForm = reader.getCellData(customerName, "default_checkin_form_name*", 2);
+        return defaultCheckInForm;
+    }
+
+    public String getDefaultCheckOutForm() {
+        this.defaultCheckOutForm = reader.getCellData(customerName, "default_checkout_form_name*", 2);
+        return defaultCheckOutForm;
+    }
+
+    public String getDefaultInspectionForm() {
+        this.defaultInspectionForm = reader.getCellData(customerName, "default_inspection_form_name*", 2);
+        return defaultInspectionForm;
     }
 
 

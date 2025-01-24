@@ -46,12 +46,11 @@ public class EquipmentDetailScreen extends BaseScreen {
     }
 
 
-
     public void clickDownloadOfflineButton() throws Exception {
         WebElement downloadOfflineButton = driver.findElement(By.xpath(cust.getProperty("downloadOfflineButton")));
-        waitForElement(downloadOfflineButton,ElementsName.Download_Offline_Button);
-        clickOn(downloadOfflineButton,ElementsName.Download_Offline_Button);
-        addLog(Status.INFO,"Clicked on Download Offline button.");
+        waitForElement(downloadOfflineButton, ElementsName.Download_Offline_Button);
+        clickOn(downloadOfflineButton, ElementsName.Download_Offline_Button);
+        addLog(Status.INFO, "Clicked on Download Offline button.");
         waitFor(3000);
     }
 
@@ -67,32 +66,31 @@ public class EquipmentDetailScreen extends BaseScreen {
         }
     }
 
-    public String getDownloadSuccessMessage() throws Exception
-    {
+    public String getDownloadSuccessMessage() throws Exception {
 
         waitFor(5000);
-        WebElement successDownloadMessage= driver.findElement(By.xpath(cust.getProperty("successDownloadMessage")));
+        WebElement successDownloadMessage = driver.findElement(By.xpath(cust.getProperty("successDownloadMessage")));
         waitForElement(successDownloadMessage, ElementsName.SuccessServiceOrderMessage);
-        String successString=successDownloadMessage.getText();
+        String successString = successDownloadMessage.getText();
         return successString;
     }
 
     public void clickOkButton() throws Exception {
         waitFor(5000);
-        WebElement okButtonForSuccessDownload= driver.findElement(By.xpath(cust.getProperty("okButtonForSuccessDownload")));
-        waitForElement(okButtonForSuccessDownload,ElementsName.Ok_Button_Download_Offline);
-        clickOn(okButtonForSuccessDownload,ElementsName.Ok_Button_Download_Offline);
-        addLog(Status.INFO,"Clicked on Ok button on Download offline popup");
+        WebElement okButtonForSuccessDownload = driver.findElement(By.xpath(cust.getProperty("okButtonForSuccessDownload")));
+        waitForElement(okButtonForSuccessDownload, ElementsName.Ok_Button_Download_Offline);
+        clickOn(okButtonForSuccessDownload, ElementsName.Ok_Button_Download_Offline);
+        addLog(Status.INFO, "Clicked on Ok button on Download offline popup");
         waitFor(5000);
     }
 
     public void clickOnBackButton() throws Exception {
 
-        waitFor(5000);
-        WebElement backButtonDashBoard= driver.findElement(By.xpath(cust.getProperty("backButtonDashBoard")));
-        waitFor(5000);
+        waitFor(3000);
+        WebElement backButtonDashBoard = driver.findElement(By.xpath(cust.getProperty("backButtonDashBoard")));
+        waitFor(2000);
         backButtonDashBoard.click();
-        addLog(Status.INFO,"Clicked on back button");
+        addLog(Status.INFO, "Clicked on back button");
 
     }
 

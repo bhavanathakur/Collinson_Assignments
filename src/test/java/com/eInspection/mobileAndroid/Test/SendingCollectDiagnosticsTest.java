@@ -55,7 +55,7 @@ public class SendingCollectDiagnosticsTest extends BaseScreen {
         System.out.println(testNetworkSpeedScreen.getTestCompletedText());
         assertion(testNetworkSpeedScreen.getTestCompletedText(), "Test Completed!\nReport Generated.", testNetworkSpeedLogs.COLLECT_DIAGNOSTICS_SUCCESS_MESSAGE, testNetworkSpeedLogs.COLLECT_DIAGNOSTICS_FAIL_MESSAGE);
         testNetworkSpeedScreen.clickSendReportBtn();
-        waitFor(3000);
+        waitFor(4000);
 //        assertTrue(testNetworkSpeedScreen.checkDiagnosticsZipAttachment(), "Attachments added success", "Attachment not available");
 //        waitFor(5000);
 
