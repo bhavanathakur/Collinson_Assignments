@@ -152,7 +152,8 @@ public class DefaultFormScreen extends BaseScreen {
 
     public void clickOkButton() throws Exception {
         waitFor(10000);
-        WebElement submitButton = driver.findElement(By.xpath(cust.getProperty("OkButton")));
+//        WebElement submitButton = driver.findElement(By.xpath(cust.getProperty("OkButton")));
+        WebElement submitButton = driver.findElement(By.xpath("//android.widget.TextView[@text='Ok']"));
         waitForElement(submitButton, ElementsName.Ok_Button_Inspection_Form);
         clickOn(submitButton, ElementsName.Ok_Button_Inspection_Form);
         addLog(Status.INFO, "Clicked on Ok button");

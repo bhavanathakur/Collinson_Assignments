@@ -37,10 +37,8 @@ public class CustomerConfiguration extends BaseScreen {
 
 
     static String rentalUnitNumber;
+    static String serviceOrder;
 
-
-    //  static String customerName;
-    public String abc;
 
     public CustomerConfiguration() {
         reader = new ExcelReader(Constants.CustomerDetailsFile);
@@ -54,8 +52,8 @@ public class CustomerConfiguration extends BaseScreen {
     }
 
     public String getServiceURL() {
-        this.abc = reader.getCellData(customerName, "service_url*", 2);
-        return abc;
+        this.serviceURL = reader.getCellData(customerName, "service_url*", 2);
+        return serviceURL;
     }
 
     public String getTenant_code() {
@@ -142,10 +140,14 @@ public class CustomerConfiguration extends BaseScreen {
         return yardName;
     }
 
+    public String getServiceOrder() {
+        this.serviceOrder = reader.getCellData(customerName, "service_order", 2);
+        return serviceOrder;
+    }
+
     public void setServiceOrder(String serviceOrder) {
         reader.setCellData(customerName, "service_order", 2, serviceOrder);
     }
-
 
     public String getBarcodeNumber() {
         this.barcodeNumber = reader.getCellData(customerName, "barcode_number*", 2);

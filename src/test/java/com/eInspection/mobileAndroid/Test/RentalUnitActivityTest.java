@@ -79,6 +79,7 @@ public class RentalUnitActivityTest extends BaseScreen {
 
 
         searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumber());
+        waitFor(6000);
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumber());
 
 
@@ -132,7 +133,7 @@ public class RentalUnitActivityTest extends BaseScreen {
             addLog(Status.INFO, "Starting Check-in activity");
             actionScreen.clickCheckinTab();
             waitFor(3000);
-            checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
+            checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
             checkinSelectFormScreen.clickCheckinDefaultForm();
             driver.hideKeyboard();
             waitFor(3000);

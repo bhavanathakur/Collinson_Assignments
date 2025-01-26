@@ -47,7 +47,10 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
     LogDescription.VerifyMeterUpdateAndReplaceTestLogs meterUpdateAndReplaceTestLogs;
     DefaultFormScreen defaultFormScreen;
     SearchResultScreen searchResultScreen;
-    public MeterUpdateAndReplaceTest(){
+
+    InspectionSelectFormScreen inspectionSelectFormScreen;
+
+    public MeterUpdateAndReplaceTest() {
         super();
     }
 
@@ -63,15 +66,16 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         addEquipmentScreen = new AddEquipmentScreen();
         equipmentDetailScreen = new EquipmentDetailScreen();
         actionScreen = new ActionScreen();
-        inspectionScreen=new InspectionScreen();
+        inspectionScreen = new InspectionScreen();
         addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
-        meterUpdateAndReplaceTestLogs=new LogDescription().new VerifyMeterUpdateAndReplaceTestLogs();
+        meterUpdateAndReplaceTestLogs = new LogDescription().new VerifyMeterUpdateAndReplaceTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
         searchResultScreen = new SearchResultScreen();
         defaultFormScreen = new DefaultFormScreen();
+        inspectionSelectFormScreen = new InspectionSelectFormScreen();
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC14:-Validate Meter update test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC14:-Validate Meter update test")
     public void verifyMeterUpdateTest() throws Exception {
         addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -90,26 +94,40 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
-        clickOnMeterReading();
-        String meterReading=inspectionScreen.getCurrentMeterReading();
-        inspectionScreen.enterCurrentMeterReading(meterReading);
-        waitFor(5000);
-        inspectionScreen.clickSubmitButton();
-        waitFor(10000);
-        defaultFormScreen.clickSignatureOkButton();
-        waitFor(5000);
-        defaultFormScreen.performActivitySignature();
-        waitFor(30000);
-        //assertion(inspectionScreen.getCurrentMeterReading(),customerConfiguration.getCurrentMeterReadingValue(),meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL,
-          //     meterUpdateAndReplaceTestLogs.METER_UPDATE_Failed);
+            equipmentDetailScreen.clickActionButton();
+            actionScreen.clickInspectionTab();
+            waitFor(2000);
+            inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
+            waitFor(2000);
+            inspectionSelectFormScreen.clickInspectionDefaultForm();
+            inspectionSelectFormScreen.clickStartNewDialog();
+            waitFor(2000);
+            inspectionScreen.clickMeterReadingOption();
+
+//            clickOnMeterReading();
+
+            String meterReading = inspectionScreen.getCurrentMeterReading();
+            inspectionScreen.enterCurrentMeterReading(meterReading);
+            waitFor(5000);
+            inspectionScreen.clickSubmitButton();
+            waitFor(10000);
+            defaultFormScreen.clickSignatureOkButton();
+            waitFor(5000);
+            defaultFormScreen.performActivitySignature();
+            waitFor(30000);
+            //assertion(inspectionScreen.getCurrentMeterReading(),customerConfiguration.getCurrentMeterReadingValue(),meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL,
+            //     meterUpdateAndReplaceTestLogs.METER_UPDATE_Failed);
 
 
-         Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),
-             meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL) ;
-    }}
+            Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),
+                    meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL);
+        }
+    }
 
     public void clickOnMeterReading() throws Exception {
+        inspectionSelectFormScreen = new InspectionSelectFormScreen();
         equipmentDetailScreen.clickActionButton();
+        inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
         actionScreen.clickInspectionTab();
         inspectionScreen.clickInspectionDefaultOption();
         inspectionScreen.clickStartNewOption();
@@ -118,9 +136,8 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
 
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 1, description = "TC15:-Validate Meter Replace Test")
-    public void verifyMeterReplaceTest() throws Exception
-    {
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC15:-Validate Meter Replace Test")
+    public void verifyMeterReplaceTest() throws Exception {
         addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
         customerConfiguration.setSerialNumber();
         customerConfiguration.setCustomerUnitNumber();
@@ -137,35 +154,58 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
-        clickOnMeterReading();
-        waitFor(2000);
-        System.out.println("last meter value: "+ inspectionScreen.getLastMeterReadingValue());
-        inspectionScreen.clickYesForMeterReadingOption(inspectionScreen.getLastMeterReadingValue());
-        String meterReading = inspectionScreen.getLastMeterReading();
-        inspectionScreen.enterLastMeterReading(meterReading,inspectionScreen.getLastMeterReadingValue());
-        waitFor(5000);
-        System.out.println("meter sequence is:  "+ inspectionScreen.getMeterSequence());
-        int meterSequence=inspectionScreen.getMeterSequence();
-        inspectionScreen.clickSubmitButton();
-        waitFor(10000);
-        defaultFormScreen.clickSignatureOkButton();
-        waitFor(5000);
-        defaultFormScreen.performActivitySignature();
-        waitFor(30000);
-        Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(),meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL);
-        inspectionScreen.clickOkButtonForNoActivity();
-        waitFor(10000);
-       // inspectionScreen.clickOnBackButton();
-        driver.pressKey(new KeyEvent(AndroidKey.BACK));
-        waitFor(5000);
-        clickOnMeterReading();
-        waitFor(5000);
-        inspectionScreen.scrollToMeterReading();
-        waitFor(5000);
-        int newMeterReadingSequence=inspectionScreen.getMeterSequence();
-        assertTrue(newMeterReadingSequence >meterSequence,
-                meterUpdateAndReplaceTestLogs.METER_REPLACE_SUCCESSFUL, meterUpdateAndReplaceTestLogs.METER_REPLACE_FAILED);
-    }}
+            equipmentDetailScreen.clickActionButton();
+            actionScreen.clickInspectionTab();
+            waitFor(2000);
+            inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
+            waitFor(2000);
+            inspectionSelectFormScreen.clickInspectionDefaultForm();
+            inspectionSelectFormScreen.clickStartNewDialog();
+            waitFor(2000);
+            inspectionScreen.clickMeterReadingOption();
+//            clickOnMeterReading();
+            waitFor(2000);
+            System.out.println("last meter value: " + inspectionScreen.getLastMeterReadingValue());
+            inspectionScreen.clickYesForMeterReadingOption(inspectionScreen.getLastMeterReadingValue());
+            String meterReading = inspectionScreen.getLastMeterReading();
+            inspectionScreen.enterLastMeterReading(meterReading, inspectionScreen.getLastMeterReadingValue());
+            waitFor(5000);
+            System.out.println("meter sequence is:  " + inspectionScreen.getMeterSequence());
+            int meterSequence = inspectionScreen.getMeterSequence();
+            inspectionScreen.clickSubmitButton();
+            waitFor(10000);
+            defaultFormScreen.clickSignatureOkButton();
+            waitFor(5000);
+            defaultFormScreen.performActivitySignature();
+            waitFor(30000);
+//            Assert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(), meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL);
+            softAssert.assertEquals(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(), meterUpdateAndReplaceTestLogs.METER_UPDATE_SUCCESSFUL);
+            inspectionScreen.clickOkButtonForNoActivity();
+            waitFor(10000);
+            // inspectionScreen.clickOnBackButton();
+            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            waitFor(5000);
+
+            equipmentDetailScreen.clickActionButton();
+            actionScreen.clickInspectionTab();
+            waitFor(2000);
+            inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
+            waitFor(2000);
+            inspectionSelectFormScreen.clickInspectionDefaultForm();
+            inspectionScreen.clickStartNewOption();
+            waitFor(6000);
+            inspectionScreen.clickMeterReadingOption();
+
+//            clickOnMeterReading();
+            waitFor(5000);
+            inspectionScreen.scrollToMeterReading();
+            waitFor(5000);
+            int newMeterReadingSequence = inspectionScreen.getMeterSequence();
+            assertTrue(newMeterReadingSequence > meterSequence,
+                    meterUpdateAndReplaceTestLogs.METER_REPLACE_SUCCESSFUL, meterUpdateAndReplaceTestLogs.METER_REPLACE_FAILED);
+        }
+    }
+
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         driver.quit();

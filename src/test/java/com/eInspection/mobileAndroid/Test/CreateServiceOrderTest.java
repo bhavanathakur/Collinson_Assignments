@@ -12,8 +12,7 @@ import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
 @Listeners(ExtentReportListener.class)
-public class CreateServiceOrderTest extends BaseScreen
-{
+public class CreateServiceOrderTest extends BaseScreen {
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
     SoftAssert softAssert;
@@ -31,8 +30,9 @@ public class CreateServiceOrderTest extends BaseScreen
     LogDescription.CreateServiceOrderTestLogs createServiceOrderTestLogs;
     DefaultFormScreen defaultFormScreen;
     SearchResultScreen searchResultScreen;
+    InspectionSelectFormScreen inspectionSelectFormScreen;
 
-    public CreateServiceOrderTest(){
+    public CreateServiceOrderTest() {
         super();
     }
 
@@ -49,18 +49,20 @@ public class CreateServiceOrderTest extends BaseScreen
         addEquipmentScreen = new AddEquipmentScreen();
         equipmentDetailScreen = new EquipmentDetailScreen();
         actionScreen = new ActionScreen();
-        inspectionScreen=new InspectionScreen();
+        inspectionScreen = new InspectionScreen();
         addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
-        createServiceOrderTestLogs=new LogDescription().new CreateServiceOrderTestLogs();
+        createServiceOrderTestLogs = new LogDescription().new CreateServiceOrderTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
         searchResultScreen = new SearchResultScreen();
         defaultFormScreen = new DefaultFormScreen();
+        customerConfiguration = new CustomerConfiguration();
+        inspectionSelectFormScreen = new InspectionSelectFormScreen();
     }
 
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC06:-Verify Create Service order Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC06:-Verify Create Service order Test")
     public void verifyCreateServiceOrderTest() throws Exception {
-        addLog(Status.INFO,createServiceOrderTestLogs.VERIFY_SERVICE_ORDER_TEST_START );
+        addLog(Status.INFO, createServiceOrderTestLogs.VERIFY_SERVICE_ORDER_TEST_START);
         customerConfiguration.setSerialNumber();
         customerConfiguration.setCustomerUnitNumber();
 
@@ -82,13 +84,16 @@ public class CreateServiceOrderTest extends BaseScreen
         equipmentDetailScreen.clickActionButton();
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             actionScreen.clickInspectionTab();
-            inspectionScreen.clickInspectionDefaultOption();
+            waitFor(3000);
+            inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
+            waitFor(2000);
+            inspectionSelectFormScreen.clickInspectionDefaultForm();
             inspectionScreen.clickStartNewOption();
             inspectionScreen.clickCoolingSystemOption();
             inspectionScreen.clickServiceableRadioButtonOption();
             inspectionScreen.clickSubmitButton();
             inspectionScreen.clickOkButton();
-            waitFor(5000);
+            waitFor(7000);
             defaultFormScreen.performActivitySignature();
             Thread.sleep(10000);
             inspectionScreen.clickYesButtonForServiceOrder();

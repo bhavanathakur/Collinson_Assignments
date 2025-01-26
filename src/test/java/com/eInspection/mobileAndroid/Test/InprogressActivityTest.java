@@ -87,7 +87,7 @@ public class InprogressActivityTest extends BaseScreen {
             actionScreen.clickCheckinTab();
 
             waitFor(2000);
-            checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
+            checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
             checkinSelectFormScreen.clickCheckinDefaultForm();
             driver.hideKeyboard();
             waitFor(3000);
@@ -121,7 +121,7 @@ public class InprogressActivityTest extends BaseScreen {
             waitFor(2000);
             defaultFormScreen.performActivitySignature();
             Thread.sleep(12000);
-           // assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
+            // assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
             waitFor(8000);
             defaultFormScreen.clickOkButton();
             Thread.sleep(14000);
@@ -159,7 +159,7 @@ public class InprogressActivityTest extends BaseScreen {
             actionScreen.clickCheckinTab();
 
             waitFor(2000);
-            checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
+            checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
             checkinSelectFormScreen.clickCheckinDefaultForm();
             driver.hideKeyboard();
             waitFor(3000);
@@ -192,7 +192,7 @@ public class InprogressActivityTest extends BaseScreen {
             defaultFormScreen.clickSignatureOkButton();
             defaultFormScreen.performActivitySignature();
             Thread.sleep(8000);
-          //  assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
+            //  assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
             waitFor(8000);
             defaultFormScreen.clickOkButton();
             Thread.sleep(8000);
@@ -226,7 +226,7 @@ public class InprogressActivityTest extends BaseScreen {
             actionScreen.clickCheckinTab();
 
             waitFor(2000);
-            checkinSelectFormScreen.searchCheckinDefaultForm(prop.getProperty("checkin_form"));
+            checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
             checkinSelectFormScreen.clickCheckinDefaultForm();
             driver.hideKeyboard();
             waitFor(3000);

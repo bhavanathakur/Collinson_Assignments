@@ -10,6 +10,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
+
 @Listeners(ExtentReportListener.class)
 public class CreateRegenerateSOTest extends BaseScreen {
 
@@ -32,10 +33,12 @@ public class CreateRegenerateSOTest extends BaseScreen {
     LogDescription.CreateRegenerateServiceOrderTestLogs createRegenerateServiceOrderTestLogs;
     SearchResultScreen searchResultScreen;
     DefaultFormScreen defaultFormScreen;
+    InspectionSelectFormScreen inspectionSelectFormScreen;
 
-    public CreateRegenerateSOTest(){
+    public CreateRegenerateSOTest() {
         super();
     }
+
     @BeforeMethod
     public void setUp() {
         initialization();
@@ -48,17 +51,18 @@ public class CreateRegenerateSOTest extends BaseScreen {
         addEquipmentScreen = new AddEquipmentScreen();
         equipmentDetailScreen = new EquipmentDetailScreen();
         actionScreen = new ActionScreen();
-        inspectionScreen=new InspectionScreen();
-        equipmentHistoryScreen=new EquipmentHistoryScreen();
-    //    addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
-        createRegenerateServiceOrderTestLogs=new LogDescription().new CreateRegenerateServiceOrderTestLogs();
+        inspectionScreen = new InspectionScreen();
+        equipmentHistoryScreen = new EquipmentHistoryScreen();
+        //    addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
+        createRegenerateServiceOrderTestLogs = new LogDescription().new CreateRegenerateServiceOrderTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
         searchResultScreen = new SearchResultScreen();
         defaultFormScreen = new DefaultFormScreen();
+        inspectionSelectFormScreen = new InspectionSelectFormScreen();
 
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC07:-Verify Create Regenerate Service order Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC07:-Verify Create Regenerate Service order Test")
     public void verifyCreateRegenerateServiceOrderTest() throws Exception {
         addLog(Status.INFO, createRegenerateServiceOrderTestLogs.VERIFY_REGENERATE_SERVICE_ORDER_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -82,7 +86,9 @@ public class CreateRegenerateSOTest extends BaseScreen {
         equipmentDetailScreen.clickActionButton();
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             actionScreen.clickInspectionTab();
-            inspectionScreen.clickInspectionDefaultOption();
+            inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
+            waitFor(2000);
+            inspectionSelectFormScreen.clickInspectionDefaultForm();
             inspectionScreen.clickStartNewOption();
             inspectionScreen.clickCoolingSystemOption();
             inspectionScreen.clickServiceableRadioButtonOption();
@@ -101,8 +107,10 @@ public class CreateRegenerateSOTest extends BaseScreen {
             waitFor(30000);
             //   Assert.assertTrue(equipmentHistoryScreen.isRegenerateServiceOrderSuccessMessageDisplayed(),"Success Regenerate service order message is displayed");
 
-            Assert.assertEquals(equipmentHistoryScreen.isRegenerateServiceOrderSuccessMessageDisplayed(), "Service order created successfully");
-        } }
+            Assert.assertEquals(equipmentHistoryScreen.isRegenerateServiceOrderSuccessMessageDisplayed(), "Service order created successfully: " + customerConfiguration.getServiceOrder());
+        }
+    }
+
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         driver.quit();
