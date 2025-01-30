@@ -31,8 +31,8 @@ public class DefaultFormScreen extends BaseScreen {
 
     public void clickSignatureTab() throws Exception {
         waitFor(10000);
-//        scrollToLastElement();
-        scrollToText("Signature *");
+        scrollToLastElement();
+//        scrollToTextPartialMatch("Signature");
         waitFor(5000);
         WebElement signatureTab = driver.findElement(By.xpath(cust.getProperty("signatureTab")));
         waitForElement(signatureTab, ElementsName.Signature_Tab);
@@ -154,6 +154,15 @@ public class DefaultFormScreen extends BaseScreen {
         waitFor(10000);
 //        WebElement submitButton = driver.findElement(By.xpath(cust.getProperty("OkButton")));
         WebElement submitButton = driver.findElement(By.xpath("//android.widget.TextView[@text='Ok']"));
+        waitForElement(submitButton, ElementsName.Ok_Button_Inspection_Form);
+        clickOn(submitButton, ElementsName.Ok_Button_Inspection_Form);
+        addLog(Status.INFO, "Clicked on Ok button");
+        waitFor(5000);
+    }
+
+    public void signatureMissingPopupOKBtn() throws Exception {
+        waitFor(10000);
+        WebElement submitButton = driver.findElement(By.xpath(cust.getProperty("OkButton")));
         waitForElement(submitButton, ElementsName.Ok_Button_Inspection_Form);
         clickOn(submitButton, ElementsName.Ok_Button_Inspection_Form);
         addLog(Status.INFO, "Clicked on Ok button");

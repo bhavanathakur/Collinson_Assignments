@@ -34,10 +34,10 @@ public class CustomerConfiguration extends BaseScreen {
     static String defaultCheckInForm;
     static String defaultCheckOutForm;
     static String defaultInspectionForm;
-
-
     static String rentalUnitNumber;
     static String serviceOrder;
+    static String barcode_edited;
+    static String manufacturerName;
 
 
     public CustomerConfiguration() {
@@ -205,5 +205,14 @@ public class CustomerConfiguration extends BaseScreen {
         return defaultInspectionForm;
     }
 
+    public String getEditedBarcode() {
+        this.barcode_edited = reader.getCellData(customerName, "edited_barcode_number*", 2);
+        return barcode_edited;
+    }
+
+    public String getManufacturerName() {
+        this.manufacturerName = reader.getCellData(customerName, "manufacturer_name*", 2);
+        return manufacturerName;
+    }
 
 }

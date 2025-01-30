@@ -73,11 +73,8 @@ public class RentalUnitActivityTest extends BaseScreen {
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-        waitFor(8000);
-
+        waitFor(15000);
         homeScreen.clickUnitSearch();
-
-
         searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumber());
         waitFor(6000);
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumber());
@@ -97,11 +94,11 @@ public class RentalUnitActivityTest extends BaseScreen {
             checkoutSelectFormScreen.searchCheckoutDefaultForm(prop.getProperty("checkout_form"));
             checkoutSelectFormScreen.clickCheckoutDefaultForm();
             checkoutSelectFormScreen.clickStartNewDialog();
-            waitFor(2000);
+            waitFor(7000);
             defaultFormScreen.clickCameraIcon();
-            waitFor(2000);
+            waitFor(3000);
             attachMediaScreen.clickImageTab();
-            waitFor(2000);
+            waitFor(3000);
             attachMediaScreen.clickGalleryIcon();
             waitFor(5000);
             attachMediaScreen.selectFile();

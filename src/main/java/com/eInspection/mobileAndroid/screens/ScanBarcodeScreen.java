@@ -44,5 +44,35 @@ public class ScanBarcodeScreen extends BaseScreen {
         addLog(Status.INFO, "Clicked hamburger menu button");
     }
 
+    public void clickGoBtnScanBarcode() throws Exception {
+        WebElement goBtnScanBarcode = driver.findElement(By.id(cust.getProperty("goBtnBarcodeNumber")));
+        waitForElement(goBtnScanBarcode, ElementsName.Barcode_scan_go_btn);
+        clickOn(goBtnScanBarcode, ElementsName.Barcode_scan_go_btn);
+        addLog(Status.INFO, "Clicked Go Button on scan barcode number");
+    }
+
+    public void enterBarcodeScanNumber(String barcode_number) throws Exception {
+        WebElement scanBarcodeText = driver.findElement(By.id(cust.getProperty("scanBarcodeNumber")));
+        waitForElement(scanBarcodeText, ElementsName.Barcode_scan_textbox);
+        clickOn(scanBarcodeText, ElementsName.Barcode_scan_textbox);
+        sendKeys(scanBarcodeText, barcode_number, ElementsName.Barcode_scan_textbox);
+        waitFor(1000);
+        addLog(Status.INFO, "Barcode number entered");
+    }
+
+
+    public void clickConfirmationPopupYesBtn() throws Exception {
+        WebElement yesBtnPopup = driver.findElement(By.id(cust.getProperty("yesBtnPopup")));
+        waitForElement(yesBtnPopup, ElementsName.Popup_yes_Btn_Barcode_Scan);
+        clickOn(yesBtnPopup, ElementsName.Popup_yes_Btn_Barcode_Scan);
+        addLog(Status.INFO, "Clicked yes Button on confirmation popup.");
+    }
+
+    public void clickConfirmationPopupNoBtn() throws Exception {
+        WebElement yesBtnPopup = driver.findElement(By.id(cust.getProperty("noBtnPopup")));
+        waitForElement(yesBtnPopup, ElementsName.Popup_no_Btn_Barcode_Scan);
+        clickOn(yesBtnPopup, ElementsName.Popup_no_Btn_Barcode_Scan);
+        addLog(Status.INFO, "Clicked no Button on confirmation popup.");
+    }
 
 }

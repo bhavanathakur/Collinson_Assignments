@@ -47,7 +47,7 @@ public class AddEquipmentTest extends BaseScreen {
     }
 
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC02:-Verify Add new Equipment Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC02:-Verify Add new Equipment Test with barcode")
     public void verifyAddEquipmentTest() throws Exception {
         addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -72,16 +72,17 @@ public class AddEquipmentTest extends BaseScreen {
         addEquipmentScreen.enterModelName(customerConfiguration.getModelName(), customerConfiguration.getModelOption());
         addEquipmentScreen.enterSerial(customerConfiguration.getSerialNumber());
         addEquipmentScreen.enterCustomerUnit(customerConfiguration.getCustomerUnitNumber());
+        addEquipmentScreen.enterBarcodeNumber(customerConfiguration.getBarcodeNumber());
         addEquipmentScreen.selectLineOfBusiness(customerConfiguration.getLineOfBusiness());
         addEquipmentScreen.clickAddEquipmentButton();
-        waitFor(30000);
+        waitFor(60000);
         customerConfiguration.setUnitNumber(addEquipmentScreen.getUnitNumberText());
         waitFor(4000);
         addLog(Status.INFO, "Unit number is: " + customerConfiguration.getUnitNumber());
         waitFor(2000);
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC03:-Verify add new equipment with random serial number test started")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC03:-Verify add new equipment with random serial number test ")
     public void verifyAddEquipmentWithRandomSerialNumberTest() throws Exception {
         addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_RANDOM_SERIAL_NUMBER_TEST_START);
         customerConfiguration.setSerialNumber();

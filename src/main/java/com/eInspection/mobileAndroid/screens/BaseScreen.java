@@ -7,10 +7,13 @@ import com.eInspection.mobileAndroid.utils.ExcelReader;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.google.common.collect.ImmutableMap;
 import io.appium.java_client.AppiumBy;
+import io.appium.java_client.TouchAction;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
 import io.appium.java_client.service.local.AppiumDriverLocalService;
 import io.appium.java_client.service.local.AppiumServiceBuilder;
+import io.appium.java_client.touch.WaitOptions;
+import io.appium.java_client.touch.offset.PointOption;
 import lombok.SneakyThrows;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.openqa.selenium.By;
@@ -308,6 +311,10 @@ public class BaseScreen {
         return RandomStringUtils.random(6, "ABCDEFGHI123456789JKLMNOPQRSTUVWXYZ");
     }
 
+    public String getRandomNumberString() {
+        return RandomStringUtils.random(6, "123456789ABCDEabcde");
+    }
+
     public void executeADBCommand(String command) throws IOException, InterruptedException {
 
         try {
@@ -407,6 +414,43 @@ public class BaseScreen {
         actions.moveToElement(element).click().perform();
     }
 
+    public void scrollToTextPartialMatchWithTextInCenter(String partialText) {
+        try {
+            // Scroll to the element with partial text
+            driver.findElement(AppiumBy.androidUIAutomator(
+                    "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().textContains(\"" + partialText + "\"));"
+            ));
+            waitFor(1000);
+
+            // Center the text in the viewport
+            int screenHeight = driver.manage().window().getSize().height;
+            int screenWidth = driver.manage().window().getSize().width;
+
+            // Perform a small scroll down to bring the element closer to the center
+            TouchAction action = new TouchAction(driver);
+            action
+                    .press(PointOption.point(screenWidth / 2, screenHeight / 2)) // Start from the center
+                    .waitAction(WaitOptions.waitOptions(Duration.ofMillis(200))) // Smooth transition
+                    .moveTo(PointOption.point(screenWidth / 2, screenHeight / 2 - 200)) // Move down by 50 pixels
+                    .release()
+                    .perform();
+
+        } catch (Exception e) {
+            System.err.println("Error while scrolling to text: " + partialText);
+            e.printStackTrace();
+            throw new RuntimeException("Failed to scroll to the partial text: " + partialText, e);
+        }
+    }
+
+    public void scrollToTextPartialMatch(String partialText) {
+        try {
+            driver.findElement(AppiumBy.androidUIAutomator(
+                    "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().textContains(\"" + partialText + "\"));"));
+
+        } catch (Exception e) {
+            throw e;
+        }
+    }
 
 }
 

@@ -2,6 +2,7 @@ package com.eInspection.mobileAndroid.screens;
 
 
 import com.aventstack.extentreports.Status;
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
@@ -57,7 +58,7 @@ public class CheckinSelectFormScreen extends BaseScreen {
         }
     }
 
-//    public void clickStartNewDialog() throws Exception{
+    //    public void clickStartNewDialog() throws Exception{
 //        try{
 //        WebElement startNewDialog = driver.findElement(By.id(cust.getProperty("startNewDialog")));
 //        waitForElement(startNewDialog,ElementsName.Start_New_Dialog);
@@ -68,6 +69,26 @@ public class CheckinSelectFormScreen extends BaseScreen {
 //            addLog(Status.INFO,"Start new dialog not displayed.");
 //        }
 //    }
+    public void clickHeaderTab() throws Exception {
+        WebElement headerTab = driver.findElement(By.xpath("//android.widget.TextView[@text='Header']"));
+        waitForElement(headerTab, ElementsName.Click_Header_Tab);
+        clickOn(headerTab, ElementsName.Click_Header_Tab);
+        addLog(Status.INFO, "Clicked on header tab form");
+        waitFor(5000);
+    }
 
+    public String getMakeText() {
+        WebElement makeText = driver.findElement(By.xpath(cust.getProperty("makeFieldText")));
+//        String text = "make";
+//        WebElement makeText = (WebElement) driver.findElements(AppiumBy.androidUIAutomator("new UiSelector().textContains(\"" + text + "\")"));
+        return makeText.getText();
+
+    }
+
+    public String getSerialNoText() {
+        WebElement serialNumber = driver.findElement(By.xpath(cust.getProperty("serialNumberFieldText")));
+        return serialNumber.getText();
+
+    }
 
 }

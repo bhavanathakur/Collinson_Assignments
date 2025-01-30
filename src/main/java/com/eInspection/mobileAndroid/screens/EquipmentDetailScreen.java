@@ -94,5 +94,27 @@ public class EquipmentDetailScreen extends BaseScreen {
 
     }
 
+    public void clickBarcodeScanButton() throws Exception {
+        WebElement barcodeScanBtn = driver.findElement(By.id(cust.getProperty("barcodeScanBtn")));
+        waitForElement(barcodeScanBtn, ElementsName.Barcode_Scan_Button);
+        clickOn(barcodeScanBtn, ElementsName.Barcode_Scan_Button);
+        addLog(Status.INFO, "Clicked  barcode scan Button");
+        waitFor(5000);
+    }
+
+    public String getBarcodeNumberUpdateMsg() {
+        WebElement barcodeUpdateMsg = driver.findElement(By.id(cust.getProperty("barcodeUpdateMsg")));
+        waitForElement(barcodeUpdateMsg, ElementsName.Barcode_update_msg);
+        return barcodeUpdateMsg.getText();
+
+    }
+
+    public void clickBarcodeUpdatePopupOkButton() throws Exception {
+        WebElement barcodeUpdateMsgOkBtn = driver.findElement(By.id(cust.getProperty("barcodeUpdateMsgOkBtn")));
+        waitForElement(barcodeUpdateMsgOkBtn, ElementsName.Barcode_Update_Msg_Ok_Btn);
+        clickOn(barcodeUpdateMsgOkBtn, ElementsName.Barcode_Update_Msg_Ok_Btn);
+        addLog(Status.INFO, "Clicked  barcode scan Button");
+        waitFor(5000);
+    }
 
 }

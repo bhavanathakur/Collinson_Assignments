@@ -37,10 +37,12 @@ public class ElementsName extends BaseScreen {
     public static String Model_Name = "Enter Model Name on Add Equipment Screen";
     public static String Model_Option = "Select Model Option on Add Equipment Screen";
     public static String Serial_Number = "Enter Serial Number on Add Equipment Screen";
+    public static String Barcode_Tex_tField = "Barcode Text field on Add Equipment Screen";
     public static String Customer_Unit_Number = "Enter Customer Unit Number on Add Equipment Screen";
     public static String Line_Of_Business = "Click Line Of Business on Add Equipment Screen";
     public static String Line_Of_Business_Option = "Click Line Of Business Option on Add Equipment Screen";
     public static String Add_Equipment_Button = "Click Add Equipment Button on Add Equipment Screen";
+    public static String Barcode_Scan_Button = "Click Barcode Scan button on Add Equipment Screen";
     public static String Unit_Number = "Unit Number on Add Equipment Screen";
 
 
@@ -64,7 +66,11 @@ public class ElementsName extends BaseScreen {
 
     public static String Unit_Search_Tab = "Unit Search Tab on Home Screen";
     public static String Unit_Search_Text = "Unit Search Text on Search Result Screen";
+
+    public static String Serial_Number_TextBox = "Serial Number text box on Seach Results Screen.";
+    public static String Manufacturer_TextBox = "Manufacturer text box on Seach Results Screen.";
     public static String Searched_Unit_Number = "Searched Unit Number on Search Result Screen";
+    public static String Selected_criteria = "Selected criteria on Search Result Screen";
     public static String Barcode_Scan_tab = "Barcode scan Tab on Home Screen";
     public static String Customer_Name_tab = "Customer name Tab on Home Screen";
 
@@ -78,8 +84,9 @@ public class ElementsName extends BaseScreen {
 
     public static String FailureMessage_Download_Offline = "Failure message on download offline popup ";
 
-
     public static String Ok_Button_Download_Offline = "Ok button on Download Offline popup";
+    public static String Barcode_update_msg = "Barcode update on Equipment details screen.";
+    public static String Barcode_Update_Msg_Ok_Btn = "Barcode update popup yes btn on Equipment details screen.";
 
 
 //ActionScreen
@@ -90,6 +97,7 @@ public class ElementsName extends BaseScreen {
     //CheckinSelect form
     public static String Search_By_Form_Name_Box = "Search Box on Checkin Select form Screen";
     public static String Checkin_Default_Form = "Checkin Default Form on Checkin Select form Screen";
+    public static String Click_Header_Tab = "Header tab on Checkin Select form Screen";
     public static String Checkout_Default_Form = "Checkout Default Form on Checkout Select form Screen";
     public static String Inspection_Default_Form = "Inspection Default Form on Inspection Select form Screen";
     public static String Start_New_Dialog = "Start New Dialog on Checkin Select form Screen";
@@ -182,6 +190,9 @@ public class ElementsName extends BaseScreen {
     public static String Barcode_scan_back_btn = "Back Btn on Scan Barcode screen";
     public static String Barcode_scan_go_btn = "Go button on Scan Barcode screen";
     public static String Barcode_scan_textbox = "Enter Barcode textbox on  Scan Barcode screen";
+
+    public static String Popup_yes_Btn_Barcode_Scan = "Yes button popup on  Scan Barcode screen";
+    public static String Popup_no_Btn_Barcode_Scan = "No button popup on  Scan Barcode screen";
 
 
     public static String successRegenerateOrderMessage = "Success Regenerate SO Popup is displayed";

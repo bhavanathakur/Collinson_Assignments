@@ -1,6 +1,13 @@
 package com.eInspection.mobileAndroid.screens;
 
 public class LogDescription {
+    public class CheckInActivityUnknownSerialNo {
+        public final String CHECKIN_ACTIVITY_UNKNOWN_SERIAL_NO_PASS = "Check-in activity unknown serial matches.";
+        public final String CHECKIN_ACTIVITY_UNKNOWN_SERIAL_NO_FAIL = "Check-in activity unknown serial does not match.";
+        public final String CHECKIN_ACTIVITY_MANUFACTURER_PASS = "Check-in activity manufacturer matches.";
+        public final String CHECKIN_ACTIVITY_MANUFACTURER_FAIL = "Check-in activity manufacturer does not matches.";
+    }
+
     public class AddEquipmentTestLogs {
         public final String VERIFY_ADD_EQUIPMENT_TEST_START = "Verify add new equipment test started";
         public final String VERIFY_ADD_EQUIPMENT_RANDOM_SERIAL_NUMBER_TEST_START = "Verify add new equipment with random serial number test started";
@@ -16,7 +23,6 @@ public class LogDescription {
         public final String APP_VERSION_FAILED = "Failed to verify application version";
     }
 
-
     public class CheckinActivityTestLogs {
         public final String VERIFY_CHECKIN_ACTIVITY_TEST_START = "Verify Checkin Activity Test started";
         public final String ACTIVITY_FORM_SUCCESSFUL = "Activity form submitted successfully";
@@ -24,7 +30,6 @@ public class LogDescription {
         public final String ACTIVITY_DOCUMENT_SUCCESSFUL = "Activity document is displayed successfully";
         public final String ACTIVITY_DOCUMENT_FAILED = "Failed to display activity document";
     }
-
 
     public class CycleCountScreenLogs {
         public final String CYCLE_COUNT_SUCCESS_MESSAGE = "Item counted successfully";
@@ -47,7 +52,6 @@ public class LogDescription {
 
     }
 
-
     public class InprogressActivityTestLogs {
         public final String VERIFY_INPROGRESS_ACTIVITY_CONTINUE_TEST_START = "Verify Checkin Activity Test started";
 
@@ -56,7 +60,6 @@ public class LogDescription {
         public final String VERIFY_INPROGRESS_ACTIVITY_DELETE_TEST_START = "Verify Checkin Activity Test started";
 
     }
-
 
     public class CreateServiceOrderTestLogs {
         public final String VERIFY_SERVICE_ORDER_TEST_START = "Verify Create Service Order Test Started";
@@ -95,13 +98,19 @@ public class LogDescription {
 
     }
 
-
     public class AutoUpdateRentReady {
         public final String RENT_READY_TOGGLE_PRESENT_SUCCESS = "Rent Ready toggle is displayed.";
         public final String RENT_READY_TOGGLE_FAIL = "Rent Ready toggle is not displayed.";
 
 
     }
+
+    public class ValidateBarcodeFromUnitConfigTest {
+        public final String BARCODE_UPDATE_SUCCESS_MSG = "Barcode number has been updated successfully.";
+        public final String BARCODE_UPDATE_FAIL_MSG = "Barcode number update failed.";
+    }
+
+
 }
 
 
