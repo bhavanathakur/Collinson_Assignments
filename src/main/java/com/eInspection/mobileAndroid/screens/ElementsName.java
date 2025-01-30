@@ -73,6 +73,8 @@ public class ElementsName extends BaseScreen {
     public static String Action_button = "Action button on Equipment Detail Screen";
 
     public static String Download_Offline_Button = "Download Offline button on Equipment Detail Screen";
+    public static String Equipment_History_Icon = "Equipment History Icon on Equipment Details Screen";
+
 
     public static String SuccessMessage_Download_Offline = "Success message on Download offline popup";
 
@@ -113,8 +115,12 @@ public class ElementsName extends BaseScreen {
     public static String Camera_Icon_Activity_Form = "Camera icon on Default Form screen";
     public static String Submit_Form_Button = "Submit Form Button on Default Checkin Form screen";
     public static String Signature_Tab = "Signature_Tab on Default Checkin Form screen.";
+    public static String Header_Tab = "Header_Tab on Default Checkin Form screen.";
+    public static String Purpose_Dropdown = "Purpose_Dropdown on Default Checkin Form screen.";
     public static String Yes_Button_Service_Order = "Yes Button of Service order on Default Checkin Form screen";
     public static String Activity_Okay_Button = "Activity Okay button on Default Checkin Form screen";
+    public static String Yes_Button_S0_Already_Generated = "Yes Button Service order Already Generated dialog on Default Checkin Form screen";
+
     public static String Activity_Success_Button = "Activity Success button on Default Checkin Form screen";
     public static String YardNameSign = "Click on Yard Name on Signature form";
     public static String Yard_Tab = "Yard Tab on Signature form";

@@ -4,6 +4,7 @@ package com.eInspection.mobileAndroid.screens;
 import com.aventstack.extentreports.Status;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 
@@ -200,6 +201,11 @@ public class InspectionScreen extends BaseScreen {
         waitFor(5000);
         clickOn(meterReadingOption, ElementsName.meterReadingOption);
         addLog(Status.INFO, "Clicked on Meter Reading form option");
+        waitFor(3000);
+    }
+
+    public void checkMeterReadingIsDisplayed() throws Exception{
+        scrollGesture("Meter Reading");
         waitFor(3000);
     }
 

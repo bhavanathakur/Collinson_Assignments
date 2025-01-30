@@ -41,6 +41,66 @@ public class DefaultFormScreen extends BaseScreen {
         addLog(Status.INFO, "Clicked on Signature Tab");
     }
 
+    public void clickHeaderTab() throws Exception {
+        waitFor(10000);
+        scrollToText("Header");
+        waitFor(5000);
+        WebElement headerTab = driver.findElement(By.xpath(cust.getProperty("headerTab")));
+        waitForElement(headerTab, ElementsName.Header_Tab);
+        clickOn(headerTab, ElementsName.Header_Tab);
+        waitFor(3000);
+        addLog(Status.INFO, "Clicked on Header Tab");
+    }
+
+    public void clickPurposeDropdown() throws Exception{
+        waitFor(2000);
+        scrollToTextPartialMatchWithTextInCenter("Purpose");
+        waitFor(5000);
+        WebElement purposeDropdown = driver.findElement(By.id(cust.getProperty("purposeDropdown")));
+        waitForElement(purposeDropdown, ElementsName.Purpose_Dropdown);
+        clickOn(purposeDropdown, ElementsName.Purpose_Dropdown);
+        waitFor(3000);
+        addLog(Status.INFO, "Clicked on Purpose Dropdown");
+    }
+
+    public String getPurposeDropdownRentalValue() throws Exception{
+        waitFor(2000);
+        scrollToTextPartialMatchWithTextInCenter("Purpose");
+        waitFor(5000);
+        WebElement purposeDropdownRentalValue = driver.findElement(By.id(cust.getProperty("purposeDropdownRentalValue")));
+        waitFor(3000);
+        return purposeDropdownRentalValue.getText();
+    }
+
+    public String  getDemoRentalDropdownText() throws Exception{
+        waitFor(1000);
+        WebElement demoRentalDropdown = driver.findElement(By.xpath(cust.getProperty("demoRentalDropdown")));
+        return demoRentalDropdown.getText();
+    }
+
+    public String  getSoldDropdownText() throws Exception{
+        waitFor(1000);
+        WebElement soldDropdown = driver.findElement(By.xpath(cust.getProperty("soldDropdown")));
+        return soldDropdown.getText();
+    }
+    public String  getPurchaseTradeDropdownText() throws Exception{
+        waitFor(1000);
+        WebElement purchaseTradeDropdown = driver.findElement(By.xpath(cust.getProperty("purchaseTradeDropdown")));
+        return purchaseTradeDropdown.getText();
+    }
+    public String  getTransferDropdownText() throws Exception{
+        waitFor(1000);
+        WebElement transferDropdown = driver.findElement(By.xpath(cust.getProperty("transferDropdown")));
+        return transferDropdown.getText();
+    }
+
+    public String  getOtherDropdownText() throws Exception{
+        waitFor(1000);
+        WebElement otherDropdown = driver.findElement(By.xpath(cust.getProperty("otherDropdown")));
+        return otherDropdown.getText();
+    }
+
+
     public void performActivitySignature() throws Exception {
         performSign();
         enterDriverName("DriverName");
@@ -55,7 +115,7 @@ public class DefaultFormScreen extends BaseScreen {
         performSign();
         waitFor(8000);
         clickSubmitSignatureButton();
-        waitFor(10000);
+        waitFor(8000);
     }
 
     public void enterDriverName(String dName) throws Exception {
@@ -156,8 +216,29 @@ public class DefaultFormScreen extends BaseScreen {
         WebElement submitButton = driver.findElement(By.xpath("//android.widget.TextView[@text='Ok']"));
         waitForElement(submitButton, ElementsName.Ok_Button_Inspection_Form);
         clickOn(submitButton, ElementsName.Ok_Button_Inspection_Form);
+
         addLog(Status.INFO, "Clicked on Ok button");
+        Thread.sleep(5000);
         waitFor(5000);
+
     }
+
+    public void clickYesOnSOAlreadyGenerated() throws Exception{
+        try{
+        waitFor(2000);
+        WebElement yesButton = driver.findElement(By.xpath(cust.getProperty("yesButtonSOAlreadyGenerated")));
+        waitForElement(yesButton, ElementsName.Yes_Button_S0_Already_Generated);
+        clickOn(yesButton, ElementsName.Yes_Button_S0_Already_Generated);
+        addLog(Status.INFO, "Clicked on Yes button on Service Order already generated dialog");
+        waitFor(10000);
+        }
+        catch (NoSuchFieldException e){
+            addLog(Status.INFO,"Service Order generated dialog is not displayed");
+        }
+        catch (Exception e){
+            System.out.println("Exception:"+ e);
+        }
+    }
+
 
 }

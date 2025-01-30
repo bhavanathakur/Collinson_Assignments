@@ -18,7 +18,7 @@ public class EquipmentDetailScreen extends BaseScreen {
         waitForElement(actionButton, ElementsName.Action_button);
         clickOn(actionButton, ElementsName.Action_button);
         addLog(Status.INFO, "Clicked on action button.");
-        waitFor(3000);
+        waitFor(4000);
     }
 
     public String getOwnershipStatus() {
@@ -27,7 +27,7 @@ public class EquipmentDetailScreen extends BaseScreen {
 
     }
 
-    public boolean checkRentReadyToggle() {
+    public boolean checkAutoRentReadyToggle() {
         try {
             WebElement rentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
             return rentReadyToggle.isDisplayed();
@@ -37,6 +37,36 @@ public class EquipmentDetailScreen extends BaseScreen {
         }
 
 
+    }
+
+    public boolean checkRentReadyToggle() {
+        try {
+            WebElement rentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
+            return rentReadyToggle.isDisplayed();
+        } catch (Exception e) {
+            System.out.println("Rent ready toggle is not present");
+            return false;
+        }
+    }
+    public boolean checkRentReadyToggleIsDisabled() {
+        try {
+            WebElement disabledRentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
+            return !disabledRentReadyToggle.isEnabled();
+        } catch (Exception e) {
+            System.out.println("Rent ready toggle is not disabled");
+            addLog(Status.FAIL,"Rent ready toggle is not disabled");
+            return false;
+        }
+    }
+
+    public boolean checkRentReadyToggleIsEnabled() {
+        try {
+            WebElement enabledRentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
+            return enabledRentReadyToggle.isEnabled();
+        } catch (Exception e) {
+            System.out.println("Rent ready toggle is not disabled");
+            return false;
+        }
     }
 
     public String getRentalLineStatus() {
@@ -92,6 +122,14 @@ public class EquipmentDetailScreen extends BaseScreen {
         backButtonDashBoard.click();
         addLog(Status.INFO, "Clicked on back button");
 
+    }
+
+    public void clickEquipmentHistoryIcon() throws Exception{
+        waitFor(1000);
+        WebElement equipmentHistoryIcon = driver.findElement(By.xpath(cust.getProperty("equipmentHistoryIcon")));
+        waitForElement(equipmentHistoryIcon, ElementsName.Equipment_History_Icon);
+        clickOn(equipmentHistoryIcon, ElementsName.Equipment_History_Icon);
+        waitFor(4000);
     }
 
 

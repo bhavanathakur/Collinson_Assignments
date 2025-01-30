@@ -139,6 +139,7 @@ public class RentalUnitActivityTest extends BaseScreen {
             waitFor(3000);
             checkinSelectFormScreen.clickStartNewDialog();
             waitFor(2000);
+
             defaultFormScreen.clickCameraIcon();
             waitFor(2000);
             attachMediaScreen.clickImageTab();

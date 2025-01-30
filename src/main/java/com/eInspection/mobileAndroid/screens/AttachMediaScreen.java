@@ -17,7 +17,7 @@ public class AttachMediaScreen extends BaseScreen{
         waitForElement(galleryIcon, ElementsName.Gallery_Icon);
         clickOn(galleryIcon, ElementsName.Gallery_Icon);
         addLog(Status.INFO,"Clicked on Gallery icon");
-        waitFor(3000);
+        waitFor(5000);
     }
 
     public void clickImageTab() throws Exception{
@@ -25,7 +25,7 @@ public class AttachMediaScreen extends BaseScreen{
         waitForElement(imageTab,ElementsName.Image_Tab);
         clickOn(imageTab,ElementsName.Image_Tab);
         addLog(Status.INFO,"Clicked on Image icon");
-        waitFor(2000);
+        waitFor(3000);
     }
 
     public void clickVideoTab() throws Exception{
@@ -33,7 +33,7 @@ public class AttachMediaScreen extends BaseScreen{
         waitForElement(videoTab,ElementsName.Video_Tab);
         clickOn(videoTab,ElementsName.Video_Tab);
         addLog(Status.INFO,"Clicked on Video icon");
-        waitFor(2000);
+        waitFor(4000);
     }
 
     public void selectFile() throws Exception {
