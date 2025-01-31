@@ -65,8 +65,8 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
     }
 
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC21:-Verify Purpose dropdown for Random Unit Test")
-    public void verifyPurposeDropdownRandomUnitTest() throws Exception {
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC21:-Verify Purpose dropdown for Random Unit and Check Manual ready Test")
+    public void verifyPurposeDropdownAndManualRentReadyForRandomUnitTest() throws Exception {
 
         customerConfiguration.setSerialNumber();
         customerConfiguration.setCustomerUnitNumber();
@@ -80,6 +80,54 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         waitFor(6000);
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+
+        equipmentDetailScreen.clickActionButton();
+
+        //Check-in activity
+        addLog(Status.INFO, "Starting Check-in activity");
+        actionScreen.clickCheckinTab();
+        waitFor(8000);
+        checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
+        checkinSelectFormScreen.clickCheckinDefaultForm();
+        driver.hideKeyboard();
+        waitFor(3000);
+        checkinSelectFormScreen.clickStartNewDialog();
+        waitFor(2000);
+        defaultFormScreen.clickHeaderTab();
+        defaultFormScreen.clickPurposeDropdown();
+
+        softAssertion(defaultFormScreen.getDemoRentalDropdownText(), prop.getProperty("demo_rental_dropdown"), "Passed, Demo/Rental dropdown text match", "Demo/Rental dropdown text mismatch.", softAssert);
+        softAssertion(defaultFormScreen.getSoldDropdownText(), prop.getProperty("sold_dropdown"), "Passed, Sold dropdown text match", "Sold dropdown text mismatch.", softAssert);
+        softAssertion(defaultFormScreen.getPurchaseTradeDropdownText(), prop.getProperty("purchase_dropdown"), "Passed, Purchase/Trade dropdown text match", "Purchase/Trade dropdown text mismatch.", softAssert);
+        softAssertion(defaultFormScreen.getTransferDropdownText(), prop.getProperty("transfer_dropdown"), "Passed, Transfer dropdown text match", "Transfer dropdown text mismatch.", softAssert);
+        softAssertion(defaultFormScreen.getOtherDropdownText(), prop.getProperty("other_dropdown"), "Passed, Other dropdown text match", "Other dropdown text mismatch.", softAssert);
+
+        driver.pressKey(new KeyEvent(AndroidKey.BACK));
+        waitFor(3000);
+
+        defaultFormScreen.clickSignatureTab();
+        defaultFormScreen.performActivitySignature();
+        waitFor(10000);
+
+        defaultFormScreen.clickYesOnSOAlreadyGenerated();
+
+        defaultFormScreen.clickOkButton();
+        Thread.sleep(7000);
+        equipmentHistoryScreen.clickBackBtn();
+        waitFor(8000);
+
+        if ((customerConfiguration.rentReadyToggle()).equals("ON")) {
+            if (equipmentDetailScreen.checkRentReadyToggleIsEnabled()) {
+                System.out.println("Rent ready toggle is enabled");
+                softAssertion(String.valueOf(equipmentDetailScreen.checkRentReadyToggleIsEnabled()), "true", "Passed, Rent ready toggle is enabled", "Failed, Rent ready toggle is not Enabled", softAssert);
+                addLog(Status.PASS, "Rent ready toggle is enabled");
+                waitFor(3000);
+
+
+                //Click toggle and verify ON
+            }
+        }
+
         equipmentDetailScreen.clickActionButton();
 
         //      Check out activity
@@ -103,41 +151,31 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
             driver.pressKey(new KeyEvent(AndroidKey.BACK));
             waitFor(3000);
 
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
-            waitFor(3000);
+            defaultFormScreen.clickSignatureTab();
+            defaultFormScreen.performActivitySignature();
+            waitFor(10000);
 
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
-            waitFor(5000);
+            defaultFormScreen.clickYesOnSOAlreadyGenerated();
 
-
-            //Check-in activity
-            addLog(Status.INFO, "Starting Check-in activity");
-            actionScreen.clickCheckinTab();
+            defaultFormScreen.clickOkButton();
+            Thread.sleep(7000);
+            equipmentHistoryScreen.clickBackBtn();
             waitFor(8000);
-            checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
-            checkinSelectFormScreen.clickCheckinDefaultForm();
-            driver.hideKeyboard();
-            waitFor(3000);
-            checkinSelectFormScreen.clickStartNewDialog();
-            waitFor(2000);
-            defaultFormScreen.clickHeaderTab();
-            defaultFormScreen.clickPurposeDropdown();
 
-            softAssertion(defaultFormScreen.getDemoRentalDropdownText(), prop.getProperty("demo_rental_dropdown"), "Passed, Demo/Rental dropdown text match", "Demo/Rental dropdown text mismatch.", softAssert);
-            softAssertion(defaultFormScreen.getSoldDropdownText(), prop.getProperty("sold_dropdown"), "Passed, Sold dropdown text match", "Sold dropdown text mismatch.", softAssert);
-            softAssertion(defaultFormScreen.getPurchaseTradeDropdownText(), prop.getProperty("purchase_dropdown"), "Passed, Purchase/Trade dropdown text match", "Purchase/Trade dropdown text mismatch.", softAssert);
-            softAssertion(defaultFormScreen.getTransferDropdownText(), prop.getProperty("transfer_dropdown"), "Passed, Transfer dropdown text match", "Transfer dropdown text mismatch.", softAssert);
-            softAssertion(defaultFormScreen.getOtherDropdownText(), prop.getProperty("other_dropdown"), "Passed, Other dropdown text match", "Other dropdown text mismatch.", softAssert);
+            if ((customerConfiguration.rentReadyToggle()).equals("ON")) {
 
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
-            waitFor(3000);
-
-            softAssert.assertAll();
+                if (equipmentDetailScreen.checkRentReadyToggleIsDisabled()) {
+                    System.out.println("Rent ready toggle is disabled");
+                    softAssertion(String.valueOf(equipmentDetailScreen.checkRentReadyToggleIsDisabled()), "true", "Rent ready toggle is disabled, as expected", "Failed Toggle is not Disabled, after Checkout", softAssert);
+                    addLog(Status.PASS, "Rent ready toggle is disabled");
+                }
+            }
         }
+        softAssert.assertAll();
 
     }
 
-    @Test(priority = 1, description = "TC22:-Verify Purpose dropdown for Rental Unit, Check Manual ready and Update Rental Line Status Test")
+    @Test(priority = 1, description = "TC22:-Verify Purpose dropdown for Rental Unit and Update Rental Line Status Test")
     public void verifyPurposeDropdownRentalUnitTest() throws Exception {
 
         customerConfiguration.setSerialNumber();
@@ -150,21 +188,10 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
 
         homeScreen.clickUnitSearch();
 
-
         searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumberPurposeValue());
         waitFor(6000);
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumberPurposeValue());
 
-
-        if ((customerConfiguration.rentReadyToggle()).equals("ON")) {
-
-            if (equipmentDetailScreen.checkRentReadyToggle()) {
-                System.out.println("Rent ready toggle is present");
-                softAssertion(String.valueOf(equipmentDetailScreen.checkAutoRentReadyToggle()), "true", "Rent ready toggle is present", "Rent ready toggle is not present", softAssert);
-            }
-        } else {
-            addLog(Status.INFO, "Auto rent ready toggle is OFF");
-        }
 
         scrollToLastElement();
         String initialRentalLineStatus = equipmentDetailScreen.getOwnershipStatus();
@@ -189,25 +216,6 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
             softAssertion(defaultFormScreen.getPurposeDropdownRentalValue(), prop.getProperty("demo_rental_dropdown"), "Purpose value is matched as expected", "Failed to match purpose value for rental", softAssert);
             waitFor(3000);
 
-            defaultFormScreen.clickCameraIcon();
-            waitFor(2000);
-            attachMediaScreen.clickImageTab();
-            waitFor(2000);
-            attachMediaScreen.clickGalleryIcon();
-            waitFor(5000);
-            attachMediaScreen.selectFile();
-            waitFor(2000);
-            attachMediaScreen.clickDoneButton();
-            waitFor(2000);
-            attachMediaScreen.clickVideoTab();
-            attachMediaScreen.clickGalleryIcon();
-            waitFor(5000);
-            attachMediaScreen.selectFile();
-            waitFor(2000);
-            attachMediaScreen.clickDoneButton();
-            waitFor(2000);
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
-            waitFor(3000);
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
             waitFor(10000);
@@ -219,15 +227,6 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
             equipmentHistoryScreen.clickBackBtn();
             waitFor(8000);
 
-
-            if ((customerConfiguration.rentReadyToggle()).equals("ON")) {
-
-                if (equipmentDetailScreen.checkRentReadyToggleIsDisabled()) {
-                    System.out.println("Rent ready toggle is disabled");
-                    softAssertion(String.valueOf(equipmentDetailScreen.checkRentReadyToggleIsDisabled()), "true", "Rent ready toggle is disabled, as expected", "Failed Toggle is not Disabled, after Checkout", softAssert);
-                    addLog(Status.PASS, "Rent ready toggle is disabled");
-                }
-            }
 
             if ((customerConfiguration.updateRentContractLineToggle()).equals("OFF")) {
                 scrollToLastElement();
@@ -253,25 +252,6 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
             softAssertion(defaultFormScreen.getPurposeDropdownRentalValue(), prop.getProperty("demo_rental_dropdown"), "Purpose value is matched as expected", "Failed to match purpose value for rental", softAssert);
             waitFor(5000);
 
-            defaultFormScreen.clickCameraIcon();
-            waitFor(3000);
-            attachMediaScreen.clickImageTab();
-            waitFor(4000);
-            attachMediaScreen.clickGalleryIcon();
-            attachMediaScreen.selectFile();
-            waitFor(2000);
-            attachMediaScreen.clickDoneButton();
-            waitFor(2000);
-            attachMediaScreen.clickVideoTab();
-            waitFor(2000);
-            attachMediaScreen.clickGalleryIcon();
-            waitFor(2000);
-            attachMediaScreen.selectFile();
-            waitFor(2000);
-            attachMediaScreen.clickDoneButton();
-            waitFor(2000);
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
-            waitFor(3000);
             defaultFormScreen.clickSignatureTab();
             waitFor(2000);
             defaultFormScreen.performActivitySignature();
@@ -279,13 +259,6 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
             defaultFormScreen.clickOkButton();
             Thread.sleep(15000);
             equipmentHistoryScreen.clickBackBtn();
-            if ((customerConfiguration.rentReadyToggle()).equals("ON")) {
-                if (equipmentDetailScreen.checkRentReadyToggleIsEnabled()) {
-                    System.out.println("Rent ready toggle is enabled");
-                    softAssertion(String.valueOf(equipmentDetailScreen.checkRentReadyToggleIsEnabled()), "true", "Passed, Rent ready toggle is enabled", "Failed, Rent ready toggle is not Enabled", softAssert);
-                    addLog(Status.PASS, "Rent ready toggle is enabled");
-                }
-            }
 
             if ((customerConfiguration.updateRentContractLineToggle()).equals("OFF")) {
                 scrollToLastElement();

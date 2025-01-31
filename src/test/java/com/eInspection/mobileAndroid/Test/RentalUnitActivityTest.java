@@ -129,6 +129,7 @@ public class RentalUnitActivityTest extends BaseScreen {
             scrollGesture("Model");
             equipmentDetailScreen.clickActionButton();
 
+
             //       Check-in activity
             addLog(Status.INFO, "Starting Check-in activity");
             actionScreen.clickCheckinTab();
