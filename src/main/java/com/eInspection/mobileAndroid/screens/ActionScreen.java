@@ -18,7 +18,7 @@ public class ActionScreen extends BaseScreen {
         waitForElement(checkinTab, ElementsName.Checkin_Tab);
         clickOn(checkinTab, ElementsName.Checkin_Tab);
         addLog(Status.INFO, "Clicked on checkin Tab.");
-        waitFor(3000);
+        waitFor(5000);
     }
 
     public void clickCheckoutTab() throws Exception {

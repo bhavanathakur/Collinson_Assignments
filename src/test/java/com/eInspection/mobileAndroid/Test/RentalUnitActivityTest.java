@@ -4,13 +4,11 @@ import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
-import io.appium.java_client.android.nativekey.AndroidKey;
-import io.appium.java_client.android.nativekey.KeyEvent;
-import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
+import org.testng.asserts.SoftAssert;
 
 @Listeners(ExtentReportListener.class)
 public class RentalUnitActivityTest extends BaseScreen {
@@ -34,6 +32,8 @@ public class RentalUnitActivityTest extends BaseScreen {
     EquipmentHistoryScreen equipmentHistoryScreen;
     SearchResultScreen searchResultScreen;
     CheckoutSelectFormScreen checkoutSelectFormScreen;
+    RentalActivityMethods rentalActivityMethods;
+    SoftAssert softAssert;
 
     public RentalUnitActivityTest() {
         super();
@@ -61,6 +61,8 @@ public class RentalUnitActivityTest extends BaseScreen {
         equipmentHistoryScreen = new EquipmentHistoryScreen();
         searchResultScreen = new SearchResultScreen();
         checkoutSelectFormScreen = new CheckoutSelectFormScreen();
+        rentalActivityMethods = new RentalActivityMethods();
+        softAssert = new SoftAssert();
     }
 
     //    retryAnalyzer = RetryAnalyzer.class
@@ -73,102 +75,70 @@ public class RentalUnitActivityTest extends BaseScreen {
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-        waitFor(15000);
+        waitFor(8000);
+
         homeScreen.clickUnitSearch();
+
+
         searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumber());
         waitFor(6000);
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumber());
 
 
         scrollToLastElement();
-        System.out.println("Rental line status : " + equipmentDetailScreen.getOwnershipStatus());
+        String initialRentalLineStatus = equipmentDetailScreen.getOwnershipStatus();
+        System.out.println("Rental line status : " + initialRentalLineStatus);
         scrollGesture("Model");
 
-        equipmentDetailScreen.clickActionButton();
 
-//      Check out activity
-        addLog(Status.INFO, "Starting Check-out activity");
+        //      Check out activity
+
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
-            actionScreen.clickCheckoutTab();
-            waitFor(2000);
-            checkoutSelectFormScreen.searchCheckoutDefaultForm(prop.getProperty("checkout_form"));
-            checkoutSelectFormScreen.clickCheckoutDefaultForm();
-            checkoutSelectFormScreen.clickStartNewDialog();
-            waitFor(7000);
-            defaultFormScreen.clickCameraIcon();
-            waitFor(3000);
-            attachMediaScreen.clickImageTab();
-            waitFor(3000);
-            attachMediaScreen.clickGalleryIcon();
-            waitFor(5000);
-            attachMediaScreen.selectFile();
-            waitFor(2000);
-            attachMediaScreen.clickDoneButton();
-            waitFor(2000);
-            attachMediaScreen.clickVideoTab();
-            attachMediaScreen.clickGalleryIcon();
-            waitFor(5000);
-            attachMediaScreen.selectFile();
-            waitFor(2000);
-            attachMediaScreen.clickDoneButton();
-            waitFor(2000);
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
-            waitFor(3000);
-            defaultFormScreen.clickSignatureTab();
-            defaultFormScreen.performActivitySignature();
-            waitFor(5000);
-            defaultFormScreen.clickOkButton();
-            Thread.sleep(5000);
-            equipmentHistoryScreen.clickBackBtn();
-            scrollToLastElement();
-            assertion(equipmentDetailScreen.getOwnershipStatus(), "Delivered", "Status changed successfully from Linked to delivery to delivered", "Status not changed");
-            System.out.println("Rental line status : " + equipmentDetailScreen.getOwnershipStatus());
-            scrollGesture("Model");
-            equipmentDetailScreen.clickActionButton();
+            if (initialRentalLineStatus.equals("Linked To Delivery")) {
+                addLog(Status.INFO, "Starting Check-out activity");
+                rentalActivityMethods.rentalCheckoutActivity();
+
+                if ((customerConfiguration.updateRentContractLineToggle()).equals("OFF")) {
+                    scrollToLastElement();
+                    softAssertion(equipmentDetailScreen.getOwnershipStatus(), "Linked To Delivery", "Rental Line Status is not updated, as expected", "Failed, Rental Line status is updated", softAssert);
+                    System.out.println("Rental line status After Checkout : " + equipmentDetailScreen.getOwnershipStatus());
+                    scrollGesture("Model");
+                } else if ((customerConfiguration.updateRentContractLineToggle()).equals("ON")) {
+                    scrollToLastElement();
+                    softAssertion(equipmentDetailScreen.getOwnershipStatus(), "Delivered", "Status changed successfully from Linked to delivery to delivered", "Status not changed", softAssert);
+                    System.out.println("Rental line status for Checkout when updateRentContractLineToggle is ON: " + equipmentDetailScreen.getOwnershipStatus());
+                } else {
+                    System.out.println("Invalid flag provided from sheet");
+                }
+
+            }
+
 
             //       Check-in activity
-            addLog(Status.INFO, "Starting Check-in activity");
-            actionScreen.clickCheckinTab();
-            waitFor(3000);
-            checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
-            checkinSelectFormScreen.clickCheckinDefaultForm();
-            driver.hideKeyboard();
-            waitFor(3000);
-            checkinSelectFormScreen.clickStartNewDialog();
-            waitFor(2000);
-            defaultFormScreen.clickCameraIcon();
-            waitFor(2000);
-            attachMediaScreen.clickImageTab();
-            waitFor(2000);
-            attachMediaScreen.clickGalleryIcon();
-            attachMediaScreen.selectFile();
-            waitFor(2000);
-            attachMediaScreen.clickDoneButton();
-            waitFor(2000);
-            attachMediaScreen.clickVideoTab();
-            waitFor(2000);
-            attachMediaScreen.clickGalleryIcon();
-            waitFor(2000);
-            attachMediaScreen.selectFile();
-            waitFor(2000);
-            attachMediaScreen.clickDoneButton();
-            waitFor(2000);
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
-            waitFor(3000);
-            defaultFormScreen.clickSignatureTab();
-            waitFor(2000);
-            defaultFormScreen.performActivitySignature();
-            waitFor(5000);
-            defaultFormScreen.clickOkButton();
-            Thread.sleep(5000);
-            equipmentHistoryScreen.clickBackBtn();
             scrollToLastElement();
-            System.out.println("Rental line status : " + equipmentDetailScreen.getOwnershipStatus());
-            assertion(equipmentDetailScreen.getOwnershipStatus(), "Own Stock", "Status changed successfully from delivered to on stock", "Status not changed");
-            waitFor(4000);
+            String updatedRentalLineStatus = equipmentDetailScreen.getOwnershipStatus();
+            System.out.println("Rental line status : " + updatedRentalLineStatus);
+            scrollGesture("Model");
 
-
+            if (updatedRentalLineStatus.equals("Delivery")) {
+                addLog(Status.INFO, "Starting Check-in activity");
+                rentalActivityMethods.rentalCheckinActivity();
+                if ((customerConfiguration.updateRentContractLineToggle()).equals("OFF")) {
+                    scrollToLastElement();
+                    softAssertion(equipmentDetailScreen.getOwnershipStatus(), "Delivery", "Rental Line Status is not updated, as expected", "Failed, Rental Line status is updated", softAssert);
+                    System.out.println("Rental line status After Checkout : " + equipmentDetailScreen.getOwnershipStatus());
+                    scrollGesture("Model");
+                } else if ((customerConfiguration.updateRentContractLineToggle()).equals("ON")) {
+                    scrollToLastElement();
+                    softAssertion(equipmentDetailScreen.getOwnershipStatus(), "Own Stock", "Status changed successfully from Linked to delivery to delivered", "Status not changed", softAssert);
+                    System.out.println("Rental line status for Checkin when updateRentContractLineToggle is ON: " + equipmentDetailScreen.getOwnershipStatus());
+                } else {
+                    System.out.println("Invalid flag provided from sheet");
+                }
+            }
         }
+        softAssert.assertAll();
+
     }
 
     @AfterMethod(alwaysRun = true)

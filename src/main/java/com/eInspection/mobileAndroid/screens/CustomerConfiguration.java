@@ -30,11 +30,16 @@ public class CustomerConfiguration extends BaseScreen {
     static String isDefaultFormPresentStatus;
     static String currentMeterReadingValue;
     static String lastMeterReadingValue;
-    static String isRentReady;
+    static String autoUpdateRentReady;
+    static String rentReady;
+    static String updateRentContractLine;
     static String defaultCheckInForm;
     static String defaultCheckOutForm;
     static String defaultInspectionForm;
+
+    static String meterUpdateToggle;
     static String rentalUnitNumber;
+    static String rentalUnitNumberPurposeValue;
     static String serviceOrder;
     static String barcode_edited;
     static String manufacturerName;
@@ -174,6 +179,11 @@ public class CustomerConfiguration extends BaseScreen {
         return rentalUnitNumber;
     }
 
+    public String getRentalUnitNumberPurposeValue() {
+        this.rentalUnitNumberPurposeValue = reader.getCellData(customerName, "rental_unit_number_purpose_value*", 2);
+        return rentalUnitNumberPurposeValue;
+    }
+
 
     public String getCurrentMeterReadingValue() {
         this.currentMeterReadingValue = reader.getCellData(customerName, "current_meter_reading_value*", 2);
@@ -185,9 +195,19 @@ public class CustomerConfiguration extends BaseScreen {
         return lastMeterReadingValue;
     }
 
-    public String getIsRentReady() {
-        this.isRentReady = reader.getCellData(customerName, "is_rent_ready*", 2);
-        return isRentReady;
+    public String autoRentReadyToggle() {
+        this.autoUpdateRentReady = reader.getCellData(customerName, "auto_update_rent_ready*", 2);
+        return autoUpdateRentReady;
+    }
+
+    public String rentReadyToggle() {
+        this.rentReady = reader.getCellData(customerName, "rent_ready*", 2);
+        return rentReady;
+    }
+
+    public String updateRentContractLineToggle() {
+        this.updateRentContractLine = reader.getCellData(customerName, "update_rent_contract_line*", 2);
+        return updateRentContractLine;
     }
 
     public String getDefaultCheckInForm() {
@@ -214,5 +234,10 @@ public class CustomerConfiguration extends BaseScreen {
         this.manufacturerName = reader.getCellData(customerName, "manufacturer_name*", 2);
         return manufacturerName;
     }
+    public String meterUpdateToggle() {
+        this.meterUpdateToggle = reader.getCellData(customerName, "meter_update_toggle*", 2);
+        return meterUpdateToggle;
+    }
+
 
 }

@@ -92,6 +92,7 @@ public class EquipmentHistoryScreen extends BaseScreen {
         waitForElement(backBtn, ElementsName.Back_btn);
         clickOn(backBtn, ElementsName.Back_btn);
         addLog(Status.INFO, "Clicked Back button");
+        waitFor(9000);
     }
 
 

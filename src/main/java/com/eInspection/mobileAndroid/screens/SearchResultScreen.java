@@ -52,7 +52,7 @@ public class SearchResultScreen extends BaseScreen {
         WebElement searchedUnitNumber = driver.findElement(By.xpath(String.format(xpathTemplate, searchedUnit)));
         waitForElement(searchedUnitNumber, ElementsName.Searched_Unit_Number);
         clickOn(searchedUnitNumber, ElementsName.Searched_Unit_Number);
-        waitFor(4000);
+        waitFor(6000);
     }
 
 

@@ -16,10 +16,7 @@ import io.appium.java_client.touch.WaitOptions;
 import io.appium.java_client.touch.offset.PointOption;
 import lombok.SneakyThrows;
 import org.apache.commons.lang3.RandomStringUtils;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.interactions.Pause;
 import org.openqa.selenium.interactions.PointerInput;
@@ -28,6 +25,7 @@ import org.openqa.selenium.remote.RemoteWebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
+import org.testng.asserts.SoftAssert;
 
 import java.io.*;
 import java.net.MalformedURLException;
@@ -174,22 +172,89 @@ public class BaseScreen {
 
         } catch (Exception e) {
 //            addLog(Status.FAIL, Constants.ErrorMessage);
+            throw e;}}
+
+    public void scrollToTextPartialMatch(String partialText) {
+        try {
+            driver.findElement(AppiumBy.androidUIAutomator(
+                    "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().textContains(\"" + partialText + "\"));"));
+
+        } catch (Exception e) {
             throw e;
         }
     }
 
+    public void scrollToTextPartialMatchWithTextInCenter(String partialText) {
+        try {
+            // Scroll to the element with partial text
+            driver.findElement(AppiumBy.androidUIAutomator(
+                    "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().textContains(\"" + partialText + "\"));"
+            ));
+            waitFor(1000);
+
+            // Center the text in the viewport
+            int screenHeight = driver.manage().window().getSize().height;
+            int screenWidth = driver.manage().window().getSize().width;
+
+            // Perform a small scroll down to bring the element closer to the center
+            TouchAction action = new TouchAction(driver);
+            action
+                    .press(PointOption.point(screenWidth / 2, screenHeight / 2)) // Start from the center
+                    .waitAction(WaitOptions.waitOptions(Duration.ofMillis(200))) // Smooth transition
+                    .moveTo(PointOption.point(screenWidth / 2, screenHeight / 2 - 200)) // Move down by 50 pixels
+                    .release()
+                    .perform();
+
+        } catch (Exception e) {
+            System.err.println("Error while scrolling to text: " + partialText);
+            e.printStackTrace();
+            throw new RuntimeException("Failed to scroll to the partial text: " + partialText, e);
+        }
+    }
+//        try {
+//            // Locate the element by scrolling into view
+//            WebElement element = driver.findElement(AppiumBy.androidUIAutomator(
+//                    "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().textContains(\"" + partialText + "\"));"));
+//
+//            // Get screen dimensions
+//            Dimension screenSize = driver.manage().window().getSize();
+//            int screenHeight = screenSize.getHeight();
+//            int screenCenterY = screenHeight / 2;
+//
+//            // Get the element's position and height
+//            int elementY = element.getRect().y;
+//            int elementHeight = element.getSize().height;
+//            int elementCenterY = elementY + (elementHeight / 2);
+//
+//            // Calculate the swipe distance needed to center the element
+//            int swipeDistance = elementCenterY - screenCenterY;
+//
+//            // Perform swipe only if necessary
+//            if (swipeDistance != 0) {
+//                TouchAction<?> touchAction = new TouchAction<>(driver);
+//                touchAction
+//                        .press(PointOption.point(0, elementCenterY))
+//                        .waitAction(WaitOptions.waitOptions(Duration.ofMillis(300)))
+//                        .moveTo(PointOption.point(0, elementCenterY - swipeDistance))
+//                        .release()
+//                        .perform();
+//            }
+//        } catch (Exception e) {
+//            throw new RuntimeException("Failed to scroll to text: " + partialText, e);
+//        }}
+
     @SneakyThrows
     public void scrollGesture(String text) throws Exception {
         try {
-//            driver.findElement(AppiumBy.androidUIAutomator(
-//                    "new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().text(\"" + text + "\"));"
-
 
             driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text(\"" + text + "\"));"));
 
-
             waitFor(2000);
-        } catch (Exception e) {
+        }
+        catch (NoSuchElementException e) {
+            addLog(Status.INFO, "Element is not displayed on screen");
+        }
+        catch (Exception e) {
             throw e;
         }
     }
@@ -419,44 +484,18 @@ public class BaseScreen {
         actions.moveToElement(element).click().perform();
     }
 
-    public void scrollToTextPartialMatchWithTextInCenter(String partialText) {
-        try {
-            // Scroll to the element with partial text
-            driver.findElement(AppiumBy.androidUIAutomator(
-                    "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().textContains(\"" + partialText + "\"));"
-            ));
-            waitFor(1000);
-
-            // Center the text in the viewport
-            int screenHeight = driver.manage().window().getSize().height;
-            int screenWidth = driver.manage().window().getSize().width;
-
-            // Perform a small scroll down to bring the element closer to the center
-            TouchAction action = new TouchAction(driver);
-            action
-                    .press(PointOption.point(screenWidth / 2, screenHeight / 2)) // Start from the center
-                    .waitAction(WaitOptions.waitOptions(Duration.ofMillis(200))) // Smooth transition
-                    .moveTo(PointOption.point(screenWidth / 2, screenHeight / 2 - 200)) // Move down by 50 pixels
-                    .release()
-                    .perform();
-
-        } catch (Exception e) {
-            System.err.println("Error while scrolling to text: " + partialText);
-            e.printStackTrace();
-            throw new RuntimeException("Failed to scroll to the partial text: " + partialText, e);
+    public void softAssertion(String actual, String expected, String passMessage, String failMessage, SoftAssert softAssert) {
+        if (actual.equals(expected)) {
+        addLog(Status.PASS, passMessage);
+        } else {
+//        addLog(Status.FAIL, failMessage);
+            softAssert.fail("Test failed because actual value [" + actual + "] does not match expected value [" + expected + "]");
+            addLog(Status.FAIL,"Test failed because actual value [" + actual + "] does not match expected value [" + expected + "],"+failMessage+"");
         }
     }
 
-    public void scrollToTextPartialMatch(String partialText) {
-        try {
-            driver.findElement(AppiumBy.androidUIAutomator(
-                    "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().textContains(\"" + partialText + "\"));"));
 
-        } catch (Exception e) {
-            throw e;
-        }
     }
 
-}
 
 

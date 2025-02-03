@@ -4,6 +4,7 @@ import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
+import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -42,6 +43,8 @@ public class LoginTest extends BaseScreen {
     public void verifyLoginTest() throws Exception {
         addLog(Status.INFO,loginTestLogs.VERIFY_LOGIN_TEST_START);
         settingsStartScreen.appSetting();
+        Assert.assertEquals(loginScreen.getAppVersion(), customerConfiguration.getVersion());
+
         assertion(loginScreen.getAppVersion(), customerConfiguration.getVersion(),loginTestLogs.APP_VERSION_SUCCESS, loginTestLogs.APP_VERSION_FAILED);
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
         waitFor(8000);

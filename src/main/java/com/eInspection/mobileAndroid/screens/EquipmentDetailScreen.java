@@ -5,11 +5,16 @@ import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
+import org.testng.asserts.SoftAssert;
 
 public class EquipmentDetailScreen extends BaseScreen {
+    CustomerConfiguration customerConfiguration;
+    SoftAssert softAssert;
 
     public EquipmentDetailScreen() {
         PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        customerConfiguration = new CustomerConfiguration();
+        softAssert = new SoftAssert();
     }
 
 
@@ -18,7 +23,7 @@ public class EquipmentDetailScreen extends BaseScreen {
         waitForElement(actionButton, ElementsName.Action_button);
         clickOn(actionButton, ElementsName.Action_button);
         addLog(Status.INFO, "Clicked on action button.");
-        waitFor(3000);
+        waitFor(4000);
     }
 
     public String getOwnershipStatus() {
@@ -27,7 +32,7 @@ public class EquipmentDetailScreen extends BaseScreen {
 
     }
 
-    public boolean checkRentReadyToggle() {
+    public boolean checkAutoRentReadyToggle() {
         try {
             WebElement rentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
             return rentReadyToggle.isDisplayed();
@@ -37,6 +42,36 @@ public class EquipmentDetailScreen extends BaseScreen {
         }
 
 
+    }
+
+    public boolean checkRentReadyToggle() {
+        try {
+            WebElement rentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
+            return rentReadyToggle.isDisplayed();
+        } catch (Exception e) {
+            System.out.println("Rent ready toggle is not present");
+            return false;
+        }
+    }
+    public boolean checkRentReadyToggleIsDisabled() {
+        try {
+            WebElement disabledRentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
+            return !disabledRentReadyToggle.isEnabled();
+        } catch (Exception e) {
+            System.out.println("Rent ready toggle is not disabled");
+            addLog(Status.FAIL,"Rent ready toggle is not disabled");
+            return false;
+        }
+    }
+
+    public boolean checkRentReadyToggleIsEnabled() {
+        try {
+            WebElement enabledRentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
+            return enabledRentReadyToggle.isEnabled();
+        } catch (Exception e) {
+            System.out.println("Rent ready toggle is not disabled");
+            return false;
+        }
     }
 
     public String getRentalLineStatus() {
@@ -115,6 +150,23 @@ public class EquipmentDetailScreen extends BaseScreen {
         clickOn(barcodeUpdateMsgOkBtn, ElementsName.Barcode_Update_Msg_Ok_Btn);
         addLog(Status.INFO, "Clicked  barcode scan Button");
         waitFor(5000);
+    }
+    public void clickEquipmentHistoryIcon() throws Exception{
+        waitFor(1000);
+        WebElement equipmentHistoryIcon = driver.findElement(By.xpath(cust.getProperty("equipmentHistoryIcon")));
+        waitForElement(equipmentHistoryIcon, ElementsName.Equipment_History_Icon);
+        clickOn(equipmentHistoryIcon, ElementsName.Equipment_History_Icon);
+        waitFor(4000);
+    }
+
+    public void checkUpdateRentalLineStatus(String initialRentalLineStatus) throws Exception{
+//        if ((customerConfiguration.updateRentContractLineToggle()).equals("OFF")) {
+//            scrollToLastElement();
+//            softAssertion(getOwnershipStatus(), initialRentalLineStatus, "Rental Line Status is not updated, as expected", "Failed, Rental Line status is updated", softAssert);
+//            System.out.println("Rental line status After Checkout : " + getOwnershipStatus());
+//            scrollGesture("Model");
+//        }
+
     }
 
 }
