@@ -20,6 +20,7 @@ public class CustomerConfiguration extends BaseScreen {
     static String lineOfBusiness;
 
     static String unitNumber;
+    static String linkedIdUnitNumber;
     static String unitNumberSO;
 
     static String barcodeNumber;
@@ -121,6 +122,10 @@ public class CustomerConfiguration extends BaseScreen {
         return unitNumber;
     }
 
+    public String getLinkedIdUnitNumber() {
+        this.linkedIdUnitNumber = reader.getCellData(customerName, "linked_id_unit_number*", 2);
+        return linkedIdUnitNumber;
+    }
     public void setUnitNumber(String unitNumber) {
         reader.setCellData(customerName, "unit_number", 2, unitNumber);
     }

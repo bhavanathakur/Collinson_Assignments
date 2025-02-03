@@ -32,6 +32,7 @@ public class HomeScreen extends BaseScreen {
 
 
     public void clickUnitSearch() throws Exception {
+        waitFor(3000);
         WebElement unitSearchTab = driver.findElement(By.xpath(cust.getProperty("unitSearchTab")));
         waitForElement(unitSearchTab, ElementsName.Unit_Search_Tab);
         clickOn(unitSearchTab, ElementsName.Unit_Search_Tab);

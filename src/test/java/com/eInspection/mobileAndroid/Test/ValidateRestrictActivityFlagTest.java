@@ -75,12 +75,12 @@ public class ValidateRestrictActivityFlagTest extends BaseScreen {
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-        waitFor(8000);
+        waitFor(10000);
 
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
+        searchResultScreen.enterUnitSearchText(customerConfiguration.getLinkedIdUnitNumber());
         waitFor(6000);
-        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getLinkedIdUnitNumber());
         equipmentDetailScreen.clickActionButton();
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
 
@@ -107,13 +107,23 @@ public class ValidateRestrictActivityFlagTest extends BaseScreen {
                 restrictActivityMethods.restrictCheckinActivity();
                 softAssertion(String.valueOf(defaultFormScreen.isRestrictDialogDisplayed()), "true", "Pass", "Failed", softAssert);
                 defaultFormScreen.clickOk();
+                driver.pressKey(new KeyEvent(AndroidKey.BACK));
+                waitFor(3000);
+                driver.pressKey(new KeyEvent(AndroidKey.BACK));
+                waitFor(3000);
 
                 //perform checkout
                 restrictActivityMethods.restrictCheckoutActivity();
+                softAssertion(defaultFormScreen.getRestrictToggleText(),"Select All","Pass","Fail",softAssert);
 
             } else if (customerConfiguration.getRestrictActivityStatus().equals("Checkout")) {
                 //perform checkin
                 restrictActivityMethods.restrictCheckinActivity();
+                softAssertion(defaultFormScreen.getRestrictToggleText(),"Select All","Pass","Fail",softAssert);
+                driver.pressKey(new KeyEvent(AndroidKey.BACK));
+                waitFor(3000);
+                driver.pressKey(new KeyEvent(AndroidKey.BACK));
+                waitFor(3000);
 
                 //perform checkout
                 restrictActivityMethods.restrictCheckoutActivity();
@@ -123,9 +133,14 @@ public class ValidateRestrictActivityFlagTest extends BaseScreen {
             } else if (customerConfiguration.getRestrictActivityStatus().equals("None")) {
                 //perform checkin
                 restrictActivityMethods.restrictCheckinActivity();
-
+                softAssertion(defaultFormScreen.getRestrictToggleText(),"Select All","Pass","Fail",softAssert);
+                driver.pressKey(new KeyEvent(AndroidKey.BACK));
+                waitFor(3000);
+                driver.pressKey(new KeyEvent(AndroidKey.BACK));
+                waitFor(3000);
                 //perform checkout
                 restrictActivityMethods.restrictCheckoutActivity();
+                softAssertion(defaultFormScreen.getRestrictToggleText(),"Select All","Pass","Fail",softAssert);
 
             } else {
                 System.out.println("Invalid value from dropdown");

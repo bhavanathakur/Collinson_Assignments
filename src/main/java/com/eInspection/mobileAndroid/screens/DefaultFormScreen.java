@@ -283,4 +283,9 @@ public class DefaultFormScreen extends BaseScreen {
         clickOn(warningDialog,ElementsName.Warning_Dialog);
         waitFor(2000);
     }
+
+    public String getRestrictToggleText() throws Exception{
+        WebElement restrictToggleText = driver.findElement(By.xpath(cust.getProperty("restrictToggle")));
+        return restrictToggleText.getText();
+    }
 }
