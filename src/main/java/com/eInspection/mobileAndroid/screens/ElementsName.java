@@ -124,6 +124,9 @@ public class ElementsName extends BaseScreen {
     public static String Submit_Form_Button = "Submit Form Button on Default Checkin Form screen";
     public static String Signature_Tab = "Signature_Tab on Default Checkin Form screen.";
     public static String Header_Tab = "Header_Tab on Default Checkin Form screen.";
+    public static String LinkedId_Tab = "Linked Id Tab on Default Checkin Form screen.";
+    public static String LinkedId_Switch_Toggle = "Linked Id Switch toggle on Default Checkin Form screen.";
+    public static String Warning_Dialog = "warningDialog on Default Checkin Form screen.";
     public static String Purpose_Dropdown = "Purpose_Dropdown on Default Checkin Form screen.";
     public static String Yes_Button_Service_Order = "Yes Button of Service order on Default Checkin Form screen";
     public static String Activity_Okay_Button = "Activity Okay button on Default Checkin Form screen";

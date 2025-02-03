@@ -249,5 +249,38 @@ public class DefaultFormScreen extends BaseScreen {
         }
     }
 
+    public void clickLinkedIdHeader() throws Exception{
+        waitFor(10000);
+        scrollToText("Linked ID");
+        waitFor(5000);
+        WebElement linkedIdTab = driver.findElement(By.xpath(cust.getProperty("linkedIdTab")));
+        waitForElement(linkedIdTab, ElementsName.LinkedId_Tab);
+        clickOn(linkedIdTab, ElementsName.LinkedId_Tab);
+        waitFor(3000);
+        addLog(Status.INFO, "Clicked on LinkedId Tab");
 
+    }
+
+    public void clickLinkedIdToggleSwitch() throws Exception{
+        waitFor(2000);
+        WebElement linkedIdSwitch = driver.findElement(By.xpath(cust.getProperty("linkedIdSwitch")));
+        waitForElement(linkedIdSwitch, ElementsName.LinkedId_Switch_Toggle);
+        clickOn(linkedIdSwitch, ElementsName.LinkedId_Switch_Toggle);
+        waitFor(3000);
+        addLog(Status.INFO, "Clicked on LinkedId Switch");
+    }
+
+    public Boolean isRestrictDialogDisplayed() throws Exception{
+        WebElement warningDialog = driver.findElement(By.id(cust.getProperty("warningDialog")));
+        waitFor(3000);
+        return warningDialog.isDisplayed();
+    }
+
+
+    public void clickOk() throws Exception{
+        WebElement warningDialog = driver.findElement(By.id(cust.getProperty("okWarningDialog")));
+        waitForElement(warningDialog,ElementsName.Warning_Dialog);
+        clickOn(warningDialog,ElementsName.Warning_Dialog);
+        waitFor(2000);
+    }
 }

@@ -38,6 +38,7 @@ public class CustomerConfiguration extends BaseScreen {
     static String defaultInspectionForm;
 
     static String meterUpdateToggle;
+    static String restrictActivityStatus;
     static String rentalUnitNumber;
     static String rentalUnitNumberPurposeValue;
     static String rentalUnitNumberUpdateContractStatus;
@@ -245,5 +246,9 @@ public class CustomerConfiguration extends BaseScreen {
         return meterUpdateToggle;
     }
 
+    public String getRestrictActivityStatus() {
+        this.restrictActivityStatus = reader.getCellData(customerName, "restrict_activity*", 2);
+        return restrictActivityStatus;
+    }
 
 }
