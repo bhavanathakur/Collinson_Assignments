@@ -40,6 +40,7 @@ public class CustomerConfiguration extends BaseScreen {
     static String meterUpdateToggle;
     static String rentalUnitNumber;
     static String rentalUnitNumberPurposeValue;
+    static String rentalUnitNumberUpdateContractStatus;
     static String serviceOrder;
     static String barcode_edited;
     static String manufacturerName;
@@ -182,6 +183,11 @@ public class CustomerConfiguration extends BaseScreen {
     public String getRentalUnitNumberPurposeValue() {
         this.rentalUnitNumberPurposeValue = reader.getCellData(customerName, "rental_unit_number_purpose_value*", 2);
         return rentalUnitNumberPurposeValue;
+    }
+
+    public String getRentalUnitNumberUpdateContractStatus() {
+        this.rentalUnitNumberUpdateContractStatus = reader.getCellData(customerName, "rental_unit_number_update_contract_status*", 2);
+        return rentalUnitNumberUpdateContractStatus;
     }
 
 

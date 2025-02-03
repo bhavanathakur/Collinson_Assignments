@@ -77,9 +77,9 @@ public class ValidateUpdateRentalContractLineStatusTest extends BaseScreen {
         waitFor(8000);
 
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumberPurposeValue());
+        searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumberUpdateContractStatus());
         waitFor(6000);
-        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumberPurposeValue());
+        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumberUpdateContractStatus());
 
 
         scrollToLastElement();

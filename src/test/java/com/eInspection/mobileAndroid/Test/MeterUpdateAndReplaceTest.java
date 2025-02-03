@@ -75,7 +75,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         inspectionSelectFormScreen = new InspectionSelectFormScreen();
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC14:-Validate Meter update test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC14:-Validate Meter Flag, update and replace meter value test")
     public void verifyMeterUpdateTest() throws Exception {
         addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
         customerConfiguration.setSerialNumber();
