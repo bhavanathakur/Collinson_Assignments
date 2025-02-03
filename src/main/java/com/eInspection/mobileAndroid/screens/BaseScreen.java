@@ -110,6 +110,7 @@ public class BaseScreen {
             System.out.println("Driver got initialized successfully");
         }
 
+
     }
 
     public void longPressAction(WebElement element) {
@@ -242,8 +243,12 @@ public class BaseScreen {
     public void waitForElement(WebElement element, String elementName) {
         try {
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(Constants.EXPLICIT_WAIT));
-            wait.until(ExpectedConditions.refreshed(ExpectedConditions.visibilityOf(element)));
-            wait.until(ExpectedConditions.elementToBeClickable(element));
+//            wait.until(ExpectedConditions.refreshed(ExpectedConditions.visibilityOf(element)));
+//            wait.until(ExpectedConditions.elementToBeClickable(element));
+
+            wait.pollingEvery(Duration.ofSeconds(1000));
+            wait.until(ExpectedConditions.and(ExpectedConditions.visibilityOf(element), ExpectedConditions.elementToBeClickable(element)));
+
         } catch (Exception e) {
             failureMessage = elementName + Constants.ErrorMessage;
             addLog(Status.FAIL, failureMessage);
