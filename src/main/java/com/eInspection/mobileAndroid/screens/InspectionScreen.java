@@ -204,9 +204,26 @@ public class InspectionScreen extends BaseScreen {
         waitFor(3000);
     }
 
-    public void checkMeterReadingIsDisplayed() throws Exception{
-        scrollGesture("Meter Reading");
-        waitFor(3000);
+    public Boolean checkMeterReadingIsDisplayed() throws Exception {
+        int maxScrollAttempts = 2;
+        int attempt = 0;
+
+        while (attempt < maxScrollAttempts) {
+            try {
+                WebElement meterReadingOption = driver.findElement(By.xpath(cust.getProperty("meterReadingOption")));
+                if (meterReadingOption.isDisplayed()) {
+                    return true;
+                }
+            } catch (NoSuchElementException e) {
+                addLog(Status.INFO, "Meter reading is not displayed, scrolling...");
+            }
+
+            scrollToLastElement();
+            waitFor(2000);
+            attempt++;
+        }
+        addLog(Status.INFO, "Meter reading is not displayed after scrolling");
+        return false;
     }
 
     public void enterCurrentMeterReading(String meterReading) throws Exception {

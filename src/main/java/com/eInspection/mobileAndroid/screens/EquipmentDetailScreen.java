@@ -5,11 +5,16 @@ import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
+import org.testng.asserts.SoftAssert;
 
 public class EquipmentDetailScreen extends BaseScreen {
+    CustomerConfiguration customerConfiguration;
+    SoftAssert softAssert;
 
     public EquipmentDetailScreen() {
         PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        customerConfiguration = new CustomerConfiguration();
+        softAssert = new SoftAssert();
     }
 
 
@@ -132,5 +137,14 @@ public class EquipmentDetailScreen extends BaseScreen {
         waitFor(4000);
     }
 
+    public void checkUpdateRentalLineStatus(String initialRentalLineStatus) throws Exception{
+//        if ((customerConfiguration.updateRentContractLineToggle()).equals("OFF")) {
+//            scrollToLastElement();
+//            softAssertion(getOwnershipStatus(), initialRentalLineStatus, "Rental Line Status is not updated, as expected", "Failed, Rental Line status is updated", softAssert);
+//            System.out.println("Rental line status After Checkout : " + getOwnershipStatus());
+//            scrollGesture("Model");
+//        }
+
+    }
 
 }

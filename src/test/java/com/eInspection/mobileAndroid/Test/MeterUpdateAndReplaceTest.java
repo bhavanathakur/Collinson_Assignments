@@ -118,7 +118,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
 
             } else if (customerConfiguration.meterUpdateToggle().equals("OFF")) {
                 addLog(Status.PASS, "Meter Update is OFF");
-                inspectionScreen.checkMeterReadingIsDisplayed();
+                softAssertion(String.valueOf(!inspectionScreen.checkMeterReadingIsDisplayed()), "true", "Passed, Meter reading is not displayed", "Failed, Meter reading is displayed", softAssert);
             } else {
                 addLog(Status.INFO, "No flag is provided from sheet");
             }
@@ -152,37 +152,37 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
             inspectionSelectFormScreen.clickInspectionDefaultForm();
             inspectionSelectFormScreen.clickStartNewDialog();
             waitFor(2000);
-            inspectionScreen.clickMeterReadingOption();
-            waitFor(2000);
-            System.out.println("last meter value: " + inspectionScreen.getLastMeterReadingValue());
-            inspectionScreen.clickYesForMeterReadingOption(inspectionScreen.getLastMeterReadingValue());
-            String meterReading = inspectionScreen.getLastMeterReading();
-            inspectionScreen.enterLastMeterReading(meterReading, inspectionScreen.getLastMeterReadingValue());
-            waitFor(5000);
-            System.out.println("meter sequence is:  " + inspectionScreen.getMeterSequence());
-            int meterSequence = inspectionScreen.getMeterSequence();
-            inspectionScreen.clickSubmitButton();
-            waitFor(10000);
-            defaultFormScreen.clickSignatureOkButton();
-            waitFor(5000);
-            defaultFormScreen.performActivitySignature();
-            waitFor(30000);
-            assertion(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update");
-
-            inspectionScreen.clickOkButtonForNoActivity();
-            waitFor(10000);
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
-            waitFor(5000);
-
-            equipmentDetailScreen.clickActionButton();
-            actionScreen.clickInspectionTab();
-            waitFor(2000);
-            inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
-            waitFor(2000);
-            inspectionSelectFormScreen.clickInspectionDefaultForm();
-            inspectionScreen.clickStartNewOption();
-            waitFor(6000);
             if (customerConfiguration.meterUpdateToggle().equals("ON")) {
+                inspectionScreen.clickMeterReadingOption();
+                waitFor(2000);
+                System.out.println("last meter value: " + inspectionScreen.getLastMeterReadingValue());
+                inspectionScreen.clickYesForMeterReadingOption(inspectionScreen.getLastMeterReadingValue());
+                String meterReading = inspectionScreen.getLastMeterReading();
+                inspectionScreen.enterLastMeterReading(meterReading, inspectionScreen.getLastMeterReadingValue());
+                waitFor(5000);
+                System.out.println("meter sequence is:  " + inspectionScreen.getMeterSequence());
+                int meterSequence = inspectionScreen.getMeterSequence();
+                inspectionScreen.clickSubmitButton();
+                waitFor(10000);
+                defaultFormScreen.clickSignatureOkButton();
+                waitFor(5000);
+                defaultFormScreen.performActivitySignature();
+                waitFor(30000);
+                assertion(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update");
+
+                inspectionScreen.clickOkButtonForNoActivity();
+                waitFor(10000);
+                driver.pressKey(new KeyEvent(AndroidKey.BACK));
+                waitFor(5000);
+
+                equipmentDetailScreen.clickActionButton();
+                actionScreen.clickInspectionTab();
+                waitFor(2000);
+                inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
+                waitFor(2000);
+                inspectionSelectFormScreen.clickInspectionDefaultForm();
+                inspectionScreen.clickStartNewOption();
+                waitFor(6000);
                 inspectionScreen.clickMeterReadingOption();
                 waitFor(5000);
                 inspectionScreen.scrollToMeterReading();
@@ -192,7 +192,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
                         meterUpdateAndReplaceTestLogs.METER_REPLACE_SUCCESSFUL, meterUpdateAndReplaceTestLogs.METER_REPLACE_FAILED);
             } else if (customerConfiguration.meterUpdateToggle().equals("OFF")) {
                 addLog(Status.PASS, "Meter Update is OFF");
-                inspectionScreen.checkMeterReadingIsDisplayed();
+                softAssertion(String.valueOf(!inspectionScreen.checkMeterReadingIsDisplayed()), "true", "Passed, Meter reading is not displayed", "Failed, Meter reading is displayed", softAssert);
             } else {
                 addLog(Status.INFO, "No flag is provided from sheet");
             }
