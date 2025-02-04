@@ -6,7 +6,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 
-public class AttachMediaScreen extends BaseScreen{
+public class AttachMediaScreen extends BaseScreen {
     public AttachMediaScreen() {
         PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
     }
@@ -16,39 +16,39 @@ public class AttachMediaScreen extends BaseScreen{
         WebElement galleryIcon = driver.findElement(By.id(cust.getProperty("galleryIcon")));
         waitForElement(galleryIcon, ElementsName.Gallery_Icon);
         clickOn(galleryIcon, ElementsName.Gallery_Icon);
-        addLog(Status.INFO,"Clicked on Gallery icon");
+        addLog(Status.INFO, "Clicked on Gallery icon");
         waitFor(3000);
     }
 
-    public void clickImageTab() throws Exception{
+    public void clickImageTab() throws Exception {
         WebElement imageTab = driver.findElement(By.xpath(cust.getProperty("imageTab")));
-        waitForElement(imageTab,ElementsName.Image_Tab);
-        clickOn(imageTab,ElementsName.Image_Tab);
-        addLog(Status.INFO,"Clicked on Image icon");
+        waitForElement(imageTab, ElementsName.Image_Tab);
+        clickOn(imageTab, ElementsName.Image_Tab);
+        addLog(Status.INFO, "Clicked on Image icon");
         waitFor(2000);
     }
 
-    public void clickVideoTab() throws Exception{
+    public void clickVideoTab() throws Exception {
         WebElement videoTab = driver.findElement(By.xpath(cust.getProperty("videoTab")));
-        waitForElement(videoTab,ElementsName.Video_Tab);
-        clickOn(videoTab,ElementsName.Video_Tab);
-        addLog(Status.INFO,"Clicked on Video icon");
+        waitForElement(videoTab, ElementsName.Video_Tab);
+        clickOn(videoTab, ElementsName.Video_Tab);
+        addLog(Status.INFO, "Clicked on Video icon");
         waitFor(2000);
     }
 
     public void selectFile() throws Exception {
         WebElement videoFile = driver.findElement(By.id(cust.getProperty("selectFile")));
-        waitForElement(videoFile,ElementsName.Selected_File);
-        clickOn(videoFile,ElementsName.Selected_File);
+        waitForElement(videoFile, ElementsName.Selected_File);
+        clickOn(videoFile, ElementsName.Selected_File);
         waitFor(2000);
-        addLog(Status.INFO,"Selected file from gallery");
+        addLog(Status.INFO, "Selected file from gallery");
     }
 
-    public void clickDoneButton() throws Exception{
+    public void clickDoneButton() throws Exception {
         WebElement doneButton = driver.findElement(By.id(cust.getProperty("doneButton")));
-        waitForElement(doneButton,ElementsName.Done_Button);
-        clickOn(doneButton,ElementsName.Done_Button);
+        waitForElement(doneButton, ElementsName.Done_Button);
+        clickOn(doneButton, ElementsName.Done_Button);
         waitFor(4000);
-        addLog(Status.INFO,"Clicked on Done button");
+        addLog(Status.INFO, "Clicked on Done button");
     }
 }

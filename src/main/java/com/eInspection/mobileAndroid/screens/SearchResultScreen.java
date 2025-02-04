@@ -48,8 +48,10 @@ public class SearchResultScreen extends BaseScreen {
     }
 
     public void clickSearchedUnitNumber(String searchedUnit) throws Exception {
+        waitFor(2000);
         String xpathTemplate = cust.getProperty("searchedUnitNumber");
         WebElement searchedUnitNumber = driver.findElement(By.xpath(String.format(xpathTemplate, searchedUnit)));
+        waitFor(2000);
         waitForElement(searchedUnitNumber, ElementsName.Searched_Unit_Number);
         clickOn(searchedUnitNumber, ElementsName.Searched_Unit_Number);
         waitFor(4000);

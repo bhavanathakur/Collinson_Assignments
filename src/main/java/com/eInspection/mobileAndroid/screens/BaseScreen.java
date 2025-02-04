@@ -48,6 +48,7 @@ public class BaseScreen {
 
     public static String failureMessage;
     static ExcelReader reader;
+    static WebDriverWait wait;
 
 
     public BaseScreen() {
@@ -100,6 +101,8 @@ public class BaseScreen {
 
         try {
             driver = new AndroidDriver(new URL(" http://127.0.0.1:4723/"), options);
+//            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Constants.IMPLICIT_WAIT));
+//            wait = new WebDriverWait(driver, Duration.ofSeconds(Constants.EXPLICIT_WAIT));
         } catch (MalformedURLException e) {
             e.printStackTrace(); // Or handle the exception in a meaningful way
         }
@@ -242,11 +245,12 @@ public class BaseScreen {
 
     public void waitForElement(WebElement element, String elementName) {
         try {
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(Constants.EXPLICIT_WAIT));
+            wait = new WebDriverWait(driver, Duration.ofSeconds(Constants.EXPLICIT_WAIT));
 //            wait.until(ExpectedConditions.refreshed(ExpectedConditions.visibilityOf(element)));
 //            wait.until(ExpectedConditions.elementToBeClickable(element));
 
-            wait.pollingEvery(Duration.ofSeconds(1000));
+
+//            wait.until(ExpectedConditions.elementToBeClickable(element));
             wait.until(ExpectedConditions.and(ExpectedConditions.visibilityOf(element), ExpectedConditions.elementToBeClickable(element)));
 
         } catch (Exception e) {
