@@ -38,6 +38,7 @@ public class CustomerConfiguration extends BaseScreen {
     static String defaultInspectionForm;
 
     static String meterUpdateToggle;
+    static String meterUpdateWoSOToggle;
     static String rentalUnitNumber;
     static String rentalUnitNumberPurposeValue;
     static String rentalUnitNumberUpdateContractStatus;
@@ -240,10 +241,15 @@ public class CustomerConfiguration extends BaseScreen {
         this.manufacturerName = reader.getCellData(customerName, "manufacturer_name*", 2);
         return manufacturerName;
     }
+
     public String meterUpdateToggle() {
         this.meterUpdateToggle = reader.getCellData(customerName, "meter_update_toggle*", 2);
         return meterUpdateToggle;
     }
 
+    public String meterUpdateWithoutSOToggle() {
+        this.meterUpdateWoSOToggle = reader.getCellData(customerName, "meter_update_without_SO*", 2);
+        return meterUpdateWoSOToggle;
+    }
 
 }
