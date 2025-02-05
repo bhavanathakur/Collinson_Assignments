@@ -125,6 +125,12 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
 
                 //Click toggle and verify ON
             }
+        } else if ((customerConfiguration.rentReadyToggle()).equals("OFF")) {
+            //rent ready toggle is not displayed
+            addLog(Status.PASS, "Rent ready toggle is OFF");
+            softAssertion(String.valueOf(!equipmentDetailScreen.isRentReadyToggleDisplayed()),"true","Rent Ready toggle is not displayed","Rent Ready toggle is displayed, Failed",softAssert);
+        }else{
+            addLog(Status.INFO,"Invalid option selected from sheet");
         }
 
         equipmentDetailScreen.clickActionButton();
@@ -162,13 +168,19 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
             waitFor(8000);
 
             if ((customerConfiguration.rentReadyToggle()).equals("ON")) {
-
                 if (equipmentDetailScreen.checkRentReadyToggleIsDisabled()) {
                     System.out.println("Rent ready toggle is disabled");
                     softAssertion(String.valueOf(equipmentDetailScreen.checkRentReadyToggleIsDisabled()), "true", "Rent ready toggle is disabled, as expected", "Failed Toggle is not Disabled, after Checkout", softAssert);
                     addLog(Status.PASS, "Rent ready toggle is disabled");
                 }
+            } else if ((customerConfiguration.rentReadyToggle()).equals("OFF")) {
+                //rent ready toggle is not displayed
+                addLog(Status.PASS, "Rent ready toggle is OFF");
+                softAssertion(String.valueOf(!equipmentDetailScreen.isRentReadyToggleDisplayed()),"true","Rent Ready toggle is not displayed","Rent Ready toggle is displayed, Failed",softAssert);
+            }else{
+                addLog(Status.INFO,"Invalid option selected from sheet");
             }
+
         }
         softAssert.assertAll();
 

@@ -4,6 +4,7 @@ package com.eInspection.mobileAndroid.screens;
 import com.aventstack.extentreports.Status;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 
@@ -57,6 +58,30 @@ public class SearchResultScreen extends BaseScreen {
         waitFor(6000);
     }
 
+    public boolean isSearchedUnitNumberDisplayed(String searchedUnit) throws Exception{
+
+        int maxScrollAttempts = 1;
+        int attempt = 0;
+
+        while (attempt < maxScrollAttempts) {
+            try {
+                String xpathTemplate = cust.getProperty("searchedUnitNumber");
+                WebElement searchedUnitNumber = driver.findElement(By.xpath(String.format(xpathTemplate, searchedUnit)));
+                waitForElement(searchedUnitNumber, ElementsName.Searched_Unit_Number);
+                if (searchedUnitNumber.isDisplayed()) {
+                    return true;
+                }
+            } catch (NoSuchElementException e) {
+                addLog(Status.INFO, "Searched Unit is not displayed");
+            }
+
+            waitFor(2000);
+            attempt++;
+        }
+        addLog(Status.INFO, "Searched Unit is not displayed");
+        return false;
+    }
+
 
     public String getBarcodeNumber(String barcode) {
         String xpathTemplate = cust.getProperty("barcodeNumber");
@@ -108,6 +133,11 @@ public class SearchResultScreen extends BaseScreen {
     public void selectFirstManufacturerEntry() {
         WebElement firstEntry = driver.findElement(By.id(cust.getProperty("manufacturerFirstEntry")));
         firstEntry.click();
+    }
+
+    public String isExpiredStatusDisplayed() throws Exception{
+        WebElement expiredStatus = driver.findElement(By.xpath(cust.getProperty("expiredStatus")));
+        return expiredStatus.getText();
     }
 
 }

@@ -84,6 +84,8 @@ public class ElementsName extends BaseScreen {
     public static String Download_Offline_Button = "Download Offline button on Equipment Detail Screen";
     public static String Equipment_History_Icon = "Equipment History Icon on Equipment Details Screen";
 
+    public static String Rental_Contract = "Rental Contract on Equipment Details Screen";
+    public static String Rental_Line_Status = "Rental Line Status on Equipment Details Screen";
 
     public static String SuccessMessage_Download_Offline = "Success message on Download offline popup";
 
@@ -127,6 +129,9 @@ public class ElementsName extends BaseScreen {
     public static String Submit_Form_Button = "Submit Form Button on Default Checkin Form screen";
     public static String Signature_Tab = "Signature_Tab on Default Checkin Form screen.";
     public static String Header_Tab = "Header_Tab on Default Checkin Form screen.";
+    public static String LinkedId_Tab = "Linked Id Tab on Default Checkin Form screen.";
+    public static String LinkedId_Switch_Toggle = "Linked Id Switch toggle on Default Checkin Form screen.";
+    public static String Warning_Dialog = "warningDialog on Default Checkin Form screen.";
     public static String Purpose_Dropdown = "Purpose_Dropdown on Default Checkin Form screen.";
     public static String Yes_Button_Service_Order = "Yes Button of Service order on Default Checkin Form screen";
     public static String Activity_Okay_Button = "Activity Okay button on Default Checkin Form screen";

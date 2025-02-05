@@ -43,6 +43,7 @@ public class BaseScreen {
     public static String deviceName;
     public static String customerName;
     public static String environment;
+    public static Boolean invokeByClient = false;
 
     public static String failureMessage;
     static ExcelReader reader;
@@ -59,13 +60,13 @@ public class BaseScreen {
 
             FileInputStream cu = new FileInputStream(Constants.Customer_Path);
             cust.load(cu);
-
-            customerName = "Proxima";
-//            deviceName = "Test Device";
-            deviceName = "estAndroid";
-//            customerName = System.getProperty("customer", prop.getProperty("customer"));
-//            deviceName = System.getProperty("device", prop.getProperty("device"));
-
+            if (invokeByClient) {
+                customerName = System.getProperty("customer", prop.getProperty("customer"));
+                deviceName = System.getProperty("device", prop.getProperty("device"));
+            } else {
+                customerName = "Proxima";
+                deviceName = "estAndroid";
+            }
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         } catch (IOException e) {
@@ -87,7 +88,7 @@ public class BaseScreen {
         UiAutomator2Options options = new UiAutomator2Options();
         options.setDeviceName(deviceName);
 
-        options.setApp(Constants.Apk_Path);
+        options.setApp(Constants.getApkPath());
         options.setCapability("autoGrantPermissions", "true");
         options.setCapability("ignoreHiddenApiPolicyError", true);
         options.setCapability("–session-override", true);
@@ -175,7 +176,9 @@ public class BaseScreen {
 
         } catch (Exception e) {
 //            addLog(Status.FAIL, Constants.ErrorMessage);
-            throw e;}}
+            throw e;
+        }
+    }
 
     public void scrollToTextPartialMatch(String partialText) {
         try {
@@ -253,11 +256,9 @@ public class BaseScreen {
             driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text(\"" + text + "\"));"));
 
             waitFor(2000);
-        }
-        catch (NoSuchElementException e) {
+        } catch (NoSuchElementException e) {
             addLog(Status.INFO, "Element is not displayed on screen");
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             throw e;
         }
     }
@@ -490,16 +491,16 @@ public class BaseScreen {
 
     public void softAssertion(String actual, String expected, String passMessage, String failMessage, SoftAssert softAssert) {
         if (actual.equals(expected)) {
-        addLog(Status.PASS, passMessage);
+            addLog(Status.PASS, passMessage);
         } else {
 //        addLog(Status.FAIL, failMessage);
             softAssert.fail("Test failed because actual value [" + actual + "] does not match expected value [" + expected + "]");
-            addLog(Status.FAIL,"Test failed because actual value [" + actual + "] does not match expected value [" + expected + "],"+failMessage+"");
+            addLog(Status.FAIL, "Test failed because actual value [" + actual + "] does not match expected value [" + expected + "]," + failMessage + "");
         }
     }
 
 
-    }
+}
 
 
 

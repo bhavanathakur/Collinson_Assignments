@@ -20,6 +20,7 @@ public class CustomerConfiguration extends BaseScreen {
     static String lineOfBusiness;
 
     static String unitNumber;
+    static String linkedIdUnitNumber;
     static String unitNumberSO;
 
     static String barcodeNumber;
@@ -38,16 +39,21 @@ public class CustomerConfiguration extends BaseScreen {
     static String defaultInspectionForm;
 
     static String meterUpdateToggle;
+    static String restrictActivityStatus;
+    static String showExpiredUnitStatus;
     static String rentalUnitNumber;
     static String rentalUnitNumberPurposeValue;
     static String rentalUnitNumberUpdateContractStatus;
+    static String rentalUnitNumberShowRentalUnit;
+    static String showRentalDetailsStatus;
+    static String expiredUnitNumber;
     static String serviceOrder;
     static String barcode_edited;
     static String manufacturerName;
 
 
     public CustomerConfiguration() {
-        reader = new ExcelReader(Constants.CustomerDetailsFile);
+        reader = new ExcelReader(Constants.getCustomerDetailsFile());
         System.out.println("File read");
 
     }
@@ -120,6 +126,14 @@ public class CustomerConfiguration extends BaseScreen {
         return unitNumber;
     }
 
+    public String getExpiredUnitNumber() {
+        this.expiredUnitNumber = reader.getCellData(customerName, "expired_unit_number*", 2);
+        return expiredUnitNumber;
+    }
+    public String getLinkedIdUnitNumber() {
+        this.linkedIdUnitNumber = reader.getCellData(customerName, "linked_id_unit_number*", 2);
+        return linkedIdUnitNumber;
+    }
     public void setUnitNumber(String unitNumber) {
         reader.setCellData(customerName, "unit_number", 2, unitNumber);
     }
@@ -190,6 +204,16 @@ public class CustomerConfiguration extends BaseScreen {
         return rentalUnitNumberUpdateContractStatus;
     }
 
+    public String getRentalUnitNumberShowRentalUnit() {
+        this.rentalUnitNumberShowRentalUnit = reader.getCellData(customerName, "rental_unit_number_show_rental_unit*", 2);
+        return rentalUnitNumberShowRentalUnit;
+    }
+
+    public String getShowRentalUnitDetailsStatus() {
+        this.showRentalDetailsStatus = reader.getCellData(customerName, "show_rental_details_status*", 2);
+        return showRentalDetailsStatus;
+    }
+
 
     public String getCurrentMeterReadingValue() {
         this.currentMeterReadingValue = reader.getCellData(customerName, "current_meter_reading_value*", 2);
@@ -245,5 +269,13 @@ public class CustomerConfiguration extends BaseScreen {
         return meterUpdateToggle;
     }
 
+    public String getRestrictActivityStatus() {
+        this.restrictActivityStatus = reader.getCellData(customerName, "restrict_activity*", 2);
+        return restrictActivityStatus;
+    }
 
+    public String getExpiredUnitStatus() {
+        this.showExpiredUnitStatus = reader.getCellData(customerName, "show_expired_unit_status*", 2);
+        return showExpiredUnitStatus;
+    }
 }
