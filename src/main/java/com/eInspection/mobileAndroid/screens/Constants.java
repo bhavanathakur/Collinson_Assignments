@@ -58,7 +58,7 @@ public class Constants extends BaseScreen {
            return "nmasekar@e-emphasys.com,akshay@mobiuso.com,agangan@vitaledge.com,spathare@e-emphasys.com,rani@mobiuso.com,sagar@mobiuso.com,lsabat@e-emphasys.com,rjoseph@e-emphasys.com,admello@e-emphasys.com";
        }
        else{
-           return "rani@mobiuso.com";
+           return "";
        }
    }
 
