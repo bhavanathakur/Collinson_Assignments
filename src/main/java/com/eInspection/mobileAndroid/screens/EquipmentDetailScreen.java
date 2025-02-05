@@ -3,6 +3,7 @@ package com.eInspection.mobileAndroid.screens;
 import com.aventstack.extentreports.Status;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 import org.testng.asserts.SoftAssert;
@@ -44,15 +45,29 @@ public class EquipmentDetailScreen extends BaseScreen {
 
     }
 
-    public boolean checkRentReadyToggle() {
-        try {
-            WebElement rentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
-            return rentReadyToggle.isDisplayed();
-        } catch (Exception e) {
-            System.out.println("Rent ready toggle is not present");
-            return false;
+    public boolean isRentReadyToggleDisplayed() throws Exception{
+
+        int maxScrollAttempts = 2;
+        int attempt = 0;
+
+        while (attempt < maxScrollAttempts) {
+            try {
+                WebElement rentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
+                if (rentReadyToggle.isDisplayed()) {
+                    return true;
+                }
+            } catch (NoSuchElementException e) {
+                addLog(Status.INFO, "Rent ready Toggle is not displayed, scrolling...");
+            }
+
+            scrollToLastElement();
+            waitFor(2000);
+            attempt++;
         }
+        addLog(Status.INFO, "Rent ready Toggle is not displayed after scrolling");
+        return false;
     }
+
     public boolean checkRentReadyToggleIsDisabled() {
         try {
             WebElement disabledRentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
@@ -168,5 +183,53 @@ public class EquipmentDetailScreen extends BaseScreen {
 //        }
 
     }
+
+    public Boolean isRentalContractDisplayed() throws Exception{
+        int maxScrollAttempts = 2;
+        int attempt = 0;
+
+        while (attempt < maxScrollAttempts) {
+        try {
+            WebElement rentalContract = driver.findElement(By.xpath(cust.getProperty("rentalContract")));
+            waitForElement(rentalContract, ElementsName.Rental_Contract);
+            if(rentalContract.isDisplayed()){
+                return true;
+            }
+        }catch (NoSuchElementException e) {
+            addLog(Status.INFO, "Rental Contract is not displayed, scrolling...");
+        } scrollToLastElement();
+            waitFor(2000);
+            attempt++;
+        }
+        addLog(Status.INFO, "Rental Contract is not displayed after scrolling");
+        return false;
+    }
+
+
+    public Boolean isRentalLineStatusDisplayed() throws Exception{
+
+        int maxScrollAttempts = 2;
+        int attempt = 0;
+
+        while (attempt < maxScrollAttempts) {
+            try {
+                WebElement rentalLineStatusDisplayed = driver.findElement(By.xpath(cust.getProperty("rentalLineStatus")));
+                waitForElement(rentalLineStatusDisplayed,ElementsName.Rental_Line_Status);
+                if(rentalLineStatusDisplayed.isDisplayed()){
+                    return true;
+                }
+            }catch (NoSuchElementException e) {
+                addLog(Status.INFO, "Rental Line Status is not displayed, scrolling...");
+            } scrollToLastElement();
+            waitFor(2000);
+            attempt++;
+        }
+        addLog(Status.INFO, "Rental Line Status is not displayed after scrolling");
+        return false;
+
+    }
+
+
+
 
 }

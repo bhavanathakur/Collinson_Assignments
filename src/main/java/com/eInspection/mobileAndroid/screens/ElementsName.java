@@ -81,6 +81,8 @@ public class ElementsName extends BaseScreen {
     public static String Download_Offline_Button = "Download Offline button on Equipment Detail Screen";
     public static String Equipment_History_Icon = "Equipment History Icon on Equipment Details Screen";
 
+    public static String Rental_Contract = "Rental Contract on Equipment Details Screen";
+    public static String Rental_Line_Status = "Rental Line Status on Equipment Details Screen";
 
     public static String SuccessMessage_Download_Offline = "Success message on Download offline popup";
 

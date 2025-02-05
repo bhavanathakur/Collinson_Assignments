@@ -241,7 +241,9 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
         Calendar calendar = Calendar.getInstance();
         calendar.setTimeInMillis(millis);
         return calendar.getTime();
-    }    private static ExtentReports extent = init();
+    }
+
+    private static ExtentReports extent = init();
 
     public void onTestFailedButWithinSuccessPercentage(ITestResult result) {
 
@@ -253,18 +255,22 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
         TakesScreenshot ts = (TakesScreenshot) driver;
         File source = ts.getScreenshotAs(OutputType.FILE);
 
-        String destination = System.getProperty("user.dir") + File.separator + "Screenshots" + File.separator + dateName + ".png";
-        File finalDestination = new File(destination);
-        FileUtils.copyFile(source, finalDestination);
-        return destination;
 
-//        String screenshotfileName = "E:" + File.separator + "EETRoot" + File.separator + "Automation" + File.separator + "Project" + File.separator + "MobiusoReport" + File.separator + "Images" + File.separator + dateName + ".jpeg";;
-//        System.out.println(screenshotfileName);
-//        File finalDestination = new File(screenshotfileName);
-//        FileUtils.copyFile(source, finalDestination);
-//        String destination = "https://automation2.e-emphasys.com:8081/" + "MobiusoReport/" + "Images/" + dateName + ".jpeg";
-//        System.out.println(destination);
-//        return destination;
+        if (invokeByClient) {
+            String screenshotfileName = "E:" + File.separator + "EETRoot" + File.separator + "Automation" + File.separator + "Project" + File.separator + "MobiusoReport" + File.separator + "Images" + File.separator + dateName + ".jpeg";
+            System.out.println(screenshotfileName);
+            File finalDestination = new File(screenshotfileName);
+            FileUtils.copyFile(source, finalDestination);
+            String destination = "https://automation2.e-emphasys.com:8081/" + "MobiusoReport/" + "Images/" + dateName + ".jpeg";
+            System.out.println(destination);
+            return destination;
+        } else {
+            String destination = System.getProperty("user.dir") + File.separator + "Screenshots" + File.separator + dateName + ".png";
+            File finalDestination = new File(destination);
+            FileUtils.copyFile(source, finalDestination);
+            return destination;
+        }
+
     }
 
     public String generateFailedTestsTable() {
@@ -323,41 +329,40 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
 
         Properties props = new Properties();
 
-        props.put("mail.smtp.auth", true);
-        props.put("mail.smtp.ssl.enable", true);
-        props.put("mail.smtp.port", "465");
-        props.put("mail.smtp.host", "smtp.gmail.com");
 
-//        props.put("mail.smtp.auth", "true");
-//        props.put("mail.smtp.starttls.enable", "true");
-//        props.put("mail.smtp.host", "outlook.office365.com");
-//        props.put("mail.smtp.port", "25");
-//        props.put("java.net.preferIPv4Stack", "true");
-//        props.put("mail.smtp.starttls.required", "true");
-//        props.put("mail.smtp.ssl.protocols", "TLSv1.2");
+        if (invokeByClient) {
+            props.put("mail.smtp.auth", "true");
+            props.put("mail.smtp.starttls.enable", "true");
+            props.put("mail.smtp.host", "outlook.office365.com");
+            props.put("mail.smtp.port", "25");
+            props.put("java.net.preferIPv4Stack", "true");
+            props.put("mail.smtp.starttls.required", "true");
+            props.put("mail.smtp.ssl.protocols", "TLSv1.2");
+        } else {
+            props.put("mail.smtp.auth", true);
+            props.put("mail.smtp.ssl.enable", true);
+            props.put("mail.smtp.port", "465");
+            props.put("mail.smtp.host", "smtp.gmail.com");
+        }
 
 
         Session session = Session.getInstance(props, new Authenticator() {
             @Override
             protected PasswordAuthentication getPasswordAuthentication() {
-                return new PasswordAuthentication(Constants.Email_USERNAME, Constants.Email_PASSWORD);
+                return new PasswordAuthentication(Constants.getEmailUsername(), Constants.getEmailPassword());
             }
         });
 
         try {
             Message message = new MimeMessage(session);
-            message.setFrom(new InternetAddress(Constants.Email_USERNAME));
+            message.setFrom(new InternetAddress(Constants.getEmailUsername()));
 
             Date dNow = new Date();
             SimpleDateFormat ftFile = new SimpleDateFormat("yyyy-MM-dd_hh.mm.ss");
 
             message.setRecipients(Message.RecipientType.TO,
-//                                  InternetAddress.parse("nmasekar@e-emphasys.com,akshay@mobiuso.com,agangan@vitaledge.com,spathare@e-emphasys.com,rani@mobiuso.com,sagar@mobiuso.com,lsabat@e-emphasys.com,rjoseph@e-emphasys.com,admello@e-emphasys.com"));
+                    InternetAddress.parse(Constants.getRecepientList()));
 
-
-                    InternetAddress.parse("rani@mobiuso.com"));
-
-            //,sagar@mobiuso.com,bhavana.thakur@mobiuso.com,akshay@mobiuso.com
 
             String subject = "";
             if (fail_tests > 0) {
@@ -491,8 +496,6 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
             e.printStackTrace();
         }
     }
-
-
 
 
 }
