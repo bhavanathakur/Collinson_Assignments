@@ -17,7 +17,7 @@ public class SettingsStartScreen extends BaseScreen {
 
     public void clickSettingsBtn() throws Exception {
         WebElement settingsBtn = driver.findElement(By.id("com.eemphasys.einspectionplus:id/btnYes"));
-        waitForElement(settingsBtn, ElementsName.Settings_Btn);
+//        waitForElement(settingsBtn, ElementsName.Settings_Btn);
         clickOn(settingsBtn, ElementsName.Settings_Btn);
         addLog(Status.INFO, "Clicked Settings Button");
     }
@@ -31,7 +31,7 @@ public class SettingsStartScreen extends BaseScreen {
 
     public void clickSaveSettingsBtn() throws Exception {
         WebElement saveBtn = driver.findElement(By.xpath("//android.widget.Button[@text='SAVE SETTINGS']"));
-        waitForElement(saveBtn, ElementsName.Save_Btn);
+//        waitForElement(saveBtn, ElementsName.Save_Btn);
         clickOn(saveBtn, ElementsName.Save_Btn);
         addLog(Status.INFO, "Clicked Save Settings Button");
     }
@@ -65,14 +65,14 @@ public class SettingsStartScreen extends BaseScreen {
 
     public void enterTenantCode(String tenant_code) throws Exception {
         WebElement enterTenantCodeTextBox = driver.findElement(By.id("com.eemphasys.einspectionplus:id/etTenantCode"));
-        waitForElement(enterTenantCodeTextBox, ElementsName.Enter_Tenant_Code_TextBox);
+//        waitForElement(enterTenantCodeTextBox, ElementsName.Enter_Tenant_Code_TextBox);
         sendKeys(enterTenantCodeTextBox, tenant_code, ElementsName.Enter_Tenant_Code_TextBox);
         addLog(Status.INFO, "Entered Tenant code");
     }
 
     public void enterServiceURL(String service_url) throws Exception {
         WebElement enterServiceURLTextBox = driver.findElement(By.id("com.eemphasys.einspectionplus:id/etServiceUrl"));
-        waitForElement(enterServiceURLTextBox, ElementsName.Enter_Service_URL_TextBox);
+//        waitForElement(enterServiceURLTextBox, ElementsName.Enter_Service_URL_TextBox);
         sendKeys(enterServiceURLTextBox, service_url, ElementsName.Enter_Service_URL_TextBox);
         addLog(Status.INFO, "Entered Service URL");
 

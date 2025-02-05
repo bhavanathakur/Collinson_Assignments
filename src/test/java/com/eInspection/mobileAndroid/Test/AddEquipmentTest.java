@@ -75,10 +75,11 @@ public class AddEquipmentTest extends BaseScreen {
         addEquipmentScreen.enterBarcodeNumber(customerConfiguration.getBarcodeNumber());
         addEquipmentScreen.selectLineOfBusiness(customerConfiguration.getLineOfBusiness());
         addEquipmentScreen.clickAddEquipmentButton();
-//        waitFor(30000);
-        customerConfiguration.setUnitNumber(addEquipmentScreen.getUnitNumberText());
+        waitFor(30000);
+        assertion(addEquipmentScreen.getBarcodeValue(), customerConfiguration.getBarcodeNumber(), "Barcode is displayed on equipment added popup.", "Barcode is not displayed on equipment added popup.");
         waitFor(4000);
-        addLog(Status.INFO, "Unit number is: " + customerConfiguration.getUnitNumber());
+        addLog(Status.INFO, "Bar code number is: " + customerConfiguration.getBarcodeNumber());
+
         waitFor(2000);
     }
 
@@ -103,6 +104,7 @@ public class AddEquipmentTest extends BaseScreen {
         Assert.assertTrue(searchResultScreen.isSerialNumberUnavailable(), "The entered serial number is already registered");
         waitFor(6000);
         searchResultScreen.selectAddEquipmentRadioButton();
+        waitFor(2000);
         addEquipmentScreen.enterCustomerName(customerConfiguration.getCustomerNameEquipment());
         addEquipmentScreen.enterModelName(customerConfiguration.getModelName(), customerConfiguration.getModelOption());
         addEquipmentScreen.enterCustomerUnit(customerConfiguration.getCustomerUnitNumber());
@@ -111,6 +113,7 @@ public class AddEquipmentTest extends BaseScreen {
         waitFor(30000);
         customerConfiguration.setUnitNumber(addEquipmentScreen.getUnitNumberText());
         waitFor(4000);
+        assertion(addEquipmentScreen.getEquipmentAddedPopupText(), "Equipment Added", "Equipment Added successfully.", "Equipment Added Failed.");
         addLog(Status.INFO, "Unit number is: " + customerConfiguration.getUnitNumber());
         waitFor(2000);
     }

@@ -1,9 +1,6 @@
 package com.eInspection.mobileAndroid.screens;
 
 import com.aventstack.extentreports.Status;
-import com.fasterxml.jackson.databind.ser.Serializers;
-import io.appium.java_client.android.nativekey.AndroidKey;
-import io.appium.java_client.android.nativekey.KeyEvent;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -105,6 +102,18 @@ public class AddEquipmentScreen extends BaseScreen {
         waitForElement(barcodeTextField, ElementsName.Barcode_Tex_tField);
         sendKeys(barcodeTextField, barcode, ElementsName.Barcode_Tex_tField);
         waitFor(5000);
+    }
+
+    public String getBarcodeValue() throws Exception {
+        WebElement barcodeValue = driver.findElement(By.id(cust.getProperty("barcodeValue")));
+        waitForElement(barcodeValue, ElementsName.Barcode_Code_Value);
+        return barcodeValue.getText();
+    }
+
+    public String getEquipmentAddedPopupText() throws Exception {
+        WebElement equipmentAddedText = driver.findElement(By.id(cust.getProperty("equipmentAddedText")));
+        waitForElement(equipmentAddedText, ElementsName.Equipment_Added_Text);
+        return equipmentAddedText.getText();
     }
 
 

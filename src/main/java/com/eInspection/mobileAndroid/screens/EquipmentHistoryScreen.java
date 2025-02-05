@@ -95,5 +95,20 @@ public class EquipmentHistoryScreen extends BaseScreen {
         waitFor(9000);
     }
 
+    public void clickResendEmailBtn() throws Exception {
+        WebElement resendEmailBtn = driver.findElement(By.id(cust.getProperty("resendEmailBtn")));
+        waitForElement(resendEmailBtn, ElementsName.Resend_Email_Btn);
+        waitFor(2000);
+        clickOn(resendEmailBtn, ElementsName.Resend_Email_Btn);
+        addLog(Status.INFO, "Clicked on Download Pdf");
+        waitFor(5000);
+    }
+
+    public String getResendEmailSuccessPopupText() {
+        WebElement resendEmailPopupText = driver.findElement(By.id(cust.getProperty("resendEmailPopupText")));
+        waitForElement(resendEmailPopupText, ElementsName.Resend_Email_Popup_Text);
+        return resendEmailPopupText.getText();
+
+    }
 
 }

@@ -37,7 +37,7 @@ public class DefaultFormScreen extends BaseScreen {
         WebElement signatureTab = driver.findElement(By.xpath(cust.getProperty("signatureTab")));
         waitForElement(signatureTab, ElementsName.Signature_Tab);
         clickOn(signatureTab, ElementsName.Signature_Tab);
-        waitFor(2000);
+        waitFor(5000);
         addLog(Status.INFO, "Clicked on Signature Tab");
     }
 

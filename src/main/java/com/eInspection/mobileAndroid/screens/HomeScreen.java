@@ -20,7 +20,7 @@ public class HomeScreen extends BaseScreen {
         System.out.println(screenTitle);
         return screenTitle.getText();
 
-    }   
+    }
 
     public void clickSerialSearch() throws Exception {
         WebElement serialSearchTab = driver.findElement(By.xpath(cust.getProperty("serialSearchTab")));

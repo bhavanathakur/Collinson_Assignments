@@ -114,9 +114,9 @@ public class CheckinActivityUnknownSerialNoTest extends BaseScreen {
 
             waitFor(5000);
             defaultFormScreen.clickCameraIcon();
-            waitFor(2000);
+            waitFor(5000);
             attachMediaScreen.clickImageTab();
-            waitFor(2000);
+            waitFor(5000);
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();

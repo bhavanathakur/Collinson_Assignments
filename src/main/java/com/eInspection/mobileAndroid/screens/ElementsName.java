@@ -38,6 +38,9 @@ public class ElementsName extends BaseScreen {
     public static String Model_Option = "Select Model Option on Add Equipment Screen";
     public static String Serial_Number = "Enter Serial Number on Add Equipment Screen";
     public static String Barcode_Tex_tField = "Barcode Text field on Add Equipment Screen";
+    public static String Barcode_Code_Value = "Barcode Value on Add Equipment Screen";
+    public static String Equipment_Added_Text = "Equipment Added Text on Add Equipment popup";
+    
     public static String Customer_Unit_Number = "Enter Customer Unit Number on Add Equipment Screen";
     public static String Line_Of_Business = "Click Line Of Business on Add Equipment Screen";
     public static String Line_Of_Business_Option = "Click Line Of Business Option on Add Equipment Screen";
@@ -207,6 +210,8 @@ public class ElementsName extends BaseScreen {
     //EquipmentHistoryMenu
     public static String First_Record_Menu = "First Record Menu on Equipment History Menu screen";
     public static String Download_Pdf = "Download Pdf on Equipment History Menu screen";
+    public static String Resend_Email_Btn = "Resend Email Btn on Equipment History Screen";
+    public static String Resend_Email_Popup_Text = "Resend Email Popup test on Equipment History Screen";
     public static String Pdf_Doc_Share_Button = "Pdf Doc Share Button on Equipment History Menu screen";
     public static String Transaction_Id_Text = "Transaction Id Text on  Equipment History Menu screen";
     //Inprogress Activity screen
