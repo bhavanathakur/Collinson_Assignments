@@ -278,7 +278,7 @@ public class InspectionScreen extends BaseScreen {
         return updatedValue;
     }
 
-    public String isMeterReadingUpdatedSuccessMessageDisplayed() throws Exception {
+    public String getMeterReadingUpdatedSuccessMessage() throws Exception {
 
         waitFor(5000);
         WebElement meterReadingUpdatedSuccessOption = driver.findElement(By.xpath(cust.getProperty("meterReadingUpdatedSuccessOption")));
@@ -287,6 +287,24 @@ public class InspectionScreen extends BaseScreen {
         addLog(Status.INFO, "Success message is displayed");
         return successString;
     }
+
+    public Boolean checkMeterReadingUpdateSuccessMsgDisplayed() throws Exception {
+        try {
+            WebElement meterReadingUpdatedSuccessOption = driver.findElement(By.xpath(cust.getProperty("meterReadingUpdatedSuccessOption")));
+            waitForElement(meterReadingUpdatedSuccessOption, ElementsName.SuccessServiceOrderMessage);
+            if (meterReadingUpdatedSuccessOption.isDisplayed()) {
+                addLog(Status.FAIL, "Meter reading updated message is displayed");
+                return true;
+            }
+        } catch (NoSuchElementException e) {
+            addLog(Status.INFO, "Meter reading updated message is not displayed");
+
+        }
+        return false;
+
+
+    }
+
 
     public void clickYesForMeterReadingOption(String currentMeterValue) throws Exception {
         waitFor(5000);

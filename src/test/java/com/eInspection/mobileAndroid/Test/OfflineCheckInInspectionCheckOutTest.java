@@ -114,14 +114,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         waitFor(1000);
         assertion(settingsStartScreen.getOfflineSuccessMessage(), OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_OFFLINE_Mode,
                 ElementsName.OfflineModeActivated, ElementsName.OfflineFailedModeActivated);
-
-//        homeScreenSettings.clickBackBtnGeneralSettings();
-//        waitFor(1000);
-//        homeScreenSettings.clickDashboardBackButton();
-//        waitFor(10000);
-//        equipmentDetailScreen.clickOnBackButton();
-//        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
-//        equipmentDetailScreen.clickActionButton();
+        
 
         homeScreenSettings.clickBackBtnGeneralSettings();
         waitFor(1000);

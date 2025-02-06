@@ -9,57 +9,51 @@ public class Constants extends BaseScreen {
     public static final String OUTPUT_FOLDER = "./Reports/";
     public static final String ConfigFile_Path = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "java" + File.separator + "com" + File.separator + "eInspection" + File.separator + "mobileAndroid" + File.separator + "config" + File.separator + "config.properties";
     public static final String Customer_Path = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "java" + File.separator + "com" + File.separator + "eInspection" + File.separator + "mobileAndroid" + File.separator + "config" + File.separator + "proxima.properties";
+    public static final String appDataPath = System.getenv("APPDATA");
+    public static final String AppiumJs_Path = appDataPath + File.separator + "npm" + File.separator + "node_modules" + File.separator +
+            "appium" + File.separator + "build" + File.separator + "lib" + File.separator + "main.js";
+    public static String ErrorMessage = " is not loaded correctly, or the Element is non editable or non-clickable";
 
-
-    public static String getApkPath(){
-        if(invokeByClient){
+    public static String getApkPath() {
+        if (invokeByClient) {
             return "C:" + File.separator + "Automation" + File.separator + "eInspectionAndroidApk" + File.separator + "eInspectionPlus.apk";
-        }else {
+        } else {
             return "C:" + File.separator + "Automation" + File.separator + "eInspectionAndroidApk" + File.separator + "eInspectionPlus.apk";
             //    public static final String Apk_Path = "D:\\eInspectionPlus.apk";
         }
     }
-    public static final String appDataPath = System.getenv("APPDATA");
-    public static final String AppiumJs_Path = appDataPath + File.separator + "npm" + File.separator + "node_modules" + File.separator +
-            "appium" + File.separator + "build" + File.separator + "lib" + File.separator + "main.js";
 
     public static String getCustomerDetailsFile() {
-     if(invokeByClient){
-         return "./Excels" + File.separator + "eInspectionAndroidPlus_Customer_Details.xlsx";
-     }else{
-         return "./Excels" + File.separator + "eInspectionAndroidPlus_Customer_Details.xlsx";
-     }
+        if (invokeByClient) {
+            return "./Excels" + File.separator + "eInspectionAndroidPlus_Customer_Details.xlsx";
+        } else {
+            return "./Excels" + File.separator + "eInspectionAndroidPlus_Customer_Details.xlsx";
+        }
     }
 
-    public static String ErrorMessage = " is not loaded correctly, or the Element is non editable or non-clickable";
-
-
     public static String getEmailUsername() {
-        if(invokeByClient){
+        if (invokeByClient) {
             return "xappsautomation@e-emphasys.com";
-        }
-        else{
+        } else {
             return "testmobiuso151@gmail.com";
         }
     }
 
     public static String getEmailPassword() {
-        if(invokeByClient){
+        if (invokeByClient) {
             return "DxTjA714322$%+!";
-        }
-        else{
+        } else {
             return "wxwrwmcygsesvyjl";
         }
     }
 
 
-   public static String getRecepientList(){
-       if(invokeByClient){
-           return "nmasekar@e-emphasys.com,akshay@mobiuso.com,agangan@vitaledge.com,spathare@e-emphasys.com,rani@mobiuso.com,sagar@mobiuso.com,lsabat@e-emphasys.com,rjoseph@e-emphasys.com,admello@e-emphasys.com";
-       }
-       else{
-           return "";
-       }
-   }
+    public static String getRecepientList() {
+        if (invokeByClient) {
+            return "nmasekar@e-emphasys.com,akshay@mobiuso.com,agangan@vitaledge.com,spathare@e-emphasys.com,rani@mobiuso.com,sagar@mobiuso.com,lsabat@e-emphasys.com,rjoseph@e-emphasys.com,admello@e-emphasys.com";
+        } else {
+            return "";
+        }
+    }
 
 }

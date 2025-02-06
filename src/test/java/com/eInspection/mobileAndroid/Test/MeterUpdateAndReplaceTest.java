@@ -4,7 +4,6 @@ import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
-import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -12,18 +11,8 @@ import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
 import com.eInspection.mobileAndroid.screens.BaseScreen;
-import com.aventstack.extentreports.Status;
-import com.eInspection.mobileAndroid.screens.*;
-import com.eInspection.mobileAndroid.utils.ExtentReportListener;
-import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import io.appium.java_client.android.nativekey.AndroidKey;
 import io.appium.java_client.android.nativekey.KeyEvent;
-import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Listeners;
-import org.testng.annotations.Test;
-import org.testng.asserts.SoftAssert;
 
 @Listeners(ExtentReportListener.class)
 public class MeterUpdateAndReplaceTest extends BaseScreen {
@@ -114,7 +103,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
                 waitFor(5000);
                 defaultFormScreen.performActivitySignature();
                 waitFor(30000);
-                assertion(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update");
+                assertion(inspectionScreen.getMeterReadingUpdatedSuccessMessage(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update");
 
             } else if (customerConfiguration.meterUpdateToggle().equals("OFF")) {
                 addLog(Status.PASS, "Meter Update is OFF");
@@ -168,7 +157,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
                 waitFor(5000);
                 defaultFormScreen.performActivitySignature();
                 waitFor(30000);
-                assertion(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update");
+                assertion(inspectionScreen.getMeterReadingUpdatedSuccessMessage(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update");
 
                 inspectionScreen.clickOkButtonForNoActivity();
                 waitFor(10000);

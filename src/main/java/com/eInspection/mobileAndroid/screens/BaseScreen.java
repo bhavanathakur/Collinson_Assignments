@@ -100,7 +100,7 @@ public class BaseScreen {
 
         try {
             driver = new AndroidDriver(new URL(" http://127.0.0.1:4723/"), options);
-//            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Constants.IMPLICIT_WAIT));
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Constants.IMPLICIT_WAIT));
 //            wait = new WebDriverWait(driver, Duration.ofSeconds(Constants.EXPLICIT_WAIT));
         } catch (MalformedURLException e) {
             e.printStackTrace(); // Or handle the exception in a meaningful way
@@ -442,9 +442,9 @@ public class BaseScreen {
 
     public void assertTrue(boolean condition, String passMessage, String failMessage) {
         if (condition) {
-//            addLog(Status.PASS, passMessage);
+            addLog(Status.PASS, passMessage);
         } else {
-//            addLog(Status.FAIL, failMessage);
+            addLog(Status.FAIL, failMessage);
         }
     }
 

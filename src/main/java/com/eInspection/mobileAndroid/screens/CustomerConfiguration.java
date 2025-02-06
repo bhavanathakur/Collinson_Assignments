@@ -41,6 +41,8 @@ public class CustomerConfiguration extends BaseScreen {
     static String meterUpdateToggle;
     static String restrictActivityStatus;
     static String showExpiredUnitStatus;
+    static String meterUpdateWoSOToggle;
+
     static String rentalUnitNumber;
     static String rentalUnitNumberPurposeValue;
     static String rentalUnitNumberUpdateContractStatus;
@@ -126,16 +128,18 @@ public class CustomerConfiguration extends BaseScreen {
         return unitNumber;
     }
 
+    public void setUnitNumber(String unitNumber) {
+        reader.setCellData(customerName, "unit_number", 2, unitNumber);
+    }
+
     public String getExpiredUnitNumber() {
         this.expiredUnitNumber = reader.getCellData(customerName, "expired_unit_number*", 2);
         return expiredUnitNumber;
     }
+
     public String getLinkedIdUnitNumber() {
         this.linkedIdUnitNumber = reader.getCellData(customerName, "linked_id_unit_number*", 2);
         return linkedIdUnitNumber;
-    }
-    public void setUnitNumber(String unitNumber) {
-        reader.setCellData(customerName, "unit_number", 2, unitNumber);
     }
 
     public String getUnitNumberForSO() {
@@ -264,14 +268,22 @@ public class CustomerConfiguration extends BaseScreen {
         this.manufacturerName = reader.getCellData(customerName, "manufacturer_name*", 2);
         return manufacturerName;
     }
+
     public String meterUpdateToggle() {
         this.meterUpdateToggle = reader.getCellData(customerName, "meter_update_toggle*", 2);
         return meterUpdateToggle;
     }
 
+
     public String getRestrictActivityStatus() {
         this.restrictActivityStatus = reader.getCellData(customerName, "restrict_activity*", 2);
         return restrictActivityStatus;
+    }
+
+    public String meterUpdateWithoutSOToggle() {
+        this.meterUpdateWoSOToggle = reader.getCellData(customerName, "meter_update_without_SO*", 2);
+        return meterUpdateWoSOToggle;
+
     }
 
     public String getExpiredUnitStatus() {

@@ -243,11 +243,9 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
         return calendar.getTime();
     }
 
-    private static ExtentReports extent = init();
-
     public void onTestFailedButWithinSuccessPercentage(ITestResult result) {
 
-    }
+    }    private static ExtentReports extent = init();
 
     public String getScreenshot() throws IOException {
 
@@ -361,8 +359,11 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
             SimpleDateFormat ftFile = new SimpleDateFormat("yyyy-MM-dd_hh.mm.ss");
 
             message.setRecipients(Message.RecipientType.TO,
-                    InternetAddress.parse(Constants.getRecepientList()));
+//                    InternetAddress.parse(Constants.getRecepientList()));
 
+                    InternetAddress.parse("sagar@mobiuso.com"));
+
+            //,sagar@mobiuso.com,bhavana.thakur@mobiuso.com,akshay@mobiuso.com
 
             String subject = "";
             if (fail_tests > 0) {
@@ -496,6 +497,8 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
             e.printStackTrace();
         }
     }
+
+
 
 
 }
