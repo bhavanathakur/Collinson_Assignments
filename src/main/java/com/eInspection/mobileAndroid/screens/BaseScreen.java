@@ -99,7 +99,7 @@ public class BaseScreen {
 
         try {
             driver = new AndroidDriver(new URL(" http://127.0.0.1:4723/"), options);
-//            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Constants.IMPLICIT_WAIT));
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Constants.IMPLICIT_WAIT));
 //            wait = new WebDriverWait(driver, Duration.ofSeconds(Constants.EXPLICIT_WAIT));
         } catch (MalformedURLException e) {
             e.printStackTrace(); // Or handle the exception in a meaningful way
@@ -175,7 +175,9 @@ public class BaseScreen {
 
         } catch (Exception e) {
 //            addLog(Status.FAIL, Constants.ErrorMessage);
-            throw e;}}
+            throw e;
+        }
+    }
 
     public void scrollToTextPartialMatch(String partialText) {
         try {
@@ -253,11 +255,9 @@ public class BaseScreen {
             driver.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().text(\"" + text + "\"));"));
 
             waitFor(2000);
-        }
-        catch (NoSuchElementException e) {
+        } catch (NoSuchElementException e) {
             addLog(Status.INFO, "Element is not displayed on screen");
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             throw e;
         }
     }
@@ -441,9 +441,9 @@ public class BaseScreen {
 
     public void assertTrue(boolean condition, String passMessage, String failMessage) {
         if (condition) {
-//            addLog(Status.PASS, passMessage);
+            addLog(Status.PASS, passMessage);
         } else {
-//            addLog(Status.FAIL, failMessage);
+            addLog(Status.FAIL, failMessage);
         }
     }
 
@@ -490,16 +490,16 @@ public class BaseScreen {
 
     public void softAssertion(String actual, String expected, String passMessage, String failMessage, SoftAssert softAssert) {
         if (actual.equals(expected)) {
-        addLog(Status.PASS, passMessage);
+            addLog(Status.PASS, passMessage);
         } else {
 //        addLog(Status.FAIL, failMessage);
             softAssert.fail("Test failed because actual value [" + actual + "] does not match expected value [" + expected + "]");
-            addLog(Status.FAIL,"Test failed because actual value [" + actual + "] does not match expected value [" + expected + "],"+failMessage+"");
+            addLog(Status.FAIL, "Test failed because actual value [" + actual + "] does not match expected value [" + expected + "]," + failMessage + "");
         }
     }
 
 
-    }
+}
 
 
 

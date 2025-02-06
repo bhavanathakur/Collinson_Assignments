@@ -4,8 +4,7 @@ import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
-import io.appium.java_client.android.nativekey.AndroidKey;
-import io.appium.java_client.android.nativekey.KeyEvent;
+import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -62,7 +61,7 @@ public class MeterUpdateWithoutSOTest extends BaseScreen {
         inspectionSelectFormScreen = new InspectionSelectFormScreen();
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC14:-Validate Meter Flag, update and replace meter value test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "Validate Meter update without service order test.")
     public void verifyMeterUpdateWoSOTest() throws Exception {
         addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
         customerConfiguration.setSerialNumber();
@@ -95,17 +94,27 @@ public class MeterUpdateWithoutSOTest extends BaseScreen {
                 String meterReading = inspectionScreen.getCurrentMeterReading();
                 inspectionScreen.enterCurrentMeterReading(meterReading);
                 waitFor(5000);
+
                 inspectionScreen.clickSubmitButton();
-                waitFor(10000);
+                waitFor(30000);
                 defaultFormScreen.clickSignatureOkButton();
-                waitFor(5000);
+                waitFor(30000);
                 defaultFormScreen.performActivitySignature();
                 waitFor(30000);
-                assertion(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update");
+
+                if (customerConfiguration.meterUpdateWithoutSOToggle().equals("ON")) {
+                    System.out.println("Boolean value" + inspectionScreen.checkMeterReadingUpdateSuccessMsgDisplayed());
+                    assertion(inspectionScreen.getMeterReadingUpdatedSuccessMessage(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update");
+
+                } else if (customerConfiguration.meterUpdateWithoutSOToggle().equals("OFF")) {
+                    System.out.println("Boolean value" + inspectionScreen.checkMeterReadingUpdateSuccessMsgDisplayed());
+                    Assert.assertFalse(inspectionScreen.checkMeterReadingUpdateSuccessMsgDisplayed());
+//                    assertion(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(), "", "Meter reading updated successfully", "Meter reading failed to update");
+                }
 
             } else if (customerConfiguration.meterUpdateToggle().equals("OFF")) {
                 addLog(Status.PASS, "Meter Update is OFF");
-                softAssertion(String.valueOf(!inspectionScreen.checkMeterReadingIsDisplayed()), "true", "Passed, Meter reading is not displayed", "Failed, Meter reading is displayed", softAssert);
+                assertion(String.valueOf(!inspectionScreen.checkMeterReadingIsDisplayed()), "true", "Passed, Meter reading is not displayed", "Failed, Meter reading is displayed");
             } else {
                 addLog(Status.INFO, "No flag is provided from sheet");
             }
