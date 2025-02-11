@@ -33,7 +33,7 @@ public class HamburgerMenuScreen extends BaseScreen {
         WebElement inProgressTab = driver.findElement(By.id(cust.getProperty("inProgressTab")));
         waitForElement(inProgressTab, ElementsName.In_Progress_Tab);
         clickOn(inProgressTab, ElementsName.In_Progress_Tab);
-        addLog(Status.INFO,"Clicked on inprogress tab");
+        addLog(Status.INFO, "Clicked on inprogress tab");
         waitFor(6000);
     }
 
@@ -45,12 +45,26 @@ public class HamburgerMenuScreen extends BaseScreen {
         waitFor(3000);
     }
 
+    public void clickHomeTab() throws Exception {
+
+        WebElement homeTab = driver.findElement(By.id(cust.getProperty("homeTab")));
+        waitForElement(homeTab, ElementsName.Home_Tab);
+        clickOn(homeTab, ElementsName.Home_Tab);
+        waitFor(3000);
+    }
+
     public void clickCollectDiagnosticsBtn() throws Exception {
 
         WebElement collectDiagnosticBtn = driver.findElement(By.xpath(cust.getProperty("collectDiagnosticBtn")));
         waitForElement(collectDiagnosticBtn, ElementsName.Collect_Diagnostics_Btn);
         clickOn(collectDiagnosticBtn, ElementsName.Collect_Diagnostics_Btn);
         waitFor(3000);
+    }
+
+    public String getInprogressActivityCounter() throws Exception {
+        WebElement inprogressActivityCounter = driver.findElement(By.id(cust.getProperty("inprogressActivityCounter")));
+        waitForElement(inprogressActivityCounter, ElementsName.In_Progress_Activity_Counter);
+        return inprogressActivityCounter.getText();
     }
 
 }

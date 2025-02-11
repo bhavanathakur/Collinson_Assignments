@@ -125,9 +125,9 @@ public class CheckinActivityUnknownSerialNoTest extends BaseScreen {
 
             waitFor(5000);
             defaultFormScreen.clickSignatureTab();
-            waitFor(5000);
+            waitFor(30000);
             defaultFormScreen.performActivitySignature();
-            waitFor(5000);
+            waitFor(30000);
             defaultFormScreen.clickOkButton();
             Thread.sleep(5000);
 

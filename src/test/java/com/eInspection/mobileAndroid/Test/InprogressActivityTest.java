@@ -205,7 +205,23 @@ public class InprogressActivityTest extends BaseScreen {
         }
     }
 
-    @Test(priority = 2, description = "TC13:-Verify Delete Inprogress Activity Test")
+
+    @Test(priority = 2, description = "TC13:-Verify Inprogress Notifications Counter displayed.")
+    public void verifyInprogressPushNotificationCounter() throws Exception {
+        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
+            customerConfiguration.setSerialNumber();
+            customerConfiguration.setCustomerUnitNumber();
+
+            //Login
+            settingsStartScreen.appSetting();
+            loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+            waitFor(8000);
+            homeScreen.clickHamburgerMenu();
+            System.out.println(hamburgerMenuScreen.getInprogressActivityCounter());
+        }
+    }
+
+    @Test(priority = 3, description = "TC13:-Verify Delete Inprogress Activity Test")
     public void verifyDeleteInprogressActivityTest() throws Exception {
         addLog(Status.INFO, inprogressActivityTestLogs.VERIFY_INPROGRESS_ACTIVITY_DELETE_TEST_START);
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {

@@ -40,7 +40,7 @@ public class ElementsName extends BaseScreen {
     public static String Barcode_Tex_tField = "Barcode Text field on Add Equipment Screen";
     public static String Barcode_Code_Value = "Barcode Value on Add Equipment Screen";
     public static String Equipment_Added_Text = "Equipment Added Text on Add Equipment popup";
-    
+
     public static String Customer_Unit_Number = "Enter Customer Unit Number on Add Equipment Screen";
     public static String Line_Of_Business = "Click Line Of Business on Add Equipment Screen";
     public static String Line_Of_Business_Option = "Click Line Of Business Option on Add Equipment Screen";
@@ -56,6 +56,8 @@ public class ElementsName extends BaseScreen {
     public static String In_Progress_Tab = "In Progress Tab on Hamburger Menu Screen";
     public static String Cycle_Count_Tab = "Cycle Count Tab on Hamburger Menu Screen";
     public static String Collect_Diagnostics_Btn = "Collect diagnostics btn on Hamburger Menu Screen";
+    public static String Home_Tab = "Home tab btn on Hamburger Menu Screen";
+    public static String In_Progress_Activity_Counter = "In progress activity counter tab on Hamburger Menu Screen";
 
 
     //HomePage

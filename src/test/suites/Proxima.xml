@@ -21,6 +21,11 @@
             <!--            <class name="com.eInspection.mobileAndroid.Test.OfflineCheckInInspectionCheckOutTest"/>-->
             <!--            <class name="com.eInspection.mobileAndroid.Test.RentalUnitActivityTest"/>-->
             <!--            <class name="com.eInspection.mobileAndroid.Test.SendingCollectDiagnosticsTest"/>-->
+            <!--            <class name="com.eInspection.mobileAndroid.Test.ResendEmailTest"/>-->
+            <!--            <class name="com.eInspection.mobileAndroid.Test.MeterUpdateWithoutSOTest"/>-->
+            <class name="com.eInspection.mobileAndroid.Test.CheckinActivityUnknownSerialNoTest"/>
+            <class name="com.eInspection.mobileAndroid.Test.ValidateBarcodeFromUnitConfigTest"/>
+            <class name="com.eInspection.mobileAndroid.Test.AddEquipmentTest"/>
 
         </classes>
     </test>

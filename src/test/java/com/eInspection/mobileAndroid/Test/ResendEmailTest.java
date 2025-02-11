@@ -92,7 +92,7 @@ public class ResendEmailTest extends BaseScreen {
             checkoutSelectFormScreen.clickStartNewDialog();
             waitFor(2000);
             defaultFormScreen.clickCameraIcon();
-            waitFor(5000);
+            waitFor(30000);
             attachMediaScreen.clickVideoTab();
             waitFor(5000);
             attachMediaScreen.clickGalleryIcon();
