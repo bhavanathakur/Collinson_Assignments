@@ -499,6 +499,14 @@ public class BaseScreen {
         }
     }
 
+    public void scrollBySmallAmount() {
+        boolean canScrollMore = (Boolean) ((JavascriptExecutor) driver).executeScript("mobile: scrollGesture", ImmutableMap.of(
+                "left", 390, "top", 600, "width", 200, "height", 200,
+                "direction", "down",
+                "percent", 5.0
+        ));
+    }
+
 
 }
 

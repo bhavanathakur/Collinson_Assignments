@@ -3,14 +3,21 @@ package com.eInspection.mobileAndroid.Test;
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.nativekey.AndroidKey;
 import io.appium.java_client.android.nativekey.KeyEvent;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.WebElement;
+import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 
 @Listeners(ExtentReportListener.class)
 public class InprogressPushNotificationActivityTest extends BaseScreen {
@@ -63,13 +70,12 @@ public class InprogressPushNotificationActivityTest extends BaseScreen {
     }
 
 
-    @Test(priority = 0, description = "TC11:-Verify In progress Push Notifications Activity Test")
+    @Test(priority = 0, description = "TC:-Verify In progress Push Notifications Activity Test")
     public void verifyInprogressPushNotificationsActivityTest() throws Exception {
         addLog(Status.INFO, inprogressActivityTestLogs.VERIFY_INPROGRESS_ACTIVITY_CONTINUE_TEST_START);
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             customerConfiguration.setSerialNumber();
             customerConfiguration.setCustomerUnitNumber();
-
             String initialActivity;
             //Login
             settingsStartScreen.appSetting();
@@ -82,7 +88,6 @@ public class InprogressPushNotificationActivityTest extends BaseScreen {
             hamburgerMenuScreen.clickInProgressTab();
             waitFor(6000);
             homeScreen.clickHamburgerMenu();
-
             try {
                 initialActivity = hamburgerMenuScreen.getInprogressActivityCounter();
                 System.out.println("initial activity:" + initialActivity);
@@ -113,16 +118,24 @@ public class InprogressPushNotificationActivityTest extends BaseScreen {
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
             waitFor(3000);
+            addLog(Status.INFO, "Image uploaded from gallery");
             driver.pressKey(new KeyEvent(AndroidKey.BACK));
             waitFor(3000);
             homeScreen.clickHamburgerMenu();
             waitFor(5000);
             hamburgerMenuScreen.clickInProgressTab();
             waitFor(8000);
+            String transactionCount = String.valueOf(inprogressActivitiesScreen.getInProgressActivitiesCount());
+            System.out.println("activities count" + transactionCount);
+            addLog(Status.INFO, "Activities count got from in-progress activity screen : " + transactionCount);
+            waitFor(2000);
             homeScreen.clickHamburgerMenu();
             String lastActivityCount = hamburgerMenuScreen.getInprogressActivityCounter();
-            System.out.println(lastActivityCount);
-            addLog(Status.INFO, "In-progress activity continued successfully");
+            System.out.println("Count from dashboard " + lastActivityCount);
+            addLog(Status.INFO, "Counter got from hamburger menu screen : " + transactionCount);
+
+            assertion(transactionCount, lastActivityCount, "Transaction count matches with Activity count on inprogress activity screen", "Transaction count does not matches with Activity count on inprogress activity screen");
+
 
         } else {
             addLog(Status.INFO, "Default form is not present");

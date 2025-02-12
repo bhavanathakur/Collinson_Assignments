@@ -245,7 +245,7 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
 
     public void onTestFailedButWithinSuccessPercentage(ITestResult result) {
 
-    }    private static ExtentReports extent = init();
+    }
 
     public String getScreenshot() throws IOException {
 
@@ -269,7 +269,7 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
             return destination;
         }
 
-    }
+    }    private static ExtentReports extent = init();
 
     public String generateFailedTestsTable() {
         StringBuilder html = new StringBuilder();
@@ -361,7 +361,7 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
             message.setRecipients(Message.RecipientType.TO,
 //                    InternetAddress.parse(Constants.getRecepientList()));
 
-                    InternetAddress.parse("sagar@mobiuso.com"));
+                    InternetAddress.parse(""));
 
             //,sagar@mobiuso.com,bhavana.thakur@mobiuso.com,akshay@mobiuso.com
 

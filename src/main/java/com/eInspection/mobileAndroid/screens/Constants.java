@@ -18,8 +18,8 @@ public class Constants extends BaseScreen {
         if (invokeByClient) {
             return "C:" + File.separator + "Automation" + File.separator + "eInspectionAndroidApk" + File.separator + "eInspectionPlus.apk";
         } else {
-//            return "C:" + File.separator + "Automation" + File.separator + "eInspectionAndroidApk" + File.separator + "eInspectionPlus.apk";
-            return "D:\\eInspectionPlus.apk";
+            return "C:" + File.separator + "Automation" + File.separator + "eInspectionAndroidApk" + File.separator + "eInspectionPlus.apk";
+//            return "D:\\eInspectionPlus.apk";
         }
     }
 
