@@ -13,7 +13,7 @@ public class CheckoutSelectFormScreen extends BaseScreen {
 
 
     public void clickCheckoutTab() throws Exception {
-        WebElement checkoutTab = driver.findElement(By.xpath(cust.getProperty("checkoutTab")));
+        WebElement checkoutTab = waitForElementWithXPATH(cust.getProperty("checkoutTab")));
         waitForElement(checkoutTab, ElementsName.Checkin_Tab);
         clickOn(checkoutTab, ElementsName.Checkin_Tab);
         addLog(Status.INFO, "Clicked on checkout Tab");
@@ -21,7 +21,7 @@ public class CheckoutSelectFormScreen extends BaseScreen {
     }
 
     public void searchCheckoutDefaultForm(String defaultForm) throws Exception {
-        WebElement searchBoxCheckout = driver.findElement(By.id(cust.getProperty("searchByFormNameBox")));
+        WebElement searchBoxCheckout = waitForElementWithID(cust.getProperty("searchByFormNameBox")));
         waitForElement(searchBoxCheckout, ElementsName.Search_By_Form_Name_Box);
         System.out.println("Clicked search");
         clickOn(searchBoxCheckout, ElementsName.Search_By_Form_Name_Box);
@@ -32,7 +32,7 @@ public class CheckoutSelectFormScreen extends BaseScreen {
     }
 
     public void clickCheckoutDefaultForm() throws Exception {
-        WebElement checkoutDefaultForm = driver.findElement(By.xpath(cust.getProperty("checkoutForm")));
+        WebElement checkoutDefaultForm = waitForElementWithXPATH(cust.getProperty("checkoutForm")));
         waitForElement(checkoutDefaultForm, ElementsName.Checkout_Default_Form);
         clickOn(checkoutDefaultForm, ElementsName.Checkout_Default_Form);
         addLog(Status.INFO, "Clicked on checkout default form");
@@ -41,7 +41,7 @@ public class CheckoutSelectFormScreen extends BaseScreen {
 
     public void clickStartNewDialog() throws Exception {
         try {
-            WebElement startNewDialog = driver.findElement(By.id(cust.getProperty("startNewDialog")));
+            WebElement startNewDialog = waitForElementWithID(cust.getProperty("startNewDialog")));
             waitForElement(startNewDialog, ElementsName.Start_New_Dialog);
             clickOn(startNewDialog, ElementsName.Start_New_Dialog);
             addLog(Status.INFO, "Clicked Start new dialog");

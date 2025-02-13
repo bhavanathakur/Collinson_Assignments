@@ -16,7 +16,7 @@ public class CheckinSelectFormScreen extends BaseScreen {
     }
 
     public void clickCheckinTab() throws Exception {
-        WebElement checkinTab = driver.findElement(By.xpath(cust.getProperty("checkinTab")));
+        WebElement checkinTab = waitForElementWithXPATH(cust.getProperty("checkinTab")));
         waitForElement(checkinTab, ElementsName.Checkin_Tab);
         clickOn(checkinTab, ElementsName.Checkin_Tab);
         addLog(Status.INFO, "Clicked on checkin Tab");
@@ -24,7 +24,7 @@ public class CheckinSelectFormScreen extends BaseScreen {
     }
 
     public void searchCheckinDefaultForm(String defaultForm) throws Exception {
-        WebElement searchBoxCheckin = driver.findElement(By.id(cust.getProperty("searchByFormNameBox")));
+        WebElement searchBoxCheckin = waitForElementWithID(cust.getProperty("searchByFormNameBox")));
         waitForElement(searchBoxCheckin, ElementsName.Search_By_Form_Name_Box);
         System.out.println("Clicked search");
         clickOn(searchBoxCheckin, ElementsName.Search_By_Form_Name_Box);
@@ -37,7 +37,7 @@ public class CheckinSelectFormScreen extends BaseScreen {
     }
 
     public void clickCheckinDefaultForm() throws Exception {
-        WebElement checkingDefaultForm = driver.findElement(By.xpath(cust.getProperty("checkinForm")));
+        WebElement checkingDefaultForm = waitForElementWithXPATH(cust.getProperty("checkinForm")));
         waitForElement(checkingDefaultForm, ElementsName.Checkin_Default_Form);
         clickOn(checkingDefaultForm, ElementsName.Checkin_Default_Form);
         addLog(Status.INFO, "Clicked on Checkin default form");
@@ -46,7 +46,7 @@ public class CheckinSelectFormScreen extends BaseScreen {
 
     public void clickStartNewDialog() throws Exception {
         try {
-            WebElement startNewDialog = driver.findElement(By.id(cust.getProperty("startNewDialog")));
+            WebElement startNewDialog = waitForElementWithID(cust.getProperty("startNewDialog")));
             waitForElement(startNewDialog, ElementsName.Start_New_Dialog);
             clickOn(startNewDialog, ElementsName.Start_New_Dialog);
             addLog(Status.INFO, "Clicked Start new dialog");
@@ -60,7 +60,7 @@ public class CheckinSelectFormScreen extends BaseScreen {
 
     //    public void clickStartNewDialog() throws Exception{
 //        try{
-//        WebElement startNewDialog = driver.findElement(By.id(cust.getProperty("startNewDialog")));
+//        WebElement startNewDialog = waitForElementWithID(cust.getProperty("startNewDialog")));
 //        waitForElement(startNewDialog,ElementsName.Start_New_Dialog);
 //        clickOn(startNewDialog,ElementsName.Start_New_Dialog);
 //        addLog(Status.INFO,"Clicked Start new dialog");
@@ -70,7 +70,7 @@ public class CheckinSelectFormScreen extends BaseScreen {
 //        }
 //    }
     public void clickHeaderTab() throws Exception {
-        WebElement headerTab = driver.findElement(By.xpath("//android.widget.TextView[@text='Header']"));
+        WebElement headerTab = waitForElementWithXPATH("//android.widget.TextView[@text='Header']"));
         waitForElement(headerTab, ElementsName.Click_Header_Tab);
         clickOn(headerTab, ElementsName.Click_Header_Tab);
         addLog(Status.INFO, "Clicked on header tab form");
@@ -78,7 +78,7 @@ public class CheckinSelectFormScreen extends BaseScreen {
     }
 
     public String getMakeText() {
-        WebElement makeText = driver.findElement(By.xpath(cust.getProperty("makeFieldText")));
+        WebElement makeText = waitForElementWithXPATH(cust.getProperty("makeFieldText")));
 //        String text = "make";
 //        WebElement makeText = (WebElement) driver.findElements(AppiumBy.androidUIAutomator("new UiSelector().textContains(\"" + text + "\")"));
         return makeText.getText();
@@ -86,7 +86,7 @@ public class CheckinSelectFormScreen extends BaseScreen {
     }
 
     public String getSerialNoText() {
-        WebElement serialNumber = driver.findElement(By.xpath(cust.getProperty("serialNumberFieldText")));
+        WebElement serialNumber = waitForElementWithXPATH(cust.getProperty("serialNumberFieldText")));
         return serialNumber.getText();
 
     }

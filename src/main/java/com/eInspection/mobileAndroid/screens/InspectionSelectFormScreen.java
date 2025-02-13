@@ -13,7 +13,7 @@ public class InspectionSelectFormScreen extends BaseScreen {
     }
 
     public void clickInspectionTab() throws Exception {
-        WebElement inspectionTab = driver.findElement(By.xpath(cust.getProperty("inspectionTab")));
+        WebElement inspectionTab = waitForElementWithXPATH(cust.getProperty("inspectionTab")));
         waitForElement(inspectionTab, ElementsName.Inspection_Tab);
         clickOn(inspectionTab, ElementsName.Inspection_Tab);
         addLog(Status.INFO, "Clicked on inspection Tab");
@@ -21,8 +21,8 @@ public class InspectionSelectFormScreen extends BaseScreen {
     }
 
     public void searchInspectionDefaultForm(String defaultForm) throws Exception {
-//        WebElement searchBoxInspection = driver.findElement(By.id(cust.getProperty("searchByFormNameBox")));
-        WebElement searchBoxInspection = driver.findElement(By.id(cust.getProperty("searchByFormNameBox")));
+//        WebElement searchBoxInspection = waitForElementWithID(cust.getProperty("searchByFormNameBox")));
+        WebElement searchBoxInspection = waitForElementWithID(cust.getProperty("searchByFormNameBox")));
         waitForElement(searchBoxInspection, ElementsName.Search_By_Form_Name_Box);
         System.out.println("Clicked search");
         clickOn(searchBoxInspection, ElementsName.Search_By_Form_Name_Box);
@@ -34,7 +34,7 @@ public class InspectionSelectFormScreen extends BaseScreen {
     }
 
     public void clickInspectionDefaultForm() throws Exception {
-        WebElement inspectionDefaultForm = driver.findElement(By.xpath(cust.getProperty("inspectionForm")));
+        WebElement inspectionDefaultForm = waitForElementWithXPATH(cust.getProperty("inspectionForm")));
         waitForElement(inspectionDefaultForm, ElementsName.Inspection_Default_Form);
         clickOn(inspectionDefaultForm, ElementsName.Inspection_Default_Form);
         addLog(Status.INFO, "Clicked on Inspection default form");
@@ -43,7 +43,7 @@ public class InspectionSelectFormScreen extends BaseScreen {
 
     public void clickStartNewDialog() throws Exception {
         try {
-            WebElement startNewDialog = driver.findElement(By.id(cust.getProperty("startNewDialog")));
+            WebElement startNewDialog = waitForElementWithID(cust.getProperty("startNewDialog")));
             waitForElement(startNewDialog, ElementsName.Start_New_Dialog);
             clickOn(startNewDialog, ElementsName.Start_New_Dialog);
             addLog(Status.INFO, "Clicked Start new dialog");

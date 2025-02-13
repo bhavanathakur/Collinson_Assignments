@@ -13,7 +13,7 @@ public class AttachMediaScreen extends BaseScreen {
 
 
     public void clickGalleryIcon() throws Exception {
-        WebElement galleryIcon = driver.findElement(By.id(cust.getProperty("galleryIcon")));
+        WebElement galleryIcon = waitForElementWithID(cust.getProperty("galleryIcon")));
         waitForElement(galleryIcon, ElementsName.Gallery_Icon);
         clickOn(galleryIcon, ElementsName.Gallery_Icon);
         addLog(Status.INFO, "Clicked on Gallery icon");
@@ -22,8 +22,9 @@ public class AttachMediaScreen extends BaseScreen {
     }
 
     public void clickImageTab() throws Exception {
-        WebElement imageTab = driver.findElement(By.xpath(cust.getProperty("imageTab")));
-        waitForElement(imageTab, ElementsName.Image_Tab);
+//        WebElement imageTab = waitForElementWithXPATH(cust.getProperty("imageTab")));
+//        waitForElement(imageTab, ElementsName.Image_Tab);
+        WebElement imageTab = waitForElementWithXPATH(cust.getProperty("imageTab"), ElementsName.Image_Tab);
         clickOn(imageTab, ElementsName.Image_Tab);
         addLog(Status.INFO, "Clicked on Image icon");
         waitFor(3000);
@@ -31,7 +32,7 @@ public class AttachMediaScreen extends BaseScreen {
     }
 
     public void clickVideoTab() throws Exception {
-        WebElement videoTab = driver.findElement(By.xpath(cust.getProperty("videoTab")));
+        WebElement videoTab = waitForElementWithXPATH(cust.getProperty("videoTab")));
         waitForElement(videoTab, ElementsName.Video_Tab);
         clickOn(videoTab, ElementsName.Video_Tab);
         addLog(Status.INFO, "Clicked on Video icon");
@@ -40,7 +41,7 @@ public class AttachMediaScreen extends BaseScreen {
     }
 
     public void selectFile() throws Exception {
-        WebElement videoFile = driver.findElement(By.id(cust.getProperty("selectFile")));
+        WebElement videoFile = waitForElementWithID(cust.getProperty("selectFile")));
         waitForElement(videoFile, ElementsName.Selected_File);
         clickOn(videoFile, ElementsName.Selected_File);
         waitFor(2000);
@@ -48,7 +49,7 @@ public class AttachMediaScreen extends BaseScreen {
     }
 
     public void clickDoneButton() throws Exception {
-        WebElement doneButton = driver.findElement(By.id(cust.getProperty("doneButton")));
+        WebElement doneButton = waitForElementWithID(cust.getProperty("doneButton")));
         waitForElement(doneButton, ElementsName.Done_Button);
         clickOn(doneButton, ElementsName.Done_Button);
         waitFor(4000);

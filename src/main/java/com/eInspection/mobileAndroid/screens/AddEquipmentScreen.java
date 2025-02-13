@@ -13,12 +13,12 @@ public class AddEquipmentScreen extends BaseScreen {
     }
 
     public void enterCustomerName(String customer) throws Exception {
-        WebElement customerName = driver.findElement(By.id(cust.getProperty("customerName")));
+        WebElement customerName = waitForElementWithID(cust.getProperty("customerName")));
         waitForElement(customerName, ElementsName.Customer_Name);
         sendKeys(customerName, customer, ElementsName.Customer_Name);
         waitFor(5000);
 
-        WebElement customerOption = driver.findElement(By.id(cust.getProperty("customerOption")));
+        WebElement customerOption = waitForElementWithID(cust.getProperty("customerOption")));
         waitForElement(customerOption, ElementsName.Customer_Option);
         waitFor(2000);
         clickOn(customerOption, ElementsName.Customer_Option);
@@ -27,14 +27,14 @@ public class AddEquipmentScreen extends BaseScreen {
     }
 
     public void enterModelName(String model, String modelOpt) throws Exception {
-        WebElement modelName = driver.findElement(By.id(cust.getProperty("modelName")));
+        WebElement modelName = waitForElementWithID(cust.getProperty("modelName")));
         waitForElement(modelName, ElementsName.Model_Name);
         sendKeys(modelName, model, ElementsName.Model_Name);
         addLog(Status.INFO, "Entered model name.");
         waitFor(5000);
 
         String xpathTemplate = cust.getProperty("modelOption");
-        WebElement modelOption = driver.findElement(By.xpath(String.format(xpathTemplate, modelOpt)));
+        WebElement modelOption = waitForElementWithXPATH(String.format(xpathTemplate, modelOpt)));
         waitForElement(modelOption, ElementsName.Model_Option);
         clickOn(modelOption, ElementsName.Model_Option);
         addLog(Status.INFO, "Selected model option");
@@ -43,7 +43,7 @@ public class AddEquipmentScreen extends BaseScreen {
 
 
     public void enterSerial(String serial) throws Exception {
-        WebElement serialNumber = driver.findElement(By.xpath(cust.getProperty("serialNumber")));
+        WebElement serialNumber = waitForElementWithXPATH(cust.getProperty("serialNumber")));
         waitForElement(serialNumber, ElementsName.Serial_Number);
         scrollGesture("ADD EQUIPMENT");
         waitFor(2000);
@@ -55,7 +55,7 @@ public class AddEquipmentScreen extends BaseScreen {
     }
 
     public void enterCustomerUnit(String customerUnit) throws Exception {
-        WebElement customerUnitNumber = driver.findElement(By.xpath(cust.getProperty("customerUnitNumber")));
+        WebElement customerUnitNumber = waitForElementWithXPATH(cust.getProperty("customerUnitNumber")));
         waitForElement(customerUnitNumber, ElementsName.Customer_Unit_Number);
         scrollGesture("ADD EQUIPMENT");
         waitFor(4000);
@@ -67,7 +67,7 @@ public class AddEquipmentScreen extends BaseScreen {
     }
 
     public void selectLineOfBusiness(String LOB) throws Exception {
-        WebElement lineOfBusiness = driver.findElement(By.id(cust.getProperty("lineOfBusiness")));
+        WebElement lineOfBusiness = waitForElementWithID(cust.getProperty("lineOfBusiness")));
         waitForElement(lineOfBusiness, ElementsName.Line_Of_Business);
         scrollGesture("ADD EQUIPMENT");
         waitFor(2000);
@@ -76,7 +76,7 @@ public class AddEquipmentScreen extends BaseScreen {
         waitFor(5000);
 
         String xpathTemplate = cust.getProperty("lineOfBusinessOption");
-        WebElement lineOfBusinessOption = driver.findElement(By.xpath(String.format(xpathTemplate, LOB)));
+        WebElement lineOfBusinessOption = waitForElementWithXPATH(String.format(xpathTemplate, LOB)));
         waitForElement(lineOfBusinessOption, ElementsName.Line_Of_Business_Option);
         clickOn(lineOfBusinessOption, ElementsName.Line_Of_Business_Option);
         addLog(Status.INFO, "Selected Line of Business");
@@ -84,7 +84,7 @@ public class AddEquipmentScreen extends BaseScreen {
     }
 
     public void clickAddEquipmentButton() throws Exception {
-        WebElement addEquipmentButton = driver.findElement(By.xpath(cust.getProperty("addEquipmentButton")));
+        WebElement addEquipmentButton = waitForElementWithXPATH(cust.getProperty("addEquipmentButton")));
         waitForElement(addEquipmentButton, ElementsName.Add_Equipment_Button);
         clickOn(addEquipmentButton, ElementsName.Add_Equipment_Button);
         addLog(Status.INFO, "Clicked Add Equipment Button");
@@ -92,26 +92,26 @@ public class AddEquipmentScreen extends BaseScreen {
     }
 
     public String getUnitNumberText() throws Exception {
-        WebElement unitNumber = driver.findElement(By.id(cust.getProperty("unit_number")));
+        WebElement unitNumber = waitForElementWithID(cust.getProperty("unit_number")));
         waitForElement(unitNumber, ElementsName.Unit_Number);
         return unitNumber.getText();
     }
 
     public void enterBarcodeNumber(String barcode) throws Exception {
-        WebElement barcodeTextField = driver.findElement(By.id(cust.getProperty("barcodeTextField")));
+        WebElement barcodeTextField = waitForElementWithID(cust.getProperty("barcodeTextField")));
         waitForElement(barcodeTextField, ElementsName.Barcode_Tex_tField);
         sendKeys(barcodeTextField, barcode, ElementsName.Barcode_Tex_tField);
         waitFor(5000);
     }
 
     public String getBarcodeValue() throws Exception {
-        WebElement barcodeValue = driver.findElement(By.id(cust.getProperty("barcodeValue")));
+        WebElement barcodeValue = waitForElementWithID(cust.getProperty("barcodeValue")));
         waitForElement(barcodeValue, ElementsName.Barcode_Code_Value);
         return barcodeValue.getText();
     }
 
     public String getEquipmentAddedPopupText() throws Exception {
-        WebElement equipmentAddedText = driver.findElement(By.id(cust.getProperty("equipmentAddedText")));
+        WebElement equipmentAddedText = waitForElementWithID(cust.getProperty("equipmentAddedText")));
         waitForElement(equipmentAddedText, ElementsName.Equipment_Added_Text);
         return equipmentAddedText.getText();
     }

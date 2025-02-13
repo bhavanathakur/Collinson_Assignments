@@ -15,14 +15,14 @@ public class CycleCountDetailsScreen extends BaseScreen {
     }
 
     public void clickBackBtn() throws Exception {
-        WebElement backBtn = driver.findElement(By.id(cust.getProperty("backBtn")));
+        WebElement backBtn = waitForElementWithID(cust.getProperty("backBtn")));
         waitForElement(backBtn, ElementsName.Cycle_count_details_back_btn);
         clickOn(backBtn, ElementsName.Cycle_count_details_back_btn);
         addLog(Status.INFO, "Clicked Back button");
     }
 
     public void clickHamburgerMenu() throws Exception {
-        WebElement hamburgerMenu = driver.findElement(By.id(cust.getProperty("hamburgerMenu")));
+        WebElement hamburgerMenu = waitForElementWithID(cust.getProperty("hamburgerMenu")));
         waitForElement(hamburgerMenu, ElementsName.Cycle_count_details_Hamburger_Menu);
         clickOn(hamburgerMenu, ElementsName.Cycle_count_details_Hamburger_Menu);
         addLog(Status.INFO, "Clicked hamburger menu ");

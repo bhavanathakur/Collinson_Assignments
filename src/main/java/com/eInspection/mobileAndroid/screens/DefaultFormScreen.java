@@ -13,7 +13,7 @@ public class DefaultFormScreen extends BaseScreen {
 
 
     public void clickCameraIcon() throws Exception {
-        WebElement cameraIcon = driver.findElement(By.id(cust.getProperty("cameraIcon")));
+        WebElement cameraIcon = waitForElementWithID(cust.getProperty("cameraIcon")));
         waitForElement(cameraIcon, ElementsName.Camera_Icon_Activity_Form);
         clickOn(cameraIcon, ElementsName.Camera_Icon_Activity_Form);
         addLog(Status.INFO, "Clicked on Camera icon");
@@ -22,7 +22,7 @@ public class DefaultFormScreen extends BaseScreen {
 
 
     public void clickSubmitFormButton() throws Exception {
-        WebElement submitFormButton = driver.findElement(By.id(cust.getProperty("submitFormButton")));
+        WebElement submitFormButton = waitForElementWithID(cust.getProperty("submitFormButton")));
         waitForElement(submitFormButton, ElementsName.Submit_Form_Button);
         clickOn(submitFormButton, ElementsName.Submit_Form_Button);
         waitFor(2000);
@@ -34,7 +34,7 @@ public class DefaultFormScreen extends BaseScreen {
 //        scrollToLastElement();
         scrollToText("Signature *");
         waitFor(5000);
-        WebElement signatureTab = driver.findElement(By.xpath(cust.getProperty("signatureTab")));
+        WebElement signatureTab = waitForElementWithXPATH(cust.getProperty("signatureTab")));
         waitForElement(signatureTab, ElementsName.Signature_Tab);
         clickOn(signatureTab, ElementsName.Signature_Tab);
         waitFor(5000);
@@ -45,7 +45,7 @@ public class DefaultFormScreen extends BaseScreen {
         waitFor(10000);
         scrollToText("Header");
         waitFor(5000);
-        WebElement headerTab = driver.findElement(By.xpath(cust.getProperty("headerTab")));
+        WebElement headerTab = waitForElementWithXPATH(cust.getProperty("headerTab")));
         waitForElement(headerTab, ElementsName.Header_Tab);
         clickOn(headerTab, ElementsName.Header_Tab);
         waitFor(3000);
@@ -56,7 +56,7 @@ public class DefaultFormScreen extends BaseScreen {
         waitFor(2000);
         scrollToTextPartialMatchWithTextInCenter("Purpose");
         waitFor(5000);
-        WebElement purposeDropdown = driver.findElement(By.id(cust.getProperty("purposeDropdown")));
+        WebElement purposeDropdown = waitForElementWithID(cust.getProperty("purposeDropdown")));
         waitForElement(purposeDropdown, ElementsName.Purpose_Dropdown);
         clickOn(purposeDropdown, ElementsName.Purpose_Dropdown);
         waitFor(3000);
@@ -67,38 +67,38 @@ public class DefaultFormScreen extends BaseScreen {
         waitFor(2000);
         scrollToTextPartialMatchWithTextInCenter("Purpose");
         waitFor(5000);
-        WebElement purposeDropdownRentalValue = driver.findElement(By.id(cust.getProperty("purposeDropdownRentalValue")));
+        WebElement purposeDropdownRentalValue = waitForElementWithID(cust.getProperty("purposeDropdownRentalValue")));
         waitFor(3000);
         return purposeDropdownRentalValue.getText();
     }
 
     public String getDemoRentalDropdownText() throws Exception {
         waitFor(1000);
-        WebElement demoRentalDropdown = driver.findElement(By.xpath(cust.getProperty("demoRentalDropdown")));
+        WebElement demoRentalDropdown = waitForElementWithXPATH(cust.getProperty("demoRentalDropdown")));
         return demoRentalDropdown.getText();
     }
 
     public String getSoldDropdownText() throws Exception {
         waitFor(1000);
-        WebElement soldDropdown = driver.findElement(By.xpath(cust.getProperty("soldDropdown")));
+        WebElement soldDropdown = waitForElementWithXPATH(cust.getProperty("soldDropdown")));
         return soldDropdown.getText();
     }
 
     public String getPurchaseTradeDropdownText() throws Exception {
         waitFor(1000);
-        WebElement purchaseTradeDropdown = driver.findElement(By.xpath(cust.getProperty("purchaseTradeDropdown")));
+        WebElement purchaseTradeDropdown = waitForElementWithXPATH(cust.getProperty("purchaseTradeDropdown")));
         return purchaseTradeDropdown.getText();
     }
 
     public String getTransferDropdownText() throws Exception {
         waitFor(1000);
-        WebElement transferDropdown = driver.findElement(By.xpath(cust.getProperty("transferDropdown")));
+        WebElement transferDropdown = waitForElementWithXPATH(cust.getProperty("transferDropdown")));
         return transferDropdown.getText();
     }
 
     public String getOtherDropdownText() throws Exception {
         waitFor(1000);
-        WebElement otherDropdown = driver.findElement(By.xpath(cust.getProperty("otherDropdown")));
+        WebElement otherDropdown = waitForElementWithXPATH(cust.getProperty("otherDropdown")));
         return otherDropdown.getText();
     }
 
@@ -122,7 +122,7 @@ public class DefaultFormScreen extends BaseScreen {
 
     public void enterDriverName(String dName) throws Exception {
         waitFor(2000);
-        WebElement driverName = driver.findElement(By.xpath(cust.getProperty("NameOnSignature")));
+        WebElement driverName = waitForElementWithXPATH(cust.getProperty("NameOnSignature")));
         waitForElement(driverName, ElementsName.Driver_Name);
         waitFor(2000);
         sendKeys(driverName, dName, ElementsName.Driver_Name);
@@ -132,7 +132,7 @@ public class DefaultFormScreen extends BaseScreen {
 
     public void clickCustomerTab() throws Exception {
         waitFor(2000);
-        WebElement customerTabSign = driver.findElement(By.xpath(cust.getProperty("customerNameSign")));
+        WebElement customerTabSign = waitForElementWithXPATH(cust.getProperty("customerNameSign")));
         waitForElement(customerTabSign, ElementsName.Customer_Name_Signature);
         clickOn(customerTabSign, ElementsName.Customer_Name_Signature);
         waitFor(2000);
@@ -142,7 +142,7 @@ public class DefaultFormScreen extends BaseScreen {
 
     public void enterCustomerName(String customerName) throws Exception {
         waitFor(2000);
-        WebElement nameSign = driver.findElement(By.xpath(cust.getProperty("NameOnSignature")));
+        WebElement nameSign = waitForElementWithXPATH(cust.getProperty("NameOnSignature")));
         waitForElement(nameSign, ElementsName.Customer_Name_Signature);
         waitFor(2000);
         sendKeys(nameSign, customerName, ElementsName.Customer_Name_Signature);
@@ -152,7 +152,7 @@ public class DefaultFormScreen extends BaseScreen {
 
     public void clickYardName() throws Exception {
         waitFor(2000);
-        WebElement yardTab = driver.findElement(By.xpath(cust.getProperty("yardTab")));
+        WebElement yardTab = waitForElementWithXPATH(cust.getProperty("yardTab")));
         waitForElement(yardTab, ElementsName.Yard_Tab);
         waitFor(2000);
         clickOn(yardTab, ElementsName.Yard_Tab);
@@ -162,7 +162,7 @@ public class DefaultFormScreen extends BaseScreen {
 
     public void enterYardName(String yardName) throws Exception {
         waitFor(2000);
-        WebElement nameSign = driver.findElement(By.xpath(cust.getProperty("NameOnSignature")));
+        WebElement nameSign = waitForElementWithXPATH(cust.getProperty("NameOnSignature")));
         waitForElement(nameSign, ElementsName.YardName);
         waitFor(2000);
         sendKeys(nameSign, yardName, ElementsName.Yard_Name_Signature);
@@ -172,14 +172,14 @@ public class DefaultFormScreen extends BaseScreen {
 
     public void performSign() throws Exception {
         waitFor(10000);
-        WebElement signaturePad = driver.findElement(By.xpath(cust.getProperty("signaturePad")));
+        WebElement signaturePad = waitForElementWithXPATH(cust.getProperty("signaturePad")));
         waitForElement(signaturePad, ElementsName.Signature_Pad);
         dragAndDrop(signaturePad, -300, 0, 300, 0);
     }
 
     public void clickSubmitSignatureButton() throws Exception {
         waitFor(5000);
-        WebElement signatureSubmitButton = driver.findElement(By.xpath(cust.getProperty("signatureSubmitButton")));
+        WebElement signatureSubmitButton = waitForElementWithXPATH(cust.getProperty("signatureSubmitButton")));
         waitForElement(signatureSubmitButton, ElementsName.Signature_Submit_Button);
         clickOn(signatureSubmitButton, ElementsName.Signature_Submit_Button);
         addLog(Status.INFO, "Clicked on Signature Submit button");
@@ -188,7 +188,7 @@ public class DefaultFormScreen extends BaseScreen {
 
     public void clickYesButtonForServiceOrder() throws Exception {
         waitFor(5000);
-        WebElement yesButtonOfServiceOrder = driver.findElement(By.xpath(cust.getProperty("yesButtonOfServiceOrder")));
+        WebElement yesButtonOfServiceOrder = waitForElementWithXPATH(cust.getProperty("yesButtonOfServiceOrder")));
         waitForElement(yesButtonOfServiceOrder, ElementsName.Yes_Button_Service_Order);
         clickOn(yesButtonOfServiceOrder, ElementsName.Yes_Button_Service_Order);
         addLog(Status.INFO, "Clicked on Yes Button of ServiceOrder");
@@ -197,7 +197,7 @@ public class DefaultFormScreen extends BaseScreen {
 
 
     public String getActivitySuccessPopUp() throws Exception {
-        WebElement activitySuccessPopup = driver.findElement(By.xpath(cust.getProperty("activitySuccessPopup")));
+        WebElement activitySuccessPopup = waitForElementWithXPATH(cust.getProperty("activitySuccessPopup")));
         waitForElement(activitySuccessPopup, ElementsName.Activity_Success_Button);
         waitFor(8000);
         return activitySuccessPopup.getText();
@@ -205,7 +205,7 @@ public class DefaultFormScreen extends BaseScreen {
 
     public void clickSignatureOkButton() throws Exception {
         waitFor(3000);
-        WebElement activityOkButton = driver.findElement(By.id(cust.getProperty("signatureWarningOkButton")));
+        WebElement activityOkButton = waitForElementWithID(cust.getProperty("signatureWarningOkButton")));
         waitForElement(activityOkButton, ElementsName.Activity_Okay_Button);
         waitFor(5000);
         clickOn(activityOkButton, ElementsName.Activity_Okay_Button);
@@ -215,8 +215,8 @@ public class DefaultFormScreen extends BaseScreen {
 
     public void clickOkButton() throws Exception {
         waitFor(10000);
-//        WebElement submitButton = driver.findElement(By.xpath(cust.getProperty("OkButton")));
-        WebElement submitButton = driver.findElement(By.xpath("//android.widget.TextView[@text='Ok']"));
+//        WebElement submitButton = waitForElementWithXPATH(cust.getProperty("OkButton")));
+        WebElement submitButton = waitForElementWithXPATH("//android.widget.TextView[@text='Ok']"));
         waitForElement(submitButton, ElementsName.Ok_Button_Inspection_Form);
         clickOn(submitButton, ElementsName.Ok_Button_Inspection_Form);
 
@@ -228,7 +228,7 @@ public class DefaultFormScreen extends BaseScreen {
 
     public void signatureMissingPopupOKBtn() throws Exception {
         waitFor(10000);
-        WebElement submitButton = driver.findElement(By.xpath(cust.getProperty("OkButton")));
+        WebElement submitButton = waitForElementWithXPATH(cust.getProperty("OkButton")));
         waitForElement(submitButton, ElementsName.Ok_Button_Inspection_Form);
         clickOn(submitButton, ElementsName.Ok_Button_Inspection_Form);
         addLog(Status.INFO, "Clicked on Ok button");
@@ -238,7 +238,7 @@ public class DefaultFormScreen extends BaseScreen {
     public void clickYesOnSOAlreadyGenerated() throws Exception {
         try {
             waitFor(2000);
-            WebElement yesButton = driver.findElement(By.xpath(cust.getProperty("yesButtonSOAlreadyGenerated")));
+            WebElement yesButton = waitForElementWithXPATH(cust.getProperty("yesButtonSOAlreadyGenerated")));
             waitForElement(yesButton, ElementsName.Yes_Button_S0_Already_Generated);
             clickOn(yesButton, ElementsName.Yes_Button_S0_Already_Generated);
             addLog(Status.INFO, "Clicked on Yes button on Service Order already generated dialog");
@@ -250,11 +250,11 @@ public class DefaultFormScreen extends BaseScreen {
         }
     }
 
-    public void clickLinkedIdHeader() throws Exception{
+    public void clickLinkedIdHeader() throws Exception {
         waitFor(10000);
         scrollToText("Linked ID");
         waitFor(5000);
-        WebElement linkedIdTab = driver.findElement(By.xpath(cust.getProperty("linkedIdTab")));
+        WebElement linkedIdTab = waitForElementWithXPATH(cust.getProperty("linkedIdTab")));
         waitForElement(linkedIdTab, ElementsName.LinkedId_Tab);
         clickOn(linkedIdTab, ElementsName.LinkedId_Tab);
         waitFor(3000);
@@ -262,31 +262,31 @@ public class DefaultFormScreen extends BaseScreen {
 
     }
 
-    public void clickLinkedIdToggleSwitch() throws Exception{
+    public void clickLinkedIdToggleSwitch() throws Exception {
         waitFor(2000);
-        WebElement linkedIdSwitch = driver.findElement(By.xpath(cust.getProperty("linkedIdSwitch")));
+        WebElement linkedIdSwitch = waitForElementWithXPATH(cust.getProperty("linkedIdSwitch")));
         waitForElement(linkedIdSwitch, ElementsName.LinkedId_Switch_Toggle);
         clickOn(linkedIdSwitch, ElementsName.LinkedId_Switch_Toggle);
         waitFor(3000);
         addLog(Status.INFO, "Clicked on LinkedId Switch");
     }
 
-    public Boolean isRestrictDialogDisplayed() throws Exception{
-        WebElement warningDialog = driver.findElement(By.id(cust.getProperty("warningDialog")));
+    public Boolean isRestrictDialogDisplayed() throws Exception {
+        WebElement warningDialog = waitForElementWithID(cust.getProperty("warningDialog")));
         waitFor(3000);
         return warningDialog.isDisplayed();
     }
 
 
-    public void clickOk() throws Exception{
-        WebElement warningDialog = driver.findElement(By.id(cust.getProperty("okWarningDialog")));
-        waitForElement(warningDialog,ElementsName.Warning_Dialog);
-        clickOn(warningDialog,ElementsName.Warning_Dialog);
+    public void clickOk() throws Exception {
+        WebElement warningDialog = waitForElementWithID(cust.getProperty("okWarningDialog")));
+        waitForElement(warningDialog, ElementsName.Warning_Dialog);
+        clickOn(warningDialog, ElementsName.Warning_Dialog);
         waitFor(2000);
     }
 
-    public String getRestrictToggleText() throws Exception{
-        WebElement restrictToggleText = driver.findElement(By.xpath(cust.getProperty("restrictToggle")));
+    public String getRestrictToggleText() throws Exception {
+        WebElement restrictToggleText = waitForElementWithXPATH(cust.getProperty("restrictToggle")));
         return restrictToggleText.getText();
     }
 }

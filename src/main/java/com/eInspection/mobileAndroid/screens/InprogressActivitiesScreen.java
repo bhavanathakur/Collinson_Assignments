@@ -24,7 +24,7 @@ public class InprogressActivitiesScreen extends BaseScreen {
     }
 
     public String getInprogressTractionId() throws Exception {
-        WebElement transactionId = driver.findElement(By.xpath(cust.getProperty("transactionId")));
+        WebElement transactionId = waitForElementWithXPATH(cust.getProperty("transactionId")));
         waitForElement(transactionId, ElementsName.Transaction_id);
         waitFor(2000);
         String tid;
@@ -34,7 +34,7 @@ public class InprogressActivitiesScreen extends BaseScreen {
     }
 
     public String getInprogressActivityName() throws Exception {
-        WebElement transactionId = driver.findElement(By.xpath(cust.getProperty("transactionId")));
+        WebElement transactionId = waitForElementWithXPATH(cust.getProperty("transactionId")));
         waitForElement(transactionId, ElementsName.Transaction_id);
         waitFor(2000);
         String tid;
@@ -44,7 +44,7 @@ public class InprogressActivitiesScreen extends BaseScreen {
     }
 
     public void clickThreeDotMenu() throws Exception {
-        WebElement inprogressActivityMenu = driver.findElement(By.id(cust.getProperty("inprogressActivityMenu")));
+        WebElement inprogressActivityMenu = waitForElementWithID(cust.getProperty("inprogressActivityMenu")));
         waitForElement(inprogressActivityMenu, ElementsName.Inprogress_Activity_Menu);
         waitFor(2000);
         clickOn(inprogressActivityMenu, ElementsName.Inprogress_Activity_Menu);
@@ -53,7 +53,7 @@ public class InprogressActivitiesScreen extends BaseScreen {
     }
 
     public void clickContinueOption() throws Exception {
-        WebElement continueOption = driver.findElement(By.id(cust.getProperty("continueOption")));
+        WebElement continueOption = waitForElementWithID(cust.getProperty("continueOption")));
         waitForElement(continueOption, ElementsName.Continue_Option);
         waitFor(2000);
         clickOn(continueOption, ElementsName.Continue_Option);
@@ -62,7 +62,7 @@ public class InprogressActivitiesScreen extends BaseScreen {
     }
 
     public void clickSubmitOption() throws Exception {
-        WebElement submitOption = driver.findElement(By.id(cust.getProperty("submitOption")));
+        WebElement submitOption = waitForElementWithID(cust.getProperty("submitOption")));
         waitForElement(submitOption, ElementsName.Submit_Option);
         waitFor(2000);
         clickOn(submitOption, ElementsName.Submit_Option);
@@ -70,7 +70,7 @@ public class InprogressActivitiesScreen extends BaseScreen {
     }
 
     public void clickDeleteOption() throws Exception {
-        WebElement deleteOption = driver.findElement(By.id(cust.getProperty("deleteOption")));
+        WebElement deleteOption = waitForElementWithID(cust.getProperty("deleteOption")));
         waitForElement(deleteOption, ElementsName.Delete_Option);
         waitFor(2000);
         clickOn(deleteOption, ElementsName.Delete_Option);

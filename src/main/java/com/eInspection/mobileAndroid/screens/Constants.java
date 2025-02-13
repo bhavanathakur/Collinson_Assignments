@@ -3,8 +3,8 @@ package com.eInspection.mobileAndroid.screens;
 import java.io.File;
 
 public class Constants extends BaseScreen {
-    public static final long EXPLICIT_WAIT = 40;
-    public static final long IMPLICIT_WAIT = 8;
+    public static final long EXPLICIT_WAIT = 20;
+    public static final long IMPLICIT_WAIT = 5;
 
     public static final String OUTPUT_FOLDER = "./Reports/";
     public static final String ConfigFile_Path = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "java" + File.separator + "com" + File.separator + "eInspection" + File.separator + "mobileAndroid" + File.separator + "config" + File.separator + "config.properties";
@@ -18,8 +18,8 @@ public class Constants extends BaseScreen {
         if (invokeByClient) {
             return "C:" + File.separator + "Automation" + File.separator + "eInspectionAndroidApk" + File.separator + "eInspectionPlus.apk";
         } else {
-            return "C:" + File.separator + "Automation" + File.separator + "eInspectionAndroidApk" + File.separator + "eInspectionPlus.apk";
-//            return "D:\\eInspectionPlus.apk";
+//            return "C:" + File.separator + "Automation" + File.separator + "eInspectionAndroidApk" + File.separator + "eInspectionPlus.apk";
+            return "D:\\eInspectionPlus.apk";
         }
     }
 

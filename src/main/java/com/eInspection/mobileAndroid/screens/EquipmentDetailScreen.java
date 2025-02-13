@@ -20,7 +20,7 @@ public class EquipmentDetailScreen extends BaseScreen {
 
 
     public void clickActionButton() throws Exception {
-        WebElement actionButton = driver.findElement(By.id(cust.getProperty("actionButton")));
+        WebElement actionButton = waitForElementWithID(cust.getProperty("actionButton")));
         waitForElement(actionButton, ElementsName.Action_button);
         clickOn(actionButton, ElementsName.Action_button);
         addLog(Status.INFO, "Clicked on action button.");
@@ -28,14 +28,14 @@ public class EquipmentDetailScreen extends BaseScreen {
     }
 
     public String getOwnershipStatus() {
-        WebElement ownerShipStatusText = driver.findElement(By.id(cust.getProperty("ownerShipStatusText")));
+        WebElement ownerShipStatusText = waitForElementWithID(cust.getProperty("ownerShipStatusText")));
         return ownerShipStatusText.getText();
 
     }
 
     public boolean checkAutoRentReadyToggle() {
         try {
-            WebElement rentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
+            WebElement rentReadyToggle = waitForElementWithID(cust.getProperty("rentReadyToggle")));
             return rentReadyToggle.isDisplayed();
         } catch (Exception e) {
             System.out.println("Auto rent ready toggle is not present");
@@ -45,14 +45,14 @@ public class EquipmentDetailScreen extends BaseScreen {
 
     }
 
-    public boolean isRentReadyToggleDisplayed() throws Exception{
+    public boolean isRentReadyToggleDisplayed() throws Exception {
 
         int maxScrollAttempts = 2;
         int attempt = 0;
 
         while (attempt < maxScrollAttempts) {
             try {
-                WebElement rentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
+                WebElement rentReadyToggle = waitForElementWithID(cust.getProperty("rentReadyToggle")));
                 if (rentReadyToggle.isDisplayed()) {
                     return true;
                 }
@@ -70,18 +70,18 @@ public class EquipmentDetailScreen extends BaseScreen {
 
     public boolean checkRentReadyToggleIsDisabled() {
         try {
-            WebElement disabledRentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
+            WebElement disabledRentReadyToggle = waitForElementWithID(cust.getProperty("rentReadyToggle")));
             return !disabledRentReadyToggle.isEnabled();
         } catch (Exception e) {
             System.out.println("Rent ready toggle is not disabled");
-            addLog(Status.FAIL,"Rent ready toggle is not disabled");
+            addLog(Status.FAIL, "Rent ready toggle is not disabled");
             return false;
         }
     }
 
     public boolean checkRentReadyToggleIsEnabled() {
         try {
-            WebElement enabledRentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
+            WebElement enabledRentReadyToggle = waitForElementWithID(cust.getProperty("rentReadyToggle")));
             return enabledRentReadyToggle.isEnabled();
         } catch (Exception e) {
             System.out.println("Rent ready toggle is not disabled");
@@ -90,14 +90,14 @@ public class EquipmentDetailScreen extends BaseScreen {
     }
 
     public String getRentalLineStatus() {
-        WebElement rentalLineStatusText = driver.findElement(By.id(cust.getProperty("ownerShipStatusText")));
+        WebElement rentalLineStatusText = waitForElementWithID(cust.getProperty("ownerShipStatusText")));
         return rentalLineStatusText.getText();
 
     }
 
 
     public void clickDownloadOfflineButton() throws Exception {
-        WebElement downloadOfflineButton = driver.findElement(By.xpath(cust.getProperty("downloadOfflineButton")));
+        WebElement downloadOfflineButton = waitForElementWithXPATH(cust.getProperty("downloadOfflineButton")));
         waitForElement(downloadOfflineButton, ElementsName.Download_Offline_Button);
         clickOn(downloadOfflineButton, ElementsName.Download_Offline_Button);
         addLog(Status.INFO, "Clicked on Download Offline button.");
@@ -119,7 +119,7 @@ public class EquipmentDetailScreen extends BaseScreen {
     public String getDownloadSuccessMessage() throws Exception {
 
         waitFor(5000);
-        WebElement successDownloadMessage = driver.findElement(By.xpath(cust.getProperty("successDownloadMessage")));
+        WebElement successDownloadMessage = waitForElementWithXPATH(cust.getProperty("successDownloadMessage")));
         waitForElement(successDownloadMessage, ElementsName.SuccessServiceOrderMessage);
         String successString = successDownloadMessage.getText();
         return successString;
@@ -127,7 +127,7 @@ public class EquipmentDetailScreen extends BaseScreen {
 
     public void clickOkButton() throws Exception {
         waitFor(5000);
-        WebElement okButtonForSuccessDownload = driver.findElement(By.xpath(cust.getProperty("okButtonForSuccessDownload")));
+        WebElement okButtonForSuccessDownload = waitForElementWithXPATH(cust.getProperty("okButtonForSuccessDownload")));
         waitForElement(okButtonForSuccessDownload, ElementsName.Ok_Button_Download_Offline);
         clickOn(okButtonForSuccessDownload, ElementsName.Ok_Button_Download_Offline);
         addLog(Status.INFO, "Clicked on Ok button on Download offline popup");
@@ -137,7 +137,7 @@ public class EquipmentDetailScreen extends BaseScreen {
     public void clickOnBackButton() throws Exception {
 
         waitFor(3000);
-        WebElement backButtonDashBoard = driver.findElement(By.xpath(cust.getProperty("backButtonDashBoard")));
+        WebElement backButtonDashBoard = waitForElementWithXPATH(cust.getProperty("backButtonDashBoard")));
         waitFor(2000);
         backButtonDashBoard.click();
         addLog(Status.INFO, "Clicked on back button");
@@ -145,7 +145,7 @@ public class EquipmentDetailScreen extends BaseScreen {
     }
 
     public void clickBarcodeScanButton() throws Exception {
-        WebElement barcodeScanBtn = driver.findElement(By.id(cust.getProperty("barcodeScanBtn")));
+        WebElement barcodeScanBtn = waitForElementWithID(cust.getProperty("barcodeScanBtn")));
         waitForElement(barcodeScanBtn, ElementsName.Barcode_Scan_Button);
         clickOn(barcodeScanBtn, ElementsName.Barcode_Scan_Button);
         addLog(Status.INFO, "Clicked  barcode scan Button");
@@ -153,28 +153,29 @@ public class EquipmentDetailScreen extends BaseScreen {
     }
 
     public String getBarcodeNumberUpdateMsg() {
-        WebElement barcodeUpdateMsg = driver.findElement(By.id(cust.getProperty("barcodeUpdateMsg")));
+        WebElement barcodeUpdateMsg = waitForElementWithID(cust.getProperty("barcodeUpdateMsg")));
         waitForElement(barcodeUpdateMsg, ElementsName.Barcode_update_msg);
         return barcodeUpdateMsg.getText();
 
     }
 
     public void clickBarcodeUpdatePopupOkButton() throws Exception {
-        WebElement barcodeUpdateMsgOkBtn = driver.findElement(By.id(cust.getProperty("barcodeUpdateMsgOkBtn")));
+        WebElement barcodeUpdateMsgOkBtn = waitForElementWithID(cust.getProperty("barcodeUpdateMsgOkBtn")));
         waitForElement(barcodeUpdateMsgOkBtn, ElementsName.Barcode_Update_Msg_Ok_Btn);
         clickOn(barcodeUpdateMsgOkBtn, ElementsName.Barcode_Update_Msg_Ok_Btn);
         addLog(Status.INFO, "Clicked  barcode scan Button");
         waitFor(5000);
     }
-    public void clickEquipmentHistoryIcon() throws Exception{
+
+    public void clickEquipmentHistoryIcon() throws Exception {
         waitFor(1000);
-        WebElement equipmentHistoryIcon = driver.findElement(By.xpath(cust.getProperty("equipmentHistoryIcon")));
+        WebElement equipmentHistoryIcon = waitForElementWithXPATH(cust.getProperty("equipmentHistoryIcon")));
         waitForElement(equipmentHistoryIcon, ElementsName.Equipment_History_Icon);
         clickOn(equipmentHistoryIcon, ElementsName.Equipment_History_Icon);
         waitFor(4000);
     }
 
-    public void checkUpdateRentalLineStatus(String initialRentalLineStatus) throws Exception{
+    public void checkUpdateRentalLineStatus(String initialRentalLineStatus) throws Exception {
 //        if ((customerConfiguration.updateRentContractLineToggle()).equals("OFF")) {
 //            scrollToLastElement();
 //            softAssertion(getOwnershipStatus(), initialRentalLineStatus, "Rental Line Status is not updated, as expected", "Failed, Rental Line status is updated", softAssert);
@@ -184,20 +185,21 @@ public class EquipmentDetailScreen extends BaseScreen {
 
     }
 
-    public Boolean isRentalContractDisplayed() throws Exception{
+    public Boolean isRentalContractDisplayed() throws Exception {
         int maxScrollAttempts = 2;
         int attempt = 0;
 
         while (attempt < maxScrollAttempts) {
-        try {
-            WebElement rentalContract = driver.findElement(By.xpath(cust.getProperty("rentalContract")));
-            waitForElement(rentalContract, ElementsName.Rental_Contract);
-            if(rentalContract.isDisplayed()){
-                return true;
+            try {
+                WebElement rentalContract = waitForElementWithXPATH(cust.getProperty("rentalContract")));
+                waitForElement(rentalContract, ElementsName.Rental_Contract);
+                if (rentalContract.isDisplayed()) {
+                    return true;
+                }
+            } catch (NoSuchElementException e) {
+                addLog(Status.INFO, "Rental Contract is not displayed, scrolling...");
             }
-        }catch (NoSuchElementException e) {
-            addLog(Status.INFO, "Rental Contract is not displayed, scrolling...");
-        } scrollToLastElement();
+            scrollToLastElement();
             waitFor(2000);
             attempt++;
         }
@@ -206,21 +208,22 @@ public class EquipmentDetailScreen extends BaseScreen {
     }
 
 
-    public Boolean isRentalLineStatusDisplayed() throws Exception{
+    public Boolean isRentalLineStatusDisplayed() throws Exception {
 
         int maxScrollAttempts = 2;
         int attempt = 0;
 
         while (attempt < maxScrollAttempts) {
             try {
-                WebElement rentalLineStatusDisplayed = driver.findElement(By.xpath(cust.getProperty("rentalLineStatus")));
-                waitForElement(rentalLineStatusDisplayed,ElementsName.Rental_Line_Status);
-                if(rentalLineStatusDisplayed.isDisplayed()){
+                WebElement rentalLineStatusDisplayed = waitForElementWithXPATH(cust.getProperty("rentalLineStatus")));
+                waitForElement(rentalLineStatusDisplayed, ElementsName.Rental_Line_Status);
+                if (rentalLineStatusDisplayed.isDisplayed()) {
                     return true;
                 }
-            }catch (NoSuchElementException e) {
+            } catch (NoSuchElementException e) {
                 addLog(Status.INFO, "Rental Line Status is not displayed, scrolling...");
-            } scrollToLastElement();
+            }
+            scrollToLastElement();
             waitFor(2000);
             attempt++;
         }
@@ -228,8 +231,6 @@ public class EquipmentDetailScreen extends BaseScreen {
         return false;
 
     }
-
-
 
 
 }

@@ -16,7 +16,7 @@ public class SearchResultScreen extends BaseScreen {
 
 
     public void enterSearchText(String searchText) throws Exception {
-        WebElement search = driver.findElement(By.id(cust.getProperty("search")));
+        WebElement search = waitForElementWithID(cust.getProperty("search")));
         waitForElement(search, ElementsName.Search);
         clickOn(search, ElementsName.Search);
         sendKeys(search, searchText, ElementsName.Search);
@@ -25,13 +25,13 @@ public class SearchResultScreen extends BaseScreen {
     }
 
     public Boolean isSerialNumberUnavailable() throws Exception {
-        WebElement searchResult = driver.findElement(By.xpath(cust.getProperty("searchResult")));
+        WebElement searchResult = waitForElementWithXPATH(cust.getProperty("searchResult")));
         waitForElement(searchResult, ElementsName.Search_Result);
         return searchResult.isDisplayed();
     }
 
     public void selectAddEquipmentRadioButton() throws Exception {
-        WebElement addNewEquipmentRadioButton = driver.findElement(By.id(cust.getProperty("addNewEquipmentRadioButton")));
+        WebElement addNewEquipmentRadioButton = waitForElementWithID(cust.getProperty("addNewEquipmentRadioButton")));
         waitForElement(addNewEquipmentRadioButton, ElementsName.Add_New_Equipment_Radio_Button);
         clickOn(addNewEquipmentRadioButton, ElementsName.Add_New_Equipment_Radio_Button);
         addLog(Status.INFO, "Clicked add New Equipment Radio Button.");
@@ -40,7 +40,7 @@ public class SearchResultScreen extends BaseScreen {
 
 
     public void enterUnitSearchText(String unitSearchText) throws Exception {
-        WebElement unitSearch = driver.findElement(By.id(cust.getProperty("search")));
+        WebElement unitSearch = waitForElementWithID(cust.getProperty("search")));
         waitForElement(unitSearch, ElementsName.Unit_Search_Text);
         clickOn(unitSearch, ElementsName.Unit_Search_Text);
         sendKeys(unitSearch, unitSearchText, ElementsName.Unit_Search_Text);
@@ -51,14 +51,14 @@ public class SearchResultScreen extends BaseScreen {
     public void clickSearchedUnitNumber(String searchedUnit) throws Exception {
         waitFor(2000);
         String xpathTemplate = cust.getProperty("searchedUnitNumber");
-        WebElement searchedUnitNumber = driver.findElement(By.xpath(String.format(xpathTemplate, searchedUnit)));
+        WebElement searchedUnitNumber = waitForElementWithXPATH(String.format(xpathTemplate, searchedUnit)));
         waitFor(2000);
         waitForElement(searchedUnitNumber, ElementsName.Searched_Unit_Number);
         clickOn(searchedUnitNumber, ElementsName.Searched_Unit_Number);
         waitFor(6000);
     }
 
-    public boolean isSearchedUnitNumberDisplayed(String searchedUnit) throws Exception{
+    public boolean isSearchedUnitNumberDisplayed(String searchedUnit) throws Exception {
 
         int maxScrollAttempts = 1;
         int attempt = 0;
@@ -66,7 +66,7 @@ public class SearchResultScreen extends BaseScreen {
         while (attempt < maxScrollAttempts) {
             try {
                 String xpathTemplate = cust.getProperty("searchedUnitNumber");
-                WebElement searchedUnitNumber = driver.findElement(By.xpath(String.format(xpathTemplate, searchedUnit)));
+                WebElement searchedUnitNumber = waitForElementWithXPATH(String.format(xpathTemplate, searchedUnit)));
                 waitForElement(searchedUnitNumber, ElementsName.Searched_Unit_Number);
                 if (searchedUnitNumber.isDisplayed()) {
                     return true;
@@ -85,7 +85,7 @@ public class SearchResultScreen extends BaseScreen {
 
     public String getBarcodeNumber(String barcode) {
         String xpathTemplate = cust.getProperty("barcodeNumber");
-        WebElement barcodeNumber = driver.findElement(By.xpath(String.format(xpathTemplate, barcode)));
+        WebElement barcodeNumber = waitForElementWithXPATH(String.format(xpathTemplate, barcode)));
         String barcodeArr[] = barcodeNumber.getText().split(":");
         System.out.println(barcodeArr);
         return barcodeArr[1];
@@ -94,12 +94,12 @@ public class SearchResultScreen extends BaseScreen {
     }
 
     public void clickFirstEntry() {
-        WebElement firstEntry = driver.findElement(By.xpath(prop.getProperty("android.widget.LinearLayout[1]")));
+        WebElement firstEntry = waitForElementWithXPATH(prop.getProperty("android.widget.LinearLayout[1]")));
         firstEntry.click();
     }
 
     public void enterSerialSearchText(String serialNumberText) throws Exception {
-        WebElement unknownSerialNumber = driver.findElement(By.id(cust.getProperty("search")));
+        WebElement unknownSerialNumber = waitForElementWithID(cust.getProperty("search")));
         waitForElement(unknownSerialNumber, ElementsName.Serial_Number_TextBox);
         clickOn(unknownSerialNumber, ElementsName.Serial_Number_TextBox);
         sendKeys(unknownSerialNumber, serialNumberText, ElementsName.Serial_Number_TextBox);
@@ -109,20 +109,20 @@ public class SearchResultScreen extends BaseScreen {
 
     //    public void clickSearchedUnitNumber(String searchedUnit) throws Exception {
 //        String xpathTemplate = cust.getProperty("searchedUnitNumber");
-//        WebElement searchedUnitNumber = driver.findElement(By.xpath(String.format(xpathTemplate, searchedUnit)));
+//        WebElement searchedUnitNumber = waitForElementWithXPATH(String.format(xpathTemplate, searchedUnit)));
 //        waitForElement(searchedUnitNumber, ElementsName.Searched_Unit_Number);
 //        clickOn(searchedUnitNumber, ElementsName.Searched_Unit_Number);
 //        waitFor(4000);
 //    }
     public void selectCriteria() throws Exception {
-        WebElement criteriaSelected = driver.findElement(By.id("com.eemphasys.einspectionplus:id/lytManufacturer"));
+        WebElement criteriaSelected = waitForElementWithID("com.eemphasys.einspectionplus:id/lytManufacturer"));
         waitForElement(criteriaSelected, ElementsName.Selected_criteria);
         clickOn(criteriaSelected, ElementsName.Selected_criteria);
         waitFor(4000);
     }
 
     public void enterManufacturerName(String manufacturerName) throws Exception {
-        WebElement manufacturerSearchBox = driver.findElement(By.id(cust.getProperty("searchByFormNameBox")));
+        WebElement manufacturerSearchBox = waitForElementWithID(cust.getProperty("searchByFormNameBox")));
         waitForElement(manufacturerSearchBox, ElementsName.Manufacturer_TextBox);
         clickOn(manufacturerSearchBox, ElementsName.Manufacturer_TextBox);
         sendKeys(manufacturerSearchBox, manufacturerName, ElementsName.Manufacturer_TextBox);
@@ -131,12 +131,12 @@ public class SearchResultScreen extends BaseScreen {
     }
 
     public void selectFirstManufacturerEntry() {
-        WebElement firstEntry = driver.findElement(By.id(cust.getProperty("manufacturerFirstEntry")));
+        WebElement firstEntry = waitForElementWithID(cust.getProperty("manufacturerFirstEntry")));
         firstEntry.click();
     }
 
-    public String isExpiredStatusDisplayed() throws Exception{
-        WebElement expiredStatus = driver.findElement(By.xpath(cust.getProperty("expiredStatus")));
+    public String isExpiredStatusDisplayed() throws Exception {
+        WebElement expiredStatus = waitForElementWithXPATH(cust.getProperty("expiredStatus")));
         return expiredStatus.getText();
     }
 

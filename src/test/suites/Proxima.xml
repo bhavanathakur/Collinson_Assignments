@@ -8,7 +8,7 @@
 
         <classes>
             <!--            <class name="com.eInspection.mobileAndroid.Test.LoginTest"/>-->
-            <!--            <class name="com.eInspection.mobileAndroid.Test.AddEquipmentTest"/>-->
+            <class name="com.eInspection.mobileAndroid.Test.AddEquipmentTest"/>
             <!--            <class name="com.eInspection.mobileAndroid.Test.CheckinActivityTest"/>-->
             <!--            <class name="com.eInspection.mobileAndroid.Test.CheckoutActivityTest"/>-->
             <!--            <class name="com.eInspection.mobileAndroid.Test.InspectionActivityTest"/>-->
@@ -23,9 +23,9 @@
             <!--            <class name="com.eInspection.mobileAndroid.Test.SendingCollectDiagnosticsTest"/>-->
             <!--            <class name="com.eInspection.mobileAndroid.Test.ResendEmailTest"/>-->
             <!--            <class name="com.eInspection.mobileAndroid.Test.MeterUpdateWithoutSOTest"/>-->
-            <class name="com.eInspection.mobileAndroid.Test.CheckinActivityUnknownSerialNoTest"/>
-            <class name="com.eInspection.mobileAndroid.Test.ValidateBarcodeFromUnitConfigTest"/>
-            <class name="com.eInspection.mobileAndroid.Test.AddEquipmentTest"/>
+            <!--            <class name="com.eInspection.mobileAndroid.Test.CheckinActivityUnknownSerialNoTest"/>-->
+            <!--            <class name="com.eInspection.mobileAndroid.Test.ValidateBarcodeFromUnitConfigTest"/>-->
+            <!--            <class name="com.eInspection.mobileAndroid.Test.AddEquipmentTest"/>-->
 
         </classes>
     </test>

@@ -100,7 +100,7 @@ public class BaseScreen {
 
         try {
             driver = new AndroidDriver(new URL(" http://127.0.0.1:4723/"), options);
-            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Constants.IMPLICIT_WAIT));
+//            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Constants.IMPLICIT_WAIT));
 //            wait = new WebDriverWait(driver, Duration.ofSeconds(Constants.EXPLICIT_WAIT));
         } catch (MalformedURLException e) {
             e.printStackTrace(); // Or handle the exception in a meaningful way
@@ -325,16 +325,33 @@ public class BaseScreen {
             throw e;
         }
     }
-//    public void waitForElement(WebElement element, String elementName) {
-//        try {
-//            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(Constants.EXPLICIT_WAIT));
-//            wait.until(ExpectedConditions.visibilityOf(element));
-//            wait.until(ExpectedConditions.elementToBeClickable(element));
-//        } catch (Exception e) {
-////            addLog(Status.FAIL, Constants.ErrorMessage);
-//            throw e;
-//        }
-//    }
+
+    public WebElement waitForElementWithID(String element, String elementName) {
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+            WebElement Ele = wait.until(ExpectedConditions.elementToBeClickable(By.id(element)));
+            System.out.println("Clicked on element");
+
+            return Ele;
+        } catch (Exception e) {
+            failureMessage = elementName + Constants.ErrorMessage;
+            addLog(Status.FAIL, failureMessage);
+            throw e;
+        }
+    }
+
+    public WebElement waitForElementWithXPATH(String element, String elementName) {
+        try {
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+            WebElement Ele = wait.until(ExpectedConditions.elementToBeClickable(By.id(element)));
+//            wait.until(ExpectedConditions.elementToBeClickable(By.xpath(element)));
+            return Ele;
+        } catch (Exception e) {
+            failureMessage = elementName + Constants.ErrorMessage;
+            addLog(Status.FAIL, failureMessage);
+            throw e;
+        }
+    }
 
     // Method to tap on text
     public void tapOnText(WebElement driver, String text) {

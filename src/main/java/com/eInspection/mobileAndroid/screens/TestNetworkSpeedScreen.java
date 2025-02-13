@@ -14,7 +14,7 @@ public class TestNetworkSpeedScreen extends BaseScreen {
 
 
     public void clickSendReportBtn() throws Exception {
-        WebElement sendReportBtn = driver.findElement(By.id(cust.getProperty("sendReportBtn")));
+        WebElement sendReportBtn = waitForElementWithID(cust.getProperty("sendReportBtn")));
         waitForElement(sendReportBtn, ElementsName.Send_Report_Btn);
         clickOn(sendReportBtn, ElementsName.Send_Report_Btn);
         addLog(Status.INFO, "Clicked on send report btn.");
@@ -22,7 +22,7 @@ public class TestNetworkSpeedScreen extends BaseScreen {
     }
 
     public void clickTestAgainBtn() throws Exception {
-        WebElement testAgainBtn = driver.findElement(By.xpath(cust.getProperty("testAgainBtn")));
+        WebElement testAgainBtn = waitForElementWithXPATH(cust.getProperty("testAgainBtn")));
         waitForElement(testAgainBtn, ElementsName.Test_Again_Btn);
         clickOn(testAgainBtn, ElementsName.Test_Again_Btn);
         addLog(Status.INFO, "Clicked on Test again btn.");
@@ -30,21 +30,21 @@ public class TestNetworkSpeedScreen extends BaseScreen {
     }
 
     public String getTestCompletedText() {
-        WebElement testCompletedText = driver.findElement(By.xpath(cust.getProperty("testCompletedText")));
+        WebElement testCompletedText = waitForElementWithXPATH(cust.getProperty("testCompletedText")));
         waitForElement(testCompletedText, ElementsName.Test_Completed_Text);
         return testCompletedText.getText();
 
     }
 
     public Boolean checkTestCompletedText() {
-        WebElement testCompletedText = driver.findElement(By.xpath(cust.getProperty("testCompletedText")));
+        WebElement testCompletedText = waitForElementWithXPATH(cust.getProperty("testCompletedText")));
         waitForElement(testCompletedText, ElementsName.Test_Completed_Text);
         return testCompletedText.isDisplayed();
 
     }
 
     public boolean checkDiagnosticsZipAttachment() {
-        WebElement diagnosticsZipAttachment = driver.findElement(By.xpath(cust.getProperty("diagnosticsZipAttachment")));
+        WebElement diagnosticsZipAttachment = waitForElementWithXPATH(cust.getProperty("diagnosticsZipAttachment")));
         waitForElement(diagnosticsZipAttachment, ElementsName.Diagnostics_Attachment_zip);
         return diagnosticsZipAttachment.isDisplayed();
 
