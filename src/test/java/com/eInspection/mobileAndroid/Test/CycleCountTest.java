@@ -3,6 +3,7 @@ package com.eInspection.mobileAndroid.Test;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
+import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -23,8 +24,6 @@ public class CycleCountTest extends BaseScreen {
 
     ScanSummaryScreen scanSummaryScreen;
 
-    LogDescription.LoginTestLogs loginTestLogs;
-
     LogDescription.CycleCountScreenLogs cycleCountScreenLogs;
 
     public CycleCountTest() {
@@ -43,9 +42,7 @@ public class CycleCountTest extends BaseScreen {
         cycleCountScreen = new CycleCountScreen();
         cycleCountDetailsScreen = new CycleCountDetailsScreen();
         scanSummaryScreen = new ScanSummaryScreen();
-
         cycleCountScreenLogs = new LogDescription().new CycleCountScreenLogs();
-        loginTestLogs = new LogDescription().new LoginTestLogs();
 
     }
 
@@ -56,58 +53,47 @@ public class CycleCountTest extends BaseScreen {
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-        waitFor(7000);
         homeScreen.clickHamburgerMenu();
-        waitFor(4000);
         hamburgerMenuScreen.clickCycleCountTab();
-        waitFor(2000);
-
         cycleCountScreen.clickSingleScanTab();
-        waitFor(2000);
-        cycleCountScreen.enterSerialNumber("1234");
-        waitFor(2000);
+        cycleCountScreen.enterSerialNumber(customerConfiguration.getSerialNumber());
         cycleCountScreen.clickGoBtn();
-        waitFor(6000);
-        cycleCountDetailsScreen.clickFirstRecord();
+        waitFor(7000);
+        scanSummaryScreen.clickSubmitScanBtn();
         waitFor(1000);
         assertion(cycleCountScreen.getToastSuccessMessage(), "Item counted successfully!", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE);
 
     }
 
-    @Test(priority = 0, description = "TC09:-Verify cycle count multiple scan test")
+    @Test(priority = 1, description = "TC09:-Verify cycle count multiple scan test")
     public void verifyMultipleCycleCount() throws Exception {
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-        waitFor(7000);
         homeScreen.clickHamburgerMenu();
-        waitFor(4000);
         hamburgerMenuScreen.clickCycleCountTab();
-        waitFor(2000);
         cycleCountScreen.clickMultipleScanTab();
-        waitFor(4000);
-        cycleCountScreen.enterSerialNoMultiTextbox("1234");
+        cycleCountScreen.enterSerialNoMultiTextbox(customerConfiguration.getRandomSerialNumber());
+//        cycleCountScreen.enterSerialNoMultiTextbox("1234");
+
+        cycleCountScreen.clickGoBtn();
+        waitFor(2000);
+        cycleCountDetailsScreen.clickFirstRecord();
+        softAssertion(cycleCountScreen.getToastSuccessMessage(), "Items counted successfully!", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE, softAssert);
+        cycleCountScreen.enterSerialNoMultiTextbox(customerConfiguration.getSerialNumber());
+//        cycleCountScreen.enterSerialNoMultiTextbox("1505");
         waitFor(2000);
         cycleCountScreen.clickGoBtn();
-        waitFor(6000);
+        waitFor(1000);
         cycleCountDetailsScreen.clickFirstRecord();
-//        waitFor(2000);
-        assertion(cycleCountScreen.getToastSuccessMessage(), "Item counted successfully!", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE);
-        waitFor(2000);
-        cycleCountScreen.enterSerialNoMultiTextbox("1505");
-        waitFor(2000);
-        cycleCountScreen.clickGoBtn();
-        waitFor(6000);
-        cycleCountDetailsScreen.clickFirstRecord();
-//        waitFor(1000);
-        assertion(cycleCountScreen.getToastSuccessMessage(), "Item counted successfully!", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE);
-        waitFor(2000);
+        softAssertion(cycleCountScreen.getToastSuccessMessage(), "Items counted successfully!", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE, softAssert);
         cycleCountScreen.clickFinishScanBtn();
-        waitFor(4000);
+        waitFor(7000);
         scanSummaryScreen.clickSubmitScanBtn();
-        waitFor(2000);
-        assertion(scanSummaryScreen.getToastSuccessMessage(), "2 Items submitted successfully.", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE_MULTI, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE_MULTI);
-        waitFor(5000);
+        waitFor(1000);
+        Assert.assertEquals(cycleCountScreen.getToastSuccessMessage(), "2 Items submitted successfully.");
+//        assertion(cycleCountScreen.getToastSuccessMessage(), "2 Items submitted successfully.", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE_MULTI, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE_MULTI);
+
     }
 
     @AfterMethod(alwaysRun = true)

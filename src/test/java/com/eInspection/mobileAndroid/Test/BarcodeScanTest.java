@@ -2,6 +2,7 @@ package com.eInspection.mobileAndroid.Test;
 
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
+import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -51,15 +52,12 @@ public class BarcodeScanTest extends BaseScreen {
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-        waitFor(7000);
         homeScreen.clickBarcodeScan();
-        waitFor(4000);
         scanBarcodeScreen.enterBarcodeNumber(customerConfiguration.getBarcodeNumber());
-        waitFor(4000);
         scanBarcodeScreen.clickGoBtn();
-        waitFor(8000);
-        System.out.println(searchResultScreen.getBarcodeNumber(customerConfiguration.getBarcodeNumber()));
-        assertion(searchResultScreen.getBarcodeNumber(customerConfiguration.getBarcodeNumber()), " BR001", barcodeScanLogs.BARCODE_SCAN_SUCCESS_MESSAGE, barcodeScanLogs.BARCODE_SCAN_FAIL_MESSAGE);
+        waitFor(1000);
+//        assertion(searchResultScreen.getBarcodeNumber(customerConfiguration.getBarcodeNumber()), customerConfiguration.getBarcodeNumber(), barcodeScanLogs.BARCODE_SCAN_SUCCESS_MESSAGE, barcodeScanLogs.BARCODE_SCAN_FAIL_MESSAGE);
+        Assert.assertEquals(searchResultScreen.getBarcodeNumber(customerConfiguration.getBarcodeNumber()), customerConfiguration.getBarcodeNumber());
 
     }
 

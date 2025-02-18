@@ -13,64 +13,64 @@ public class ScanBarcodeScreen extends BaseScreen {
     }
 
     public void clickBackBtn() throws Exception {
-        WebElement backBtn = waitForElementWithID(cust.getProperty("backBtn")));
-        waitForElement(backBtn, ElementsName.Barcode_scan_back_btn);
+        WebElement backBtn = waitForElementWithID(cust.getProperty("backBtn"), ElementsName.Barcode_scan_back_btn);
+//        waitForElement(backBtn, ElementsName.Barcode_scan_back_btn);
         clickOn(backBtn, ElementsName.Barcode_scan_back_btn);
         addLog(Status.INFO, "Clicked Back button");
     }
 
 
     public void enterBarcodeNumber(String barcode_number) throws Exception {
-        WebElement barcodeNumberTextBox = waitForElementWithID(cust.getProperty("barcodeNumberTextBox")));
-        waitForElement(barcodeNumberTextBox, ElementsName.Barcode_scan_textbox);
+        WebElement barcodeNumberTextBox = waitForElementWithID(cust.getProperty("barcodeNumberTextBox"), ElementsName.Barcode_scan_textbox);
+//        waitForElement(barcodeNumberTextBox, ElementsName.Barcode_scan_textbox);
         clickOn(barcodeNumberTextBox, ElementsName.Barcode_scan_textbox);
         sendKeys(barcodeNumberTextBox, barcode_number, ElementsName.Barcode_scan_textbox);
-        waitFor(1000);
+//        waitFor(1000);
         addLog(Status.INFO, "Barcode number entered");
     }
 
 
     public void clickGoBtn() throws Exception {
-        WebElement goBtn = waitForElementWithID(cust.getProperty("goBtn")));
-        waitForElement(goBtn, ElementsName.Barcode_scan_go_btn);
+        WebElement goBtn = waitForElementWithID(cust.getProperty("goBtn"), ElementsName.Barcode_scan_go_btn);
+//        waitForElement(goBtn, ElementsName.Barcode_scan_go_btn);
         clickOn(goBtn, ElementsName.Barcode_scan_go_btn);
         addLog(Status.INFO, "Clicked Go Button");
     }
 
     public void clickHamburgerMenu() throws Exception {
-        WebElement hamburgerMenu = waitForElementWithID(cust.getProperty("hamburgerMenu")));
-        waitForElement(hamburgerMenu, ElementsName.Barcode_scan_Hamburger_Menu);
+        WebElement hamburgerMenu = waitForElementWithID(cust.getProperty("hamburgerMenu"), ElementsName.Barcode_scan_Hamburger_Menu);
+//        waitForElement(hamburgerMenu, ElementsName.Barcode_scan_Hamburger_Menu);
         clickOn(hamburgerMenu, ElementsName.Barcode_scan_Hamburger_Menu);
         addLog(Status.INFO, "Clicked hamburger menu button");
     }
 
     public void clickGoBtnScanBarcode() throws Exception {
-        WebElement goBtnScanBarcode = waitForElementWithID(cust.getProperty("goBtnBarcodeNumber")));
-        waitForElement(goBtnScanBarcode, ElementsName.Barcode_scan_go_btn);
+        WebElement goBtnScanBarcode = waitForElementWithID(cust.getProperty("goBtnBarcodeNumber"), ElementsName.Barcode_scan_go_btn);
+//        waitForElement(goBtnScanBarcode, ElementsName.Barcode_scan_go_btn);
         clickOn(goBtnScanBarcode, ElementsName.Barcode_scan_go_btn);
         addLog(Status.INFO, "Clicked Go Button on scan barcode number");
     }
 
     public void enterBarcodeScanNumber(String barcode_number) throws Exception {
-        WebElement scanBarcodeText = waitForElementWithID(cust.getProperty("scanBarcodeNumber")));
-        waitForElement(scanBarcodeText, ElementsName.Barcode_scan_textbox);
+        WebElement scanBarcodeText = waitForElementWithID(cust.getProperty("scanBarcodeNumber"), ElementsName.Barcode_scan_textbox);
+//        waitForElement(scanBarcodeText, ElementsName.Barcode_scan_textbox);
         clickOn(scanBarcodeText, ElementsName.Barcode_scan_textbox);
         sendKeys(scanBarcodeText, barcode_number, ElementsName.Barcode_scan_textbox);
-        waitFor(1000);
+//        waitFor(1000);
         addLog(Status.INFO, "Barcode number entered");
     }
 
 
     public void clickConfirmationPopupYesBtn() throws Exception {
-        WebElement yesBtnPopup = waitForElementWithID(cust.getProperty("yesBtnPopup")));
-        waitForElement(yesBtnPopup, ElementsName.Popup_yes_Btn_Barcode_Scan);
+        WebElement yesBtnPopup = waitForElementWithID(cust.getProperty("yesBtnPopup"), ElementsName.Popup_yes_Btn_Barcode_Scan);
+//        waitForElement(yesBtnPopup, ElementsName.Popup_yes_Btn_Barcode_Scan);
         clickOn(yesBtnPopup, ElementsName.Popup_yes_Btn_Barcode_Scan);
         addLog(Status.INFO, "Clicked yes Button on confirmation popup.");
     }
 
     public void clickConfirmationPopupNoBtn() throws Exception {
-        WebElement yesBtnPopup = waitForElementWithID(cust.getProperty("noBtnPopup")));
-        waitForElement(yesBtnPopup, ElementsName.Popup_no_Btn_Barcode_Scan);
+        WebElement yesBtnPopup = waitForElementWithID(cust.getProperty("noBtnPopup"), ElementsName.Popup_no_Btn_Barcode_Scan);
+//        waitForElement(yesBtnPopup, ElementsName.Popup_no_Btn_Barcode_Scan);
         clickOn(yesBtnPopup, ElementsName.Popup_no_Btn_Barcode_Scan);
         addLog(Status.INFO, "Clicked no Button on confirmation popup.");
     }

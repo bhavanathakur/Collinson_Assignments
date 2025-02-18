@@ -3,7 +3,7 @@ package com.eInspection.mobileAndroid.screens;
 import java.io.File;
 
 public class Constants extends BaseScreen {
-    public static final long EXPLICIT_WAIT = 20;
+    public static final long EXPLICIT_WAIT = 60;
     public static final long IMPLICIT_WAIT = 5;
 
     public static final String OUTPUT_FOLDER = "./Reports/";

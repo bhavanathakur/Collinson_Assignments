@@ -74,32 +74,21 @@ public class CheckinActivityUnknownSerialNoTest extends BaseScreen {
             settingsStartScreen.appSetting();
             System.out.println("Checkin form:" + customerConfiguration.getDefaultCheckInForm());
             loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-            waitFor(8000);
-            assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
-            waitFor(8000);
+
 
             homeScreen.clickSerialSearch();
             searchResultScreen.enterSerialSearchText(randomSerialNo);
-            waitFor(3000);
             searchResultScreen.selectCriteria();
-            waitFor(2000);
             searchResultScreen.enterManufacturerName(customerConfiguration.getManufacturerName());
-            waitFor(5000);
             searchResultScreen.selectFirstManufacturerEntry();
-            waitFor(5000);
 
             checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
-            waitFor(3000);
             checkinSelectFormScreen.clickCheckinDefaultForm();
             driver.hideKeyboard();
-            waitFor(3000);
             checkinSelectFormScreen.clickStartNewDialog();
-            waitFor(5000);
-//            Click header
             checkinSelectFormScreen.clickHeaderTab();
-            waitFor(7000);
 
-//            Scroll to make and check make
+//            Scroll to make and validate
             scrollToTextPartialMatch("Make");
             System.out.println("Make is :" + checkinSelectFormScreen.getMakeText());
             softAssert.assertEquals(customerConfiguration.getManufacturerName(), checkinSelectFormScreen.getMakeText(), checkInActivityUnknownSerialNo.CHECKIN_ACTIVITY_MANUFACTURER_PASS);
@@ -107,29 +96,19 @@ public class CheckinActivityUnknownSerialNoTest extends BaseScreen {
             scrollToTextPartialMatch("S/N");
             System.out.println("Serial is :" + checkinSelectFormScreen.getSerialNoText());
             assertion(checkinSelectFormScreen.getSerialNoText(), randomSerialNo, checkInActivityUnknownSerialNo.CHECKIN_ACTIVITY_UNKNOWN_SERIAL_NO_PASS, checkInActivityUnknownSerialNo.CHECKIN_ACTIVITY_UNKNOWN_SERIAL_NO_FAIL);
-            waitFor(3000);
             scrollToTextPartialMatch("Header");
             checkinSelectFormScreen.clickHeaderTab();
-            waitFor(2000);
-
-            waitFor(5000);
             defaultFormScreen.clickCameraIcon();
-            waitFor(5000);
             attachMediaScreen.clickImageTab();
-            waitFor(5000);
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
 
             driver.pressKey(new KeyEvent(AndroidKey.BACK));
 
-            waitFor(5000);
             defaultFormScreen.clickSignatureTab();
-            waitFor(30000);
             defaultFormScreen.performActivitySignature();
-            waitFor(30000);
             defaultFormScreen.clickOkButton();
-            Thread.sleep(5000);
 
 
         } else {

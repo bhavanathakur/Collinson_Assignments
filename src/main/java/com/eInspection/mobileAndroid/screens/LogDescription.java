@@ -33,9 +33,9 @@ public class LogDescription {
 
     public class CycleCountScreenLogs {
         public final String CYCLE_COUNT_SUCCESS_MESSAGE = "Item counted successfully";
-        public final String CYCLE_COUNT_FAIL_MESSAGE = "Item counted failed";
+        public final String CYCLE_COUNT_FAIL_MESSAGE = "Item counted message not displayed.";
         public final String CYCLE_COUNT_SUCCESS_MESSAGE_MULTI = "Items submitted successfully";
-        public final String CYCLE_COUNT_FAIL_MESSAGE_MULTI = "Item submission failed";
+        public final String CYCLE_COUNT_FAIL_MESSAGE_MULTI = "Item submission message not displayed.";
     }
 
     public class CheckOutActivityTestLogs {

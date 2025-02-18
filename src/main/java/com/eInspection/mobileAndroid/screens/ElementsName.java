@@ -150,6 +150,9 @@ public class ElementsName extends BaseScreen {
     public static String Signature_Pad = "Signature Pad on Signature form";
 
     public static String meterReadingOption = "Meter Reading Option on Inspection form";
+    public static String currentReadingOption = "Current Meter Reading Option on Inspection form";
+    public static String meterSequenceLabel = "Meter Sequence Label on Inspection form";
+    public static String backBtnOnForm = "back button on Inspection form";
 
 
     public static String currentMeterReadingOption = "Current Meter Reading Option on Inspection Default Form";
@@ -206,6 +209,7 @@ public class ElementsName extends BaseScreen {
     public static String Barcode_scan_back_btn = "Back Btn on Scan Barcode screen";
     public static String Barcode_scan_go_btn = "Go button on Scan Barcode screen";
     public static String Barcode_scan_textbox = "Enter Barcode textbox on  Scan Barcode screen";
+    public static String Barcode_Number = "Barcode number on  Search results screen";
 
     public static String Popup_yes_Btn_Barcode_Scan = "Yes button popup on  Scan Barcode screen";
     public static String Popup_no_Btn_Barcode_Scan = "No button popup on  Scan Barcode screen";

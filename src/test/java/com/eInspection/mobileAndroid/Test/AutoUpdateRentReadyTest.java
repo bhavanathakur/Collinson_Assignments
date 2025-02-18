@@ -1,5 +1,6 @@
 package com.eInspection.mobileAndroid.Test;
 
+import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import org.testng.annotations.AfterMethod;
@@ -45,7 +46,7 @@ public class AutoUpdateRentReadyTest extends BaseScreen {
             //Login
             settingsStartScreen.appSetting();
             loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-            waitFor(8000);
+//            waitFor(8000);
             homeScreen.clickUnitSearch();
             searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumber());
             searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumber());
@@ -53,6 +54,8 @@ public class AutoUpdateRentReadyTest extends BaseScreen {
             if (equipmentDetailScreen.checkAutoRentReadyToggle()) {
                 System.out.println("Auto rent ready toggle is present");
                 assertTrue(equipmentDetailScreen.checkAutoRentReadyToggle(), autoUpdateRentReady.RENT_READY_TOGGLE_PRESENT_SUCCESS, autoUpdateRentReady.RENT_READY_TOGGLE_FAIL);
+            } else {
+                addLog(Status.INFO, "Auto rent ready toggle is not present.");
             }
         }
 

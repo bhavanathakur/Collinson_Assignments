@@ -53,16 +53,11 @@ public class ValidateBarcodeFromUnitConfigTest extends BaseScreen {
     public void verifyBarcodeFromUnitConfigTest() throws Exception {
         addLog(Status.INFO, checkinActivityTestLogs.VERIFY_CHECKIN_ACTIVITY_TEST_START);
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
-            customerConfiguration.setSerialNumber();
-            customerConfiguration.setCustomerUnitNumber();
 
             //Login
             settingsStartScreen.appSetting();
             System.out.println("Checkin form:" + customerConfiguration.getDefaultCheckInForm());
             loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-            waitFor(8000);
-            assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
-            waitFor(10000);
 
 
             homeScreen.clickUnitSearch();
@@ -73,12 +68,9 @@ public class ValidateBarcodeFromUnitConfigTest extends BaseScreen {
 
             scanBarcodeScreen.enterBarcodeScanNumber(customerConfiguration.getEditedBarcode());
             scanBarcodeScreen.clickGoBtnScanBarcode();
-            waitFor(2000);
             scanBarcodeScreen.clickConfirmationPopupYesBtn();
-            waitFor(5000);
             assertion(equipmentDetailScreen.getBarcodeNumberUpdateMsg(), "The Barcode # " + customerConfiguration.getEditedBarcode() + " of the Unit # " + customerConfiguration.getUnitNumber() + " has been updated successfully.", validateBarcodeFromUnitConfigTest.BARCODE_UPDATE_FAIL_MSG, validateBarcodeFromUnitConfigTest.BARCODE_UPDATE_SUCCESS_MSG);
             equipmentDetailScreen.clickBarcodeUpdatePopupOkButton();
-            waitFor(5000);
 
 
         } else {

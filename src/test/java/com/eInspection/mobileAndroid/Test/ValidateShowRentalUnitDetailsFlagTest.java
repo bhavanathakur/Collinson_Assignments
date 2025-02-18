@@ -8,6 +8,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
+
 @Listeners(ExtentReportListener.class)
 public class ValidateShowRentalUnitDetailsFlagTest extends BaseScreen {
 
@@ -19,15 +20,7 @@ public class ValidateShowRentalUnitDetailsFlagTest extends BaseScreen {
     HamburgerMenuScreen hamburgerMenuScreen;
     AddEquipmentScreen addEquipmentScreen;
     EquipmentDetailScreen equipmentDetailScreen;
-    ActionScreen actionScreen;
-    DefaultFormScreen defaultFormScreen;
-    LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
-    LogDescription.LoginTestLogs loginTestLogs;
-    LogDescription.CheckinActivityTestLogs checkinActivityTestLogs;
-    LogDescription.CheckOutActivityTestLogs checkOutActivityTestLogs;
-    CheckinSelectFormScreen checkinSelectFormScreen;
-    AttachMediaScreen attachMediaScreen;
-    EquipmentHistoryScreen equipmentHistoryScreen;
+
     SearchResultScreen searchResultScreen;
     CheckoutSelectFormScreen checkoutSelectFormScreen;
     RentalActivityMethods rentalActivityMethods;
@@ -47,15 +40,6 @@ public class ValidateShowRentalUnitDetailsFlagTest extends BaseScreen {
         hamburgerMenuScreen = new HamburgerMenuScreen();
         addEquipmentScreen = new AddEquipmentScreen();
         equipmentDetailScreen = new EquipmentDetailScreen();
-        actionScreen = new ActionScreen();
-        addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
-        checkinActivityTestLogs = new LogDescription().new CheckinActivityTestLogs();
-        checkOutActivityTestLogs = new LogDescription().new CheckOutActivityTestLogs();
-        loginTestLogs = new LogDescription().new LoginTestLogs();
-        defaultFormScreen = new DefaultFormScreen();
-        checkinSelectFormScreen = new CheckinSelectFormScreen();
-        attachMediaScreen = new AttachMediaScreen();
-        equipmentHistoryScreen = new EquipmentHistoryScreen();
         searchResultScreen = new SearchResultScreen();
         checkoutSelectFormScreen = new CheckoutSelectFormScreen();
         rentalActivityMethods = new RentalActivityMethods();
@@ -76,16 +60,15 @@ public class ValidateShowRentalUnitDetailsFlagTest extends BaseScreen {
         waitFor(6000);
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumberShowRentalUnit());
 
-        if(customerConfiguration.getShowRentalUnitDetailsStatus().equals("ON")){
-            addLog(Status.INFO,"Show rental unit is ON");
-        softAssertion(String.valueOf(equipmentDetailScreen.isRentalContractDisplayed()),"true","Rental Contract is displayed, Passed","Rental Contract is not displayed, Fail",softAssert);
-        softAssertion(String.valueOf(equipmentDetailScreen.isRentalLineStatusDisplayed()),"true","Rental Line Status is displayed, Passed","Rental Line Status is not displayed, Fail",softAssert);
-        }else{
-            addLog(Status.INFO,"Show rental unit is OFF");
-            softAssertion(String.valueOf(equipmentDetailScreen.isRentalContractDisplayed()),"false","Rental Contract is not displayed, Passed","Rental Contract is displayed, Fail",softAssert);
-            softAssertion(String.valueOf(equipmentDetailScreen.isRentalLineStatusDisplayed()),"false","Rental Line Status is not displayed, Passed","Rental Line Status is displayed, Fail",softAssert);
+        if (customerConfiguration.getShowRentalUnitDetailsStatus().equals("ON")) {
+            addLog(Status.INFO, "Show rental unit is ON");
+            softAssertion(String.valueOf(equipmentDetailScreen.isRentalContractDisplayed()), "true", "Rental Contract is displayed, Passed", "Rental Contract is not displayed, Fail", softAssert);
+            softAssertion(String.valueOf(equipmentDetailScreen.isRentalLineStatusDisplayed()), "true", "Rental Line Status is displayed, Passed", "Rental Line Status is not displayed, Fail", softAssert);
+        } else {
+            addLog(Status.INFO, "Show rental unit is OFF");
+            softAssertion(String.valueOf(equipmentDetailScreen.isRentalContractDisplayed()), "false", "Rental Contract is not displayed, Passed", "Rental Contract is displayed, Fail", softAssert);
+            softAssertion(String.valueOf(equipmentDetailScreen.isRentalLineStatusDisplayed()), "false", "Rental Line Status is not displayed, Passed", "Rental Line Status is displayed, Fail", softAssert);
         }
-
         softAssert.assertAll();
 
     }
@@ -95,18 +78,6 @@ public class ValidateShowRentalUnitDetailsFlagTest extends BaseScreen {
         driver.quit();
         appiumService.stop();
     }
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 }

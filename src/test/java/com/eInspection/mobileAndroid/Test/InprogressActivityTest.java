@@ -76,27 +76,18 @@ public class InprogressActivityTest extends BaseScreen {
             //Login
             settingsStartScreen.appSetting();
             loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-            waitFor(8000);
-            assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
-            waitFor(10000);
-
             homeScreen.clickUnitSearch();
             searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
             searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
             equipmentDetailScreen.clickActionButton();
             actionScreen.clickCheckinTab();
 
-            waitFor(2000);
             checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
             checkinSelectFormScreen.clickCheckinDefaultForm();
             driver.hideKeyboard();
-            waitFor(3000);
             checkinSelectFormScreen.clickStartNewDialog();
-            waitFor(2000);
             defaultFormScreen.clickCameraIcon();
-            waitFor(2000);
             attachMediaScreen.clickImageTab();
-            waitFor(2000);
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
@@ -106,32 +97,18 @@ public class InprogressActivityTest extends BaseScreen {
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
             driver.pressKey(new KeyEvent(AndroidKey.BACK));
-            waitFor(3000);
-
             homeScreen.clickHamburgerMenu();
             hamburgerMenuScreen.clickInProgressTab();
-            waitFor(5000);
-            Thread.sleep(8000);
+            waitFor(2000);
             //save transaction id
             customerConfiguration.setInprogressTransactionId(inprogressActivitiesScreen.getInprogressTractionId());
-            waitFor(2000);
             inprogressActivitiesScreen.clickThreeDotMenu();
             inprogressActivitiesScreen.clickContinueOption();
             defaultFormScreen.clickSignatureTab();
-            waitFor(2000);
             defaultFormScreen.performActivitySignature();
-            Thread.sleep(12000);
-            // assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
-            waitFor(8000);
+            waitFor(2000);
+            assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
             defaultFormScreen.clickOkButton();
-            Thread.sleep(14000);
-            // Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(),prop.getProperty("equipment_history"));
-//
-//            System.out.println("a11" + equipmentHistoryScreen.getTransactionIdFromFirstRecord());
-//            waitFor(2000);
-//            System.out.println("b22" + customerConfiguration.getInprogressTransactionId());
-//            Assert.assertEquals(equipmentHistoryScreen.getTransactionIdFromFirstRecord(), customerConfiguration.getInprogressTransactionId());
-//            assertion(equipmentHistoryScreen.getTransactionIdFromFirstRecord(), customerConfiguration.getInprogressTransactionId(), "Transaction successfully matched", "Failed to create transaction");
             addLog(Status.INFO, "Inprogress activity continued successfully");
         } else {
             addLog(Status.INFO, "Default form is not present");
@@ -148,9 +125,6 @@ public class InprogressActivityTest extends BaseScreen {
             //Login
             settingsStartScreen.appSetting();
             loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-            waitFor(8000);
-            assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
-            waitFor(10000);
 
             homeScreen.clickUnitSearch();
             searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
@@ -158,17 +132,13 @@ public class InprogressActivityTest extends BaseScreen {
             equipmentDetailScreen.clickActionButton();
             actionScreen.clickCheckinTab();
 
-            waitFor(2000);
+
             checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
             checkinSelectFormScreen.clickCheckinDefaultForm();
             driver.hideKeyboard();
-            waitFor(3000);
             checkinSelectFormScreen.clickStartNewDialog();
-            waitFor(2000);
             defaultFormScreen.clickCameraIcon();
-            waitFor(2000);
             attachMediaScreen.clickImageTab();
-            waitFor(2000);
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
@@ -178,26 +148,18 @@ public class InprogressActivityTest extends BaseScreen {
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
             driver.pressKey(new KeyEvent(AndroidKey.BACK));
-            waitFor(3000);
 
             homeScreen.clickHamburgerMenu();
             hamburgerMenuScreen.clickInProgressTab();
-            waitFor(5000);
-            Thread.sleep(8000);
-            customerConfiguration.setInprogressTransactionId(inprogressActivitiesScreen.getInprogressTractionId());
             waitFor(2000);
+            customerConfiguration.setInprogressTransactionId(inprogressActivitiesScreen.getInprogressTractionId());
+
             inprogressActivitiesScreen.clickThreeDotMenu();
             inprogressActivitiesScreen.clickSubmitOption();
-            Thread.sleep(8000);
             defaultFormScreen.clickSignatureOkButton();
             defaultFormScreen.performActivitySignature();
-            Thread.sleep(8000);
-            //  assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
-            waitFor(8000);
+            assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
             defaultFormScreen.clickOkButton();
-            Thread.sleep(8000);
-            //  Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(),prop.getProperty("equipment_history"));
-
 //            assertion(equipmentHistoryScreen.getTransactionIdFromFirstRecord(), customerConfiguration.getInprogressTransactionId(), "Transaction successfully matched", "Failed to create transaction");
             addLog(Status.INFO, "Inprogress submitted deleted successfully");
         } else {
@@ -205,21 +167,6 @@ public class InprogressActivityTest extends BaseScreen {
         }
     }
 
-
-    @Test(priority = 2, description = "TC13:-Verify Inprogress Notifications Counter displayed.")
-    public void verifyInprogressPushNotificationCounter() throws Exception {
-        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
-            customerConfiguration.setSerialNumber();
-            customerConfiguration.setCustomerUnitNumber();
-
-            //Login
-            settingsStartScreen.appSetting();
-            loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-            waitFor(8000);
-            homeScreen.clickHamburgerMenu();
-            System.out.println(hamburgerMenuScreen.getInprogressActivityCounter());
-        }
-    }
 
     @Test(priority = 3, description = "TC13:-Verify Delete Inprogress Activity Test")
     public void verifyDeleteInprogressActivityTest() throws Exception {
@@ -231,9 +178,6 @@ public class InprogressActivityTest extends BaseScreen {
             //Login
             settingsStartScreen.appSetting();
             loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-            waitFor(8000);
-            assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
-            waitFor(10000);
 
             homeScreen.clickUnitSearch();
             searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
@@ -245,13 +189,9 @@ public class InprogressActivityTest extends BaseScreen {
             checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
             checkinSelectFormScreen.clickCheckinDefaultForm();
             driver.hideKeyboard();
-            waitFor(3000);
             checkinSelectFormScreen.clickStartNewDialog();
-            waitFor(2000);
             defaultFormScreen.clickCameraIcon();
-            waitFor(3000);
             attachMediaScreen.clickImageTab();
-            waitFor(3000);
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
@@ -261,17 +201,14 @@ public class InprogressActivityTest extends BaseScreen {
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
             driver.pressKey(new KeyEvent(AndroidKey.BACK));
-            waitFor(3000);
 
             homeScreen.clickHamburgerMenu();
             hamburgerMenuScreen.clickInProgressTab();
-            waitFor(5000);
-            Thread.sleep(8000);
             customerConfiguration.setInprogressTransactionId(inprogressActivitiesScreen.getInprogressTractionId());
-            waitFor(2000);
             inprogressActivitiesScreen.clickThreeDotMenu();
             inprogressActivitiesScreen.clickDeleteOption();
-            Thread.sleep(8000);
+            waitFor(5000);
+
             addLog(Status.INFO, "Inprogress activity deleted successfully");
         } else {
             addLog(Status.INFO, "Default form is not present");

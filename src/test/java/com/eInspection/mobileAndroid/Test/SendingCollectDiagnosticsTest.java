@@ -46,18 +46,12 @@ public class SendingCollectDiagnosticsTest extends BaseScreen {
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-        waitFor(8000);
 
         homeScreen.clickHamburgerMenu();
-        waitFor(5000);
         hamburgerMenuScreen.clickCollectDiagnosticsBtn();
-        waitFor(35000);
         System.out.println(testNetworkSpeedScreen.getTestCompletedText());
         assertion(testNetworkSpeedScreen.getTestCompletedText(), "Test Completed!\nReport Generated.", testNetworkSpeedLogs.COLLECT_DIAGNOSTICS_SUCCESS_MESSAGE, testNetworkSpeedLogs.COLLECT_DIAGNOSTICS_FAIL_MESSAGE);
         testNetworkSpeedScreen.clickSendReportBtn();
-        waitFor(4000);
-//        assertTrue(testNetworkSpeedScreen.checkDiagnosticsZipAttachment(), "Attachments added success", "Attachment not available");
-//        waitFor(5000);
 
 
     }

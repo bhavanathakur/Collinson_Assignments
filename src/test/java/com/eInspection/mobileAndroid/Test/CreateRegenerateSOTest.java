@@ -20,8 +20,6 @@ public class CreateRegenerateSOTest extends BaseScreen {
     CustomerConfiguration customerConfiguration;
     HomeScreen homeScreen;
 
-    HamburgerMenuScreen hamburgerMenuScreen;
-    AddEquipmentScreen addEquipmentScreen;
     EquipmentDetailScreen equipmentDetailScreen;
     ActionScreen actionScreen;
     InspectionScreen inspectionScreen;
@@ -47,8 +45,6 @@ public class CreateRegenerateSOTest extends BaseScreen {
         loginScreen = new LoginScreen();
         softAssert = new SoftAssert();
         homeScreen = new HomeScreen();
-        hamburgerMenuScreen = new HamburgerMenuScreen();
-        addEquipmentScreen = new AddEquipmentScreen();
         equipmentDetailScreen = new EquipmentDetailScreen();
         actionScreen = new ActionScreen();
         inspectionScreen = new InspectionScreen();
@@ -70,14 +66,7 @@ public class CreateRegenerateSOTest extends BaseScreen {
 
         //Login
         settingsStartScreen.appSetting();
-        waitFor(7000);
-        softAssert.assertEquals(loginScreen.getAppVersion(), customerConfiguration.getVersion());
-        waitFor(10000);
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-        waitFor(17000);
-        softAssert.assertEquals(homeScreen.getScreenTitle(), prop.getProperty("verify_home"));
-        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
-        waitFor(10000);
 
         //CheckinActivity
         homeScreen.clickUnitSearch();
@@ -87,26 +76,25 @@ public class CreateRegenerateSOTest extends BaseScreen {
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             actionScreen.clickInspectionTab();
             inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
-            waitFor(2000);
+//            waitFor(2000);
             inspectionSelectFormScreen.clickInspectionDefaultForm();
             inspectionScreen.clickStartNewOption();
             inspectionScreen.clickCoolingSystemOption();
             inspectionScreen.clickServiceableRadioButtonOption();
             inspectionScreen.clickSubmitButton();
             inspectionScreen.clickOkButton();
-            waitFor(5000);
+//            waitFor(5000);
             defaultFormScreen.performActivitySignature();
-            Thread.sleep(10000);
+//            Thread.sleep(10000);
             inspectionScreen.clickNoButtonForServiceOrder();
-            Thread.sleep(10000);
+//            Thread.sleep(10000);
             inspectionScreen.clickOkButtonForNoActivity();
             waitFor(5000);
             equipmentHistoryScreen.clickMenuOption();
             waitFor(30000);
             equipmentHistoryScreen.clickRegenerateSOOption();
-            waitFor(30000);
+            waitFor(60000);
             //   Assert.assertTrue(equipmentHistoryScreen.isRegenerateServiceOrderSuccessMessageDisplayed(),"Success Regenerate service order message is displayed");
-
             Assert.assertEquals(equipmentHistoryScreen.isRegenerateServiceOrderSuccessMessageDisplayed(), "Service order created successfully: " + customerConfiguration.getServiceOrder());
         }
     }

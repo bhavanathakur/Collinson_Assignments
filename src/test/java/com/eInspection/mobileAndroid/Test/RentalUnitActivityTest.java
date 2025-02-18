@@ -69,19 +69,14 @@ public class RentalUnitActivityTest extends BaseScreen {
     @Test(priority = 0, description = "TC19:-Verify Rental Unit Activity Test")
     public void verifyRentalUnitActivityTest() throws Exception {
 
-        customerConfiguration.setSerialNumber();
-        customerConfiguration.setCustomerUnitNumber();
 
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-        waitFor(8000);
-
         homeScreen.clickUnitSearch();
 
 
         searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumber());
-        waitFor(6000);
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumber());
 
 

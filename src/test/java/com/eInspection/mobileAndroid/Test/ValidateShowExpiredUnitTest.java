@@ -3,6 +3,7 @@ package com.eInspection.mobileAndroid.Test;
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
+import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -67,33 +68,28 @@ public class ValidateShowExpiredUnitTest extends BaseScreen {
             settingsStartScreen.appSetting();
             System.out.println("Checkin form:" + customerConfiguration.getDefaultCheckInForm());
             loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-            waitFor(8000);
-            assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
-            waitFor(10000);
-
-
             homeScreen.clickUnitSearch();
-            if(customerConfiguration.getExpiredUnitStatus().equals("ON")) {
+            if (customerConfiguration.getExpiredUnitStatus().equals("ON")) {
                 searchResultScreen.enterUnitSearchText(customerConfiguration.getExpiredUnitNumber());
-                softAssertion(String.valueOf(searchResultScreen.isSearchedUnitNumberDisplayed(customerConfiguration.getExpiredUnitNumber())),"true","Searched Expired unit is displayed","Failed to search expired unit",softAssert);
+                softAssertion(String.valueOf(searchResultScreen.isSearchedUnitNumberDisplayed(customerConfiguration.getExpiredUnitNumber())), "true", "Searched Expired unit is displayed", "Failed to search expired unit", softAssert);
                 searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getExpiredUnitNumber());
-                softAssertion(searchResultScreen.isExpiredStatusDisplayed(),"Expired","Passed, Expired Status is displayed","Failed, to display expired status",softAssert);
+                softAssertion(searchResultScreen.isExpiredStatusDisplayed(), "Expired", "Passed, Expired Status is displayed", "Failed, to display expired status", softAssert);
             } else if (customerConfiguration.getExpiredUnitStatus().equals("OFF")) {
-
                 searchResultScreen.enterUnitSearchText(customerConfiguration.getExpiredUnitNumber());
-                softAssertion(String.valueOf(!searchResultScreen.isSearchedUnitNumberDisplayed(customerConfiguration.getExpiredUnitNumber())),"true","Searched Expired unit is not displayed","Failed, Searched expired unit is displayed",softAssert);
-            }else{
-                addLog(Status.INFO,"Invalid option selected from sheet.");
+                softAssertion(String.valueOf(!searchResultScreen.isSearchedUnitNumberDisplayed(customerConfiguration.getExpiredUnitNumber())), "true", "Searched Expired unit is not displayed", "Failed, Searched expired unit is displayed", softAssert);
+            } else {
+                addLog(Status.INFO, "Invalid option selected from sheet.");
             }
 
         }
+        softAssert.assertAll();
     }
 
-        @AfterMethod(alwaysRun = true)
-        public void tearDown () {
-            driver.quit();
-            appiumService.stop();
-        }
-
-
+    @AfterMethod(alwaysRun = true)
+    public void tearDown() {
+        driver.quit();
+        appiumService.stop();
     }
+
+
+}

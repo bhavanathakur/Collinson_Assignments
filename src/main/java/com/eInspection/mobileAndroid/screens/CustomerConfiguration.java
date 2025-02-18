@@ -90,6 +90,11 @@ public class CustomerConfiguration extends BaseScreen {
         return serialNumber;
     }
 
+    public String getRandomSerialNumber() {
+        this.serialNumber = reader.getCellData(customerName, "random_serial_number", 2);
+        return serialNumber;
+    }
+
     public String getCustomerUnitNumber() {
         this.customerUnitNumber = reader.getCellData(customerName, "customer_unit_number", 2);
         return customerUnitNumber;
@@ -97,6 +102,10 @@ public class CustomerConfiguration extends BaseScreen {
 
     public void setSerialNumber() {
         reader.setCellData(customerName, "serial_number", 2, getRandomString());
+    }
+
+    public void setRandomSerialNumber() {
+        reader.setCellData(customerName, "random_serial_number", 2, getRandomString());
     }
 
     public void setCustomerUnitNumber() {
@@ -176,6 +185,10 @@ public class CustomerConfiguration extends BaseScreen {
     public String getBarcodeNumber() {
         this.barcodeNumber = reader.getCellData(customerName, "barcode_number*", 2);
         return barcodeNumber;
+    }
+
+    public void setBarcodeNumber(String barcodeNumber) {
+        reader.setCellData(customerName, "barcode_number*", 2, barcodeNumber);
     }
 
     public String getInprogressTransactionId() {

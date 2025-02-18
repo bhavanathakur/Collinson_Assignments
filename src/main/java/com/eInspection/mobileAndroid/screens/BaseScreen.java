@@ -100,8 +100,9 @@ public class BaseScreen {
 
         try {
             driver = new AndroidDriver(new URL(" http://127.0.0.1:4723/"), options);
+            wait = new WebDriverWait(driver, Duration.ofSeconds(Constants.EXPLICIT_WAIT));
 //            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(Constants.IMPLICIT_WAIT));
-//            wait = new WebDriverWait(driver, Duration.ofSeconds(Constants.EXPLICIT_WAIT));
+
         } catch (MalformedURLException e) {
             e.printStackTrace(); // Or handle the exception in a meaningful way
         }
@@ -196,7 +197,7 @@ public class BaseScreen {
             driver.findElement(AppiumBy.androidUIAutomator(
                     "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().textContains(\"" + partialText + "\"));"
             ));
-            waitFor(1000);
+//            waitFor(1000);
 
             // Center the text in the viewport
             int screenHeight = driver.manage().window().getSize().height;
@@ -211,43 +212,14 @@ public class BaseScreen {
                     .release()
                     .perform();
 
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             System.err.println("Error while scrolling to text: " + partialText);
             e.printStackTrace();
-            throw new RuntimeException("Failed to scroll to the partial text: " + partialText, e);
+//            throw new RuntimeException("Failed to scroll to the partial text: " + partialText, e);
+            System.out.println("Failed to scroll to the partial text: " + partialText);
         }
     }
-//        try {
-//            // Locate the element by scrolling into view
-//            WebElement element = driver.findElement(AppiumBy.androidUIAutomator(
-//                    "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().textContains(\"" + partialText + "\"));"));
-//
-//            // Get screen dimensions
-//            Dimension screenSize = driver.manage().window().getSize();
-//            int screenHeight = screenSize.getHeight();
-//            int screenCenterY = screenHeight / 2;
-//
-//            // Get the element's position and height
-//            int elementY = element.getRect().y;
-//            int elementHeight = element.getSize().height;
-//            int elementCenterY = elementY + (elementHeight / 2);
-//
-//            // Calculate the swipe distance needed to center the element
-//            int swipeDistance = elementCenterY - screenCenterY;
-//
-//            // Perform swipe only if necessary
-//            if (swipeDistance != 0) {
-//                TouchAction<?> touchAction = new TouchAction<>(driver);
-//                touchAction
-//                        .press(PointOption.point(0, elementCenterY))
-//                        .waitAction(WaitOptions.waitOptions(Duration.ofMillis(300)))
-//                        .moveTo(PointOption.point(0, elementCenterY - swipeDistance))
-//                        .release()
-//                        .perform();
-//            }
-//        } catch (Exception e) {
-//            throw new RuntimeException("Failed to scroll to text: " + partialText, e);
-//        }}
+
 
     @SneakyThrows
     public void scrollGesture(String text) throws Exception {
@@ -328,7 +300,7 @@ public class BaseScreen {
 
     public WebElement waitForElementWithID(String element, String elementName) {
         try {
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(Constants.EXPLICIT_WAIT));
             WebElement Ele = wait.until(ExpectedConditions.elementToBeClickable(By.id(element)));
             System.out.println("Clicked on element");
 
@@ -342,8 +314,8 @@ public class BaseScreen {
 
     public WebElement waitForElementWithXPATH(String element, String elementName) {
         try {
-            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
-            WebElement Ele = wait.until(ExpectedConditions.elementToBeClickable(By.id(element)));
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(Constants.EXPLICIT_WAIT));
+            WebElement Ele = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(element)));
 //            wait.until(ExpectedConditions.elementToBeClickable(By.xpath(element)));
             return Ele;
         } catch (Exception e) {

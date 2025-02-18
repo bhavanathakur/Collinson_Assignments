@@ -25,13 +25,13 @@ public class RestrictActivityMethods extends BaseScreen {
         //Check-in activity
         addLog(Status.INFO, "Starting Check-in activity");
         actionScreen.clickCheckinTab();
-        waitFor(8000);
+//        waitFor(8000);
         checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
         checkinSelectFormScreen.clickCheckinDefaultForm();
         driver.hideKeyboard();
-        waitFor(3000);
+//        waitFor(3000);
         checkinSelectFormScreen.clickStartNewDialog();
-        waitFor(2000);
+//        waitFor(2000);
 
         defaultFormScreen.clickLinkedIdHeader();
         defaultFormScreen.clickLinkedIdToggleSwitch();
@@ -42,13 +42,13 @@ public class RestrictActivityMethods extends BaseScreen {
         //Check-out activity
         addLog(Status.INFO, "Starting Check-out activity");
         actionScreen.clickCheckoutTab();
-        waitFor(2000);
+//        waitFor(2000);
         checkoutSelectFormScreen.searchCheckoutDefaultForm(prop.getProperty("checkout_form"));
         checkoutSelectFormScreen.clickCheckoutDefaultForm();
         driver.hideKeyboard();
-        waitFor(3000);
+//        waitFor(3000);
         checkoutSelectFormScreen.clickStartNewDialog();
-        waitFor(2000);
+//        waitFor(2000);
 
         defaultFormScreen.clickLinkedIdHeader();
         defaultFormScreen.clickLinkedIdToggleSwitch();
