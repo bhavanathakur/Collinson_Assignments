@@ -1,10 +1,8 @@
 package com.eInspection.mobileAndroid.screens;
 
-
 import com.eInspection.mobileAndroid.utils.ExcelReader;
 
 public class CustomerConfiguration extends BaseScreen {
-
     static String serviceURL;
     static String environment;
     static String tenant_code;
@@ -18,15 +16,12 @@ public class CustomerConfiguration extends BaseScreen {
     static String modelName;
     static String modelOption;
     static String lineOfBusiness;
-
     static String unitNumber;
     static String linkedIdUnitNumber;
     static String unitNumberSO;
-
     static String barcodeNumber;
     static String driverName;
     static String yardName;
-
     static String inprogressTransactionId;
     static String isDefaultFormPresentStatus;
     static String currentMeterReadingValue;
@@ -37,12 +32,10 @@ public class CustomerConfiguration extends BaseScreen {
     static String defaultCheckInForm;
     static String defaultCheckOutForm;
     static String defaultInspectionForm;
-
     static String meterUpdateToggle;
     static String restrictActivityStatus;
     static String showExpiredUnitStatus;
     static String meterUpdateWoSOToggle;
-
     static String rentalUnitNumber;
     static String rentalUnitNumberPurposeValue;
     static String rentalUnitNumberUpdateContractStatus;
@@ -53,11 +46,9 @@ public class CustomerConfiguration extends BaseScreen {
     static String barcode_edited;
     static String manufacturerName;
 
-
     public CustomerConfiguration() {
         reader = new ExcelReader(Constants.getCustomerDetailsFile());
         System.out.println("File read");
-
     }
 
     public String getVersion() {
@@ -156,12 +147,10 @@ public class CustomerConfiguration extends BaseScreen {
         return unitNumberSO;
     }
 
-
     public String getDriverName() {
         this.driverName = reader.getCellData(customerName, "driver_name*", 2);
         return driverName;
     }
-
 
     public String getCustomerName() {
         this.customerName = reader.getCellData(customerName, "customer_name*", 2);
@@ -205,7 +194,6 @@ public class CustomerConfiguration extends BaseScreen {
         return isDefaultFormPresentStatus;
     }
 
-
     public String getRentalUnitNumber() {
         this.rentalUnitNumber = reader.getCellData(customerName, "rental_unit_number*", 2);
         return rentalUnitNumber;
@@ -229,17 +217,6 @@ public class CustomerConfiguration extends BaseScreen {
     public String getShowRentalUnitDetailsStatus() {
         this.showRentalDetailsStatus = reader.getCellData(customerName, "show_rental_details_status*", 2);
         return showRentalDetailsStatus;
-    }
-
-
-    public String getCurrentMeterReadingValue() {
-        this.currentMeterReadingValue = reader.getCellData(customerName, "current_meter_reading_value*", 2);
-        return currentMeterReadingValue;
-    }
-
-    public String getLastMeterReadingValue() {
-        this.lastMeterReadingValue = reader.getCellData(customerName, "last_meter_reading_value*", 2);
-        return lastMeterReadingValue;
     }
 
     public String autoRentReadyToggle() {
@@ -287,7 +264,6 @@ public class CustomerConfiguration extends BaseScreen {
         return meterUpdateToggle;
     }
 
-
     public String getRestrictActivityStatus() {
         this.restrictActivityStatus = reader.getCellData(customerName, "restrict_activity*", 2);
         return restrictActivityStatus;
@@ -296,7 +272,6 @@ public class CustomerConfiguration extends BaseScreen {
     public String meterUpdateWithoutSOToggle() {
         this.meterUpdateWoSOToggle = reader.getCellData(customerName, "meter_update_without_SO*", 2);
         return meterUpdateWoSOToggle;
-
     }
 
     public String getExpiredUnitStatus() {

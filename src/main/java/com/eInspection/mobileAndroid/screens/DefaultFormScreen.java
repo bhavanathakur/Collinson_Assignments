@@ -13,14 +13,11 @@ public class DefaultFormScreen extends BaseScreen {
         PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
     }
 
-
     public void clickCameraIcon() throws Exception {
         WebElement cameraIcon = waitForElementWithID(cust.getProperty("cameraIcon"), ElementsName.Camera_Icon_Activity_Form);
         clickOn(cameraIcon, ElementsName.Camera_Icon_Activity_Form);
         addLog(Status.INFO, "Clicked on Camera icon");
-
     }
-
 
     public void clickSubmitFormButton() throws Exception {
         WebElement submitFormButton = waitForElementWithID(cust.getProperty("submitFormButton"), ElementsName.Submit_Form_Button);
@@ -93,7 +90,6 @@ public class DefaultFormScreen extends BaseScreen {
         return otherDropdown.getText();
     }
 
-
     public void performActivitySignature() throws Exception {
         performSign();
         enterDriverName("DriverName");
@@ -107,7 +103,6 @@ public class DefaultFormScreen extends BaseScreen {
         enterYardName("YardName");
         performSign();
         clickSubmitSignatureButton();
-
     }
 
     public void enterDriverName(String dName) throws Exception {
@@ -115,54 +110,42 @@ public class DefaultFormScreen extends BaseScreen {
         WebElement driverName = waitForElementWithXPATH(cust.getProperty("NameOnSignature"), ElementsName.Driver_Name);
         sendKeys(driverName, dName, ElementsName.Driver_Name);
         addLog(Status.INFO, "Entered Driver Name on Sign Form");
-
     }
 
     public void clickCustomerTab() throws Exception {
-
         WebElement customerTabSign = waitForElementWithXPATH(cust.getProperty("customerNameSign"), ElementsName.Customer_Name_Signature);
         clickOn(customerTabSign, ElementsName.Customer_Name_Signature);
         addLog(Status.INFO, "Clicked Customer Tab on Sign Form");
-
     }
 
     public void enterCustomerName(String customerName) throws Exception {
-
         WebElement nameSign = waitForElementWithXPATH(cust.getProperty("NameOnSignature"), ElementsName.Customer_Name_Signature);
         sendKeys(nameSign, customerName, ElementsName.Customer_Name_Signature);
         addLog(Status.INFO, "Entered Customer Name on Sign Form");
-
     }
 
     public void clickYardName() throws Exception {
-
         WebElement yardTab = waitForElementWithXPATH(cust.getProperty("yardTab"), ElementsName.Yard_Tab);
         waitForElement(yardTab, ElementsName.Yard_Tab);
         clickOn(yardTab, ElementsName.Yard_Tab);
         addLog(Status.INFO, "Clicked Yard Name on Sign Form");
-
     }
 
     public void enterYardName(String yardName) throws Exception {
-
         WebElement nameSign = waitForElementWithXPATH(cust.getProperty("NameOnSignature"), ElementsName.YardName);
         sendKeys(nameSign, yardName, ElementsName.Yard_Name_Signature);
         addLog(Status.INFO, "Entered Yard Name on Sign Form");
-
     }
 
     public void performSign() throws Exception {
-
         WebElement signaturePad = waitForElementWithXPATH(cust.getProperty("signaturePad"), ElementsName.Signature_Pad);
         dragAndDrop(signaturePad, -300, 0, 300, 0);
     }
 
     public void clickSubmitSignatureButton() throws Exception {
-
         WebElement signatureSubmitButton = waitForElementWithXPATH(cust.getProperty("signatureSubmitButton"), ElementsName.Signature_Submit_Button);
         clickOn(signatureSubmitButton, ElementsName.Signature_Submit_Button);
         addLog(Status.INFO, "Clicked on Signature Submit button");
-
     }
 
     public void clickYesButtonForServiceOrder() throws Exception {
@@ -170,9 +153,7 @@ public class DefaultFormScreen extends BaseScreen {
         WebElement yesButtonOfServiceOrder = waitForElementWithXPATH(cust.getProperty("yesButtonOfServiceOrder"), ElementsName.Yes_Button_Service_Order);
         clickOn(yesButtonOfServiceOrder, ElementsName.Yes_Button_Service_Order);
         addLog(Status.INFO, "Clicked on Yes Button of ServiceOrder");
-
     }
-
 
     public String getActivitySuccessPopUp() throws Exception {
         WebElement activitySuccessPopup = waitForElementWithXPATH(cust.getProperty("activitySuccessPopup"), ElementsName.Activity_Success_Button);
@@ -181,7 +162,6 @@ public class DefaultFormScreen extends BaseScreen {
     }
 
     public void clickSignatureOkButton() throws Exception {
-
         WebElement activityOkButton = waitForElementWithID(cust.getProperty("signatureWarningOkButton"), ElementsName.Activity_Okay_Button);
         clickOn(activityOkButton, ElementsName.Activity_Okay_Button);
         addLog(Status.INFO, "Clicked on Activity Okay button");
@@ -192,16 +172,12 @@ public class DefaultFormScreen extends BaseScreen {
         WebElement submitButton = waitForElementWithXPATH("//android.widget.TextView[@text='Ok']", ElementsName.Ok_Button_Inspection_Form);
         clickOn(submitButton, ElementsName.Ok_Button_Inspection_Form);
         addLog(Status.INFO, "Clicked on Ok button");
-
-
     }
 
     public void signatureMissingPopupOKBtn() throws Exception {
-
         WebElement submitButton = waitForElementWithXPATH(cust.getProperty("OkButton"), ElementsName.Ok_Button_Inspection_Form);
         clickOn(submitButton, ElementsName.Ok_Button_Inspection_Form);
         addLog(Status.INFO, "Clicked on Ok button");
-
     }
 
     public void clickYesOnSOAlreadyGenerated() throws Exception {
@@ -223,11 +199,9 @@ public class DefaultFormScreen extends BaseScreen {
         WebElement linkedIdTab = waitForElementWithXPATH(cust.getProperty("linkedIdTab"), ElementsName.LinkedId_Tab);
         clickOn(linkedIdTab, ElementsName.LinkedId_Tab);
         addLog(Status.INFO, "Clicked on LinkedId Tab");
-
     }
 
     public void clickLinkedIdToggleSwitch() throws Exception {
-
         WebElement linkedIdSwitch = waitForElementWithXPATH(cust.getProperty("linkedIdSwitch"), ElementsName.LinkedId_Switch_Toggle);
         clickOn(linkedIdSwitch, ElementsName.LinkedId_Switch_Toggle);
         addLog(Status.INFO, "Clicked on LinkedId Switch");
@@ -237,7 +211,6 @@ public class DefaultFormScreen extends BaseScreen {
         WebElement warningDialog = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(cust.getProperty("warningDialog"))));
         return warningDialog.isDisplayed();
     }
-
 
     public void clickOk() throws Exception {
         WebElement warningDialog = waitForElementWithID(cust.getProperty("okWarningDialog"), ElementsName.Warning_Dialog);
