@@ -3,7 +3,6 @@ package com.eInspection.mobileAndroid.Test;
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
-import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -12,10 +11,8 @@ import org.testng.asserts.SoftAssert;
 
 @Listeners(ExtentReportListener.class)
 public class RentalUnitActivityTest extends BaseScreen {
-
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
-
     CustomerConfiguration customerConfiguration;
     HomeScreen homeScreen;
     HamburgerMenuScreen hamburgerMenuScreen;
@@ -45,7 +42,6 @@ public class RentalUnitActivityTest extends BaseScreen {
         customerConfiguration = new CustomerConfiguration();
         settingsStartScreen = new SettingsStartScreen();
         loginScreen = new LoginScreen();
-
         homeScreen = new HomeScreen();
         hamburgerMenuScreen = new HamburgerMenuScreen();
         addEquipmentScreen = new AddEquipmentScreen();
@@ -66,33 +62,23 @@ public class RentalUnitActivityTest extends BaseScreen {
     }
 
     //    retryAnalyzer = RetryAnalyzer.class
-    @Test(priority = 0, description = "TC19:-Verify Rental Unit Activity Test")
+    @Test(priority = 0, description = "TC26:-Verify Rental Unit Activity Test")
     public void verifyRentalUnitActivityTest() throws Exception {
-
-
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
         homeScreen.clickUnitSearch();
-
-
         searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumber());
-
-
         scrollToLastElement();
         String initialRentalLineStatus = equipmentDetailScreen.getOwnershipStatus();
         System.out.println("Rental line status : " + initialRentalLineStatus);
         scrollGesture("Model");
-
-
         //      Check out activity
-
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             if (initialRentalLineStatus.equals("Linked To Delivery")) {
                 addLog(Status.INFO, "Starting Check-out activity");
                 rentalActivityMethods.rentalCheckoutActivity();
-
                 if ((customerConfiguration.updateRentContractLineToggle()).equals("OFF")) {
                     scrollToLastElement();
                     softAssertion(equipmentDetailScreen.getOwnershipStatus(), "Linked To Delivery", "Rental Line Status is not updated, as expected", "Failed, Rental Line status is updated", softAssert);
@@ -105,16 +91,12 @@ public class RentalUnitActivityTest extends BaseScreen {
                 } else {
                     System.out.println("Invalid flag provided from sheet");
                 }
-
             }
-
-
             //       Check-in activity
             scrollToLastElement();
             String updatedRentalLineStatus = equipmentDetailScreen.getOwnershipStatus();
             System.out.println("Rental line status : " + updatedRentalLineStatus);
             scrollGesture("Model");
-
             if (updatedRentalLineStatus.equals("Delivery")) {
                 addLog(Status.INFO, "Starting Check-in activity");
                 rentalActivityMethods.rentalCheckinActivity();
@@ -133,7 +115,6 @@ public class RentalUnitActivityTest extends BaseScreen {
             }
         }
         softAssert.assertAll();
-
     }
 
     @AfterMethod(alwaysRun = true)

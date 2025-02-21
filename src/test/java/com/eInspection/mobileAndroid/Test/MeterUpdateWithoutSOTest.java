@@ -13,7 +13,6 @@ import org.testng.asserts.SoftAssert;
 
 @Listeners(ExtentReportListener.class)
 public class MeterUpdateWithoutSOTest extends BaseScreen {
-
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
     SoftAssert softAssert;
@@ -26,7 +25,6 @@ public class MeterUpdateWithoutSOTest extends BaseScreen {
     LogDescription.VerifyMeterUpdateAndReplaceTestLogs meterUpdateAndReplaceTestLogs;
     DefaultFormScreen defaultFormScreen;
     SearchResultScreen searchResultScreen;
-
     InspectionSelectFormScreen inspectionSelectFormScreen;
 
     public MeterUpdateWithoutSOTest() {
@@ -51,11 +49,9 @@ public class MeterUpdateWithoutSOTest extends BaseScreen {
         inspectionSelectFormScreen = new InspectionSelectFormScreen();
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC :Validate Meter update without service order test(enabling/disabling).")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC18 :Validate Meter update without service order test(enabling/disabling).")
     public void verifyMeterUpdateWoSOTest() throws Exception {
-        addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
-        customerConfiguration.setSerialNumber();
-        customerConfiguration.setCustomerUnitNumber();
+        addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_WO_SO_TEST_START);
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
@@ -69,7 +65,6 @@ public class MeterUpdateWithoutSOTest extends BaseScreen {
             inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
             inspectionSelectFormScreen.clickInspectionDefaultForm();
             inspectionSelectFormScreen.clickStartNewDialog();
-
             if (customerConfiguration.meterUpdateToggle().equals("ON")) {
                 addLog(Status.PASS, "Meter Update Toggle is On");
                 inspectionScreen.clickMeterReadingOption();
@@ -83,13 +78,11 @@ public class MeterUpdateWithoutSOTest extends BaseScreen {
                     System.out.println("Boolean value" + inspectionScreen.checkMeterReadingUpdateSuccessMsgDisplayed());
 //                    assertion(inspectionScreen.getMeterReadingUpdatedSuccessMessage(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update");
                     Assert.assertEquals(inspectionScreen.getMeterReadingUpdatedSuccessMessage(), "Meter reading updated successfully");
-
                 } else if (customerConfiguration.meterUpdateWithoutSOToggle().equals("OFF")) {
                     System.out.println("Boolean value" + inspectionScreen.checkMeterReadingUpdateSuccessMsgDisplayed());
                     Assert.assertFalse(inspectionScreen.checkMeterReadingUpdateSuccessMsgDisplayed());
 //                    assertion(inspectionScreen.isMeterReadingUpdatedSuccessMessageDisplayed(), "", "Meter reading updated successfully", "Meter reading failed to update");
                 }
-
             } else if (customerConfiguration.meterUpdateToggle().equals("OFF")) {
                 addLog(Status.PASS, "Meter Update is OFF");
                 assertion(String.valueOf(!inspectionScreen.checkMeterReadingIsDisplayed()), "true", "Passed, Meter reading is not displayed", "Failed, Meter reading is displayed");
@@ -99,12 +92,9 @@ public class MeterUpdateWithoutSOTest extends BaseScreen {
         }
     }
 
-
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         driver.quit();
         appiumService.stop();
     }
-
-
 }

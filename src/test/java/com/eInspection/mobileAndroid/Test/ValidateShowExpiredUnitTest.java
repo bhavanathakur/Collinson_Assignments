@@ -3,7 +3,6 @@ package com.eInspection.mobileAndroid.Test;
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
-import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -29,7 +28,6 @@ public class ValidateShowExpiredUnitTest extends BaseScreen {
     AttachMediaScreen attachMediaScreen;
     EquipmentHistoryScreen equipmentHistoryScreen;
     SearchResultScreen searchResultScreen;
-
 
     public ValidateShowExpiredUnitTest() {
         super();
@@ -58,12 +56,9 @@ public class ValidateShowExpiredUnitTest extends BaseScreen {
     }
 
     ///retryAnalyzer = RetryAnalyzer.class,
-    @Test(priority = 0, description = "TC0:-Verify Show Expired Unit Test")
+    @Test(priority = 0, description = "TC27:-Verify Show Expired Unit Test")
     public void verifyShowExpiredUnitTest() throws Exception {
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
-            customerConfiguration.setSerialNumber();
-            customerConfiguration.setCustomerUnitNumber();
-
             //Login
             settingsStartScreen.appSetting();
             System.out.println("Checkin form:" + customerConfiguration.getDefaultCheckInForm());
@@ -80,7 +75,6 @@ public class ValidateShowExpiredUnitTest extends BaseScreen {
             } else {
                 addLog(Status.INFO, "Invalid option selected from sheet.");
             }
-
         }
         softAssert.assertAll();
     }
@@ -90,6 +84,4 @@ public class ValidateShowExpiredUnitTest extends BaseScreen {
         driver.quit();
         appiumService.stop();
     }
-
-
 }

@@ -13,21 +13,15 @@ import org.testng.asserts.SoftAssert;
 
 @Listeners(ExtentReportListener.class)
 public class CreateRegenerateSOTest extends BaseScreen {
-
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
     SoftAssert softAssert;
     CustomerConfiguration customerConfiguration;
     HomeScreen homeScreen;
-
     EquipmentDetailScreen equipmentDetailScreen;
     ActionScreen actionScreen;
     InspectionScreen inspectionScreen;
-
     EquipmentHistoryScreen equipmentHistoryScreen;
-    LogDescription.LoginTestLogs loginTestLogs;
-    LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
-
     LogDescription.CreateRegenerateServiceOrderTestLogs createRegenerateServiceOrderTestLogs;
     SearchResultScreen searchResultScreen;
     DefaultFormScreen defaultFormScreen;
@@ -49,25 +43,18 @@ public class CreateRegenerateSOTest extends BaseScreen {
         actionScreen = new ActionScreen();
         inspectionScreen = new InspectionScreen();
         equipmentHistoryScreen = new EquipmentHistoryScreen();
-        //    addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
         createRegenerateServiceOrderTestLogs = new LogDescription().new CreateRegenerateServiceOrderTestLogs();
-        loginTestLogs = new LogDescription().new LoginTestLogs();
         searchResultScreen = new SearchResultScreen();
         defaultFormScreen = new DefaultFormScreen();
         inspectionSelectFormScreen = new InspectionSelectFormScreen();
-
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC07:-Verify Create Regenerate Service order Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC13:-Verify Create Regenerate Service order Test")
     public void verifyCreateRegenerateServiceOrderTest() throws Exception {
         addLog(Status.INFO, createRegenerateServiceOrderTestLogs.VERIFY_REGENERATE_SERVICE_ORDER_TEST_START);
-        customerConfiguration.setSerialNumber();
-        customerConfiguration.setCustomerUnitNumber();
-
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-
         //CheckinActivity
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
@@ -76,18 +63,16 @@ public class CreateRegenerateSOTest extends BaseScreen {
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             actionScreen.clickInspectionTab();
             inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
-//            waitFor(2000);
             inspectionSelectFormScreen.clickInspectionDefaultForm();
             inspectionScreen.clickStartNewOption();
             inspectionScreen.clickCoolingSystemOption();
             inspectionScreen.clickServiceableRadioButtonOption();
             inspectionScreen.clickSubmitButton();
             inspectionScreen.clickOkButton();
-//            waitFor(5000);
             defaultFormScreen.performActivitySignature();
-//            Thread.sleep(10000);
+            Thread.sleep(10000);
             inspectionScreen.clickNoButtonForServiceOrder();
-//            Thread.sleep(10000);
+            Thread.sleep(10000);
             inspectionScreen.clickOkButtonForNoActivity();
             waitFor(5000);
             equipmentHistoryScreen.clickMenuOption();

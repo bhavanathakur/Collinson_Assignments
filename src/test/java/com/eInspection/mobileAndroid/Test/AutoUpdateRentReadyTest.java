@@ -10,7 +10,6 @@ import org.testng.annotations.Test;
 
 @Listeners(ExtentReportListener.class)
 public class AutoUpdateRentReadyTest extends BaseScreen {
-
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
     CustomerConfiguration customerConfiguration;
@@ -35,13 +34,11 @@ public class AutoUpdateRentReadyTest extends BaseScreen {
         equipmentDetailScreen = new EquipmentDetailScreen();
         autoUpdateRentReady = new LogDescription().new AutoUpdateRentReady();
         loginTestLogs = new LogDescription().new LoginTestLogs();
-
     }
 
     //    retryAnalyzer = RetryAnalyzer.class
     @Test(priority = 0, description = "TC08:-Verify Auto update rent ready Test")
     public void verifyAutoUpdateRentReadyTest() throws Exception {
-
         if ((customerConfiguration.autoRentReadyToggle()).equals("OFF")) {
             //Login
             settingsStartScreen.appSetting();
@@ -50,7 +47,6 @@ public class AutoUpdateRentReadyTest extends BaseScreen {
             homeScreen.clickUnitSearch();
             searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumber());
             searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumber());
-
             if (equipmentDetailScreen.checkAutoRentReadyToggle()) {
                 System.out.println("Auto rent ready toggle is present");
                 assertTrue(equipmentDetailScreen.checkAutoRentReadyToggle(), autoUpdateRentReady.RENT_READY_TOGGLE_PRESENT_SUCCESS, autoUpdateRentReady.RENT_READY_TOGGLE_FAIL);
@@ -58,7 +54,6 @@ public class AutoUpdateRentReadyTest extends BaseScreen {
                 addLog(Status.INFO, "Auto rent ready toggle is not present.");
             }
         }
-
     }
 
     @AfterMethod(alwaysRun = true)

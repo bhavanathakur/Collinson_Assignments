@@ -11,7 +11,6 @@ import org.testng.asserts.SoftAssert;
 
 @Listeners(ExtentReportListener.class)
 public class ValidateShowRentalUnitDetailsFlagTest extends BaseScreen {
-
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
     SoftAssert softAssert;
@@ -20,7 +19,6 @@ public class ValidateShowRentalUnitDetailsFlagTest extends BaseScreen {
     HamburgerMenuScreen hamburgerMenuScreen;
     AddEquipmentScreen addEquipmentScreen;
     EquipmentDetailScreen equipmentDetailScreen;
-
     SearchResultScreen searchResultScreen;
     CheckoutSelectFormScreen checkoutSelectFormScreen;
     RentalActivityMethods rentalActivityMethods;
@@ -45,21 +43,13 @@ public class ValidateShowRentalUnitDetailsFlagTest extends BaseScreen {
         rentalActivityMethods = new RentalActivityMethods();
     }
 
-    @Test(description = "TC22:-Verify Show Rental Unit Details Test")
+    @Test(description = "TC20:-Verify Show Rental Unit Details Test")
     public void verifyShowRentalUnitDetailsTest() throws Exception {
-
-        customerConfiguration.setSerialNumber();
-        customerConfiguration.setCustomerUnitNumber();
-
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-        waitFor(8000);
-
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumberShowRentalUnit());
-        waitFor(6000);
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumberShowRentalUnit());
-
         if (customerConfiguration.getShowRentalUnitDetailsStatus().equals("ON")) {
             addLog(Status.INFO, "Show rental unit is ON");
             softAssertion(String.valueOf(equipmentDetailScreen.isRentalContractDisplayed()), "true", "Rental Contract is displayed, Passed", "Rental Contract is not displayed, Fail", softAssert);
@@ -70,7 +60,6 @@ public class ValidateShowRentalUnitDetailsFlagTest extends BaseScreen {
             softAssertion(String.valueOf(equipmentDetailScreen.isRentalLineStatusDisplayed()), "false", "Rental Line Status is not displayed, Passed", "Rental Line Status is displayed, Fail", softAssert);
         }
         softAssert.assertAll();
-
     }
 
     @AfterMethod(alwaysRun = true)
@@ -78,6 +67,4 @@ public class ValidateShowRentalUnitDetailsFlagTest extends BaseScreen {
         driver.quit();
         appiumService.stop();
     }
-
-
 }

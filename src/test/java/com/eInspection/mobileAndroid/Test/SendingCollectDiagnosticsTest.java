@@ -9,14 +9,11 @@ import org.testng.annotations.Test;
 
 @Listeners(ExtentReportListener.class)
 public class SendingCollectDiagnosticsTest extends BaseScreen {
-
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
-
     CustomerConfiguration customerConfiguration;
     HomeScreen homeScreen;
     HamburgerMenuScreen hamburgerMenuScreen;
-
     TestNetworkSpeedScreen testNetworkSpeedScreen;
     LogDescription.TestNetworkSpeedLogs testNetworkSpeedLogs;
 
@@ -31,29 +28,22 @@ public class SendingCollectDiagnosticsTest extends BaseScreen {
         settingsStartScreen = new SettingsStartScreen();
         loginScreen = new LoginScreen();
         testNetworkSpeedScreen = new TestNetworkSpeedScreen();
-
         homeScreen = new HomeScreen();
         hamburgerMenuScreen = new HamburgerMenuScreen();
         testNetworkSpeedLogs = new LogDescription().new TestNetworkSpeedLogs();
-
     }
 
     //    retryAnalyzer = RetryAnalyzer.class,
-    @Test(priority = 0, description = "TC20:-Verify Checkin Activity Test")
+    @Test(priority = 0, description = "TC32:-Verify Sending Collect Diagnostics Test")
     public void verifySendingCollectDiagnosticsTest() throws Exception {
-
-
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-
         homeScreen.clickHamburgerMenu();
         hamburgerMenuScreen.clickCollectDiagnosticsBtn();
         System.out.println(testNetworkSpeedScreen.getTestCompletedText());
         assertion(testNetworkSpeedScreen.getTestCompletedText(), "Test Completed!\nReport Generated.", testNetworkSpeedLogs.COLLECT_DIAGNOSTICS_SUCCESS_MESSAGE, testNetworkSpeedLogs.COLLECT_DIAGNOSTICS_FAIL_MESSAGE);
         testNetworkSpeedScreen.clickSendReportBtn();
-
-
     }
 
     @AfterMethod(alwaysRun = true)

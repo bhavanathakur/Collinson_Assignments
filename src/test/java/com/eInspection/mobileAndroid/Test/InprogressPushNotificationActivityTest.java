@@ -51,13 +51,10 @@ public class InprogressPushNotificationActivityTest extends BaseScreen {
         inprogressActivityTestLogs = new LogDescription().new InprogressActivityTestLogs();
     }
 
-
-    @Test(priority = 0, description = "TC:-Verify In progress Push Notifications Activity Test")
+    @Test(priority = 0, description = "TC19:-Verify In progress Push Notifications Activity Test")
     public void verifyInprogressPushNotificationsActivityTest() throws Exception {
         addLog(Status.INFO, inprogressActivityTestLogs.VERIFY_INPROGRESS_ACTIVITY_CONTINUE_TEST_START);
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
-            customerConfiguration.setSerialNumber();
-            customerConfiguration.setCustomerUnitNumber();
             String initialActivity;
             //Login
             settingsStartScreen.appSetting();
@@ -72,7 +69,6 @@ public class InprogressPushNotificationActivityTest extends BaseScreen {
             waitFor(3000);
             initialActivity = hamburgerMenuScreen.getInprogressActivityCounter();
             System.out.println("initial activity:" + initialActivity);
-
             waitFor(1000);
             hamburgerMenuScreen.clickHomeTab();
             waitFor(1000);
@@ -111,20 +107,15 @@ public class InprogressPushNotificationActivityTest extends BaseScreen {
             String lastActivityCount = hamburgerMenuScreen.getInprogressActivityCounter();
             System.out.println("Count from dashboard " + lastActivityCount);
             addLog(Status.INFO, "Counter got from hamburger menu screen : " + transactionCount);
-
             assertion(transactionCount, lastActivityCount, "Transaction count matches with Activity count on inprogress activity screen", "Transaction count does not matches with Activity count on inprogress activity screen");
-
-
         } else {
             addLog(Status.INFO, "Default form is not present");
         }
     }
-
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         driver.quit();
         appiumService.stop();
     }
-
 }

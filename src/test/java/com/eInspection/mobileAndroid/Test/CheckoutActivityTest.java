@@ -15,7 +15,6 @@ import org.testng.asserts.SoftAssert;
 
 @Listeners(ExtentReportListener.class)
 public class CheckoutActivityTest extends BaseScreen {
-
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
     SoftAssert softAssert;
@@ -26,9 +25,7 @@ public class CheckoutActivityTest extends BaseScreen {
     EquipmentDetailScreen equipmentDetailScreen;
     ActionScreen actionScreen;
     DefaultFormScreen defaultFormScreen;
-
     LogDescription.LoginTestLogs loginTestLogs;
-
     CheckoutSelectFormScreen checkoutSelectFormScreen;
     AttachMediaScreen attachMediaScreen;
     EquipmentHistoryScreen equipmentHistoryScreen;
@@ -62,16 +59,13 @@ public class CheckoutActivityTest extends BaseScreen {
         searchResultScreen = new SearchResultScreen();
     }
 
-
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC08:-Verify Checkout Activity Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC09:-Verify Checkout Activity Test")
     public void verifyCheckoutActivityTest() throws Exception {
         addLog(Status.INFO, checkOutActivityTestLogs.VERIFY_CHECKOUT_ACTIVITY_TEST_START);
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
-
             //Login
             settingsStartScreen.appSetting();
             loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-
             homeScreen.clickUnitSearch();
             searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
             searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
@@ -96,15 +90,14 @@ public class CheckoutActivityTest extends BaseScreen {
             defaultFormScreen.clickOkButton();
             Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(), prop.getProperty("equipment_history"));
             equipmentHistoryScreen.clickFirstRecordMenu();
-//            Thread.sleep(12000);
             driver.pressKey(new KeyEvent(AndroidKey.BACK));
             waitFor(30000);
             equipmentHistoryScreen.clickFirstRecordMenu();
             Thread.sleep(30000);
             equipmentHistoryScreen.clickDownloadPdf();
             waitFor(7000);
-//            equipmentHistoryScreen.clickOk();
             assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
+            waitFor(4000);
         } else {
             addLog(Status.INFO, "Default form is not present");
         }

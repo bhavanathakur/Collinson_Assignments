@@ -12,7 +12,6 @@ import org.testng.asserts.SoftAssert;
 
 @Listeners(ExtentReportListener.class)
 public class LoginTest extends BaseScreen {
-
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
     SoftAssert softAssert;
@@ -35,7 +34,6 @@ public class LoginTest extends BaseScreen {
         loginTestLogs = new LogDescription().new LoginTestLogs();
     }
 
-
     @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC01:-Verify user is logged in")
     public void verifyLoginTest() throws Exception {
         addLog(Status.INFO, loginTestLogs.VERIFY_LOGIN_TEST_START);
@@ -51,6 +49,4 @@ public class LoginTest extends BaseScreen {
         driver.quit();
         appiumService.stop();
     }
-
-
 }

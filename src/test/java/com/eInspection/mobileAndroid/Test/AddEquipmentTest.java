@@ -13,7 +13,6 @@ import org.testng.asserts.SoftAssert;
 
 @Listeners(ExtentReportListener.class)
 public class AddEquipmentTest extends BaseScreen {
-
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
     SoftAssert softAssert;
@@ -24,7 +23,6 @@ public class AddEquipmentTest extends BaseScreen {
     SearchResultScreen searchResultScreen;
     LogDescription.AddEquipmentTestLogs addEquipmentTestLogs;
     LogDescription.LoginTestLogs loginTestLogs;
-
 
     public AddEquipmentTest() {
         super();
@@ -43,26 +41,20 @@ public class AddEquipmentTest extends BaseScreen {
         searchResultScreen = new SearchResultScreen();
         addEquipmentTestLogs = new LogDescription().new AddEquipmentTestLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
-
     }
-
 
     @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC02:-Verify Add new Equipment Test with barcode")
     public void verifyAddEquipmentTest() throws Exception {
         addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_TEST_START);
         customerConfiguration.setSerialNumber();
         customerConfiguration.setCustomerUnitNumber();
-
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
         waitFor(8000);
         softAssert.assertEquals(homeScreen.getScreenTitle(), prop.getProperty("verify_home"));
-
-
         //Add equipment
         hamburgerMenuScreen.clickHamburgerMenu();
-
         hamburgerMenuScreen.clickAddEquipmentTab();
         addEquipmentScreen.enterCustomerName(customerConfiguration.getCustomerNameEquipment());
         addEquipmentScreen.enterModelName(customerConfiguration.getModelName(), customerConfiguration.getModelOption());
@@ -75,7 +67,6 @@ public class AddEquipmentTest extends BaseScreen {
         addEquipmentScreen.clickAddEquipmentButton();
         assertion(addEquipmentScreen.getBarcodeValue(), customerConfiguration.getBarcodeNumber(), "Barcode is displayed on equipment added popup.", "Barcode is not displayed on equipment added popup.");
         addLog(Status.INFO, "Bar code number is: " + customerConfiguration.getBarcodeNumber());
-
     }
 
     @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC03:-Verify add new equipment with random serial number test ")
@@ -87,7 +78,6 @@ public class AddEquipmentTest extends BaseScreen {
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
         softAssert.assertEquals(homeScreen.getScreenTitle(), prop.getProperty("verify_home"));
-
         //Add new equipment
         homeScreen.clickSerialSearch();
         searchResultScreen.enterSearchText(customerConfiguration.getRandomSerialNumber());
@@ -98,12 +88,9 @@ public class AddEquipmentTest extends BaseScreen {
         addEquipmentScreen.enterCustomerUnit(customerConfiguration.getCustomerUnitNumber());
         addEquipmentScreen.selectLineOfBusiness(customerConfiguration.getLineOfBusiness());
         addEquipmentScreen.clickAddEquipmentButton();
-
         customerConfiguration.setUnitNumber(addEquipmentScreen.getUnitNumberText());
-
         assertion(addEquipmentScreen.getEquipmentAddedPopupText(), "Equipment Added", "Equipment Added successfully.", "Equipment Added Failed.");
         addLog(Status.INFO, "Unit number is: " + customerConfiguration.getUnitNumber());
-
     }
 
     @AfterMethod(alwaysRun = true)

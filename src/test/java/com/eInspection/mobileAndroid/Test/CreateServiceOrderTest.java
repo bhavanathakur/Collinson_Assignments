@@ -4,7 +4,6 @@ import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
-import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -18,7 +17,6 @@ public class CreateServiceOrderTest extends BaseScreen {
     SoftAssert softAssert;
     CustomerConfiguration customerConfiguration;
     HomeScreen homeScreen;
-
     EquipmentDetailScreen equipmentDetailScreen;
     ActionScreen actionScreen;
     InspectionScreen inspectionScreen;
@@ -30,7 +28,6 @@ public class CreateServiceOrderTest extends BaseScreen {
     public CreateServiceOrderTest() {
         super();
     }
-
 
     @BeforeMethod
     public void setUp() {
@@ -50,11 +47,9 @@ public class CreateServiceOrderTest extends BaseScreen {
         inspectionSelectFormScreen = new InspectionSelectFormScreen();
     }
 
-
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC06:-Verify Create Service order Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC12:-Verify Create Service order Test")
     public void verifyCreateServiceOrderTest() throws Exception {
         addLog(Status.INFO, createServiceOrderTestLogs.VERIFY_SERVICE_ORDER_TEST_START);
-       
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
@@ -64,20 +59,15 @@ public class CreateServiceOrderTest extends BaseScreen {
         equipmentDetailScreen.clickActionButton();
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             actionScreen.clickInspectionTab();
-//            waitFor(3000);
             inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
-//            waitFor(2000);
             inspectionSelectFormScreen.clickInspectionDefaultForm();
             inspectionScreen.clickStartNewOption();
             inspectionScreen.clickCoolingSystemOption();
             inspectionScreen.clickServiceableRadioButtonOption();
             inspectionScreen.clickSubmitButton();
             inspectionScreen.clickOkButton();
-//            waitFor(7000);
             defaultFormScreen.performActivitySignature();
-//            Thread.sleep(10000);
             inspectionScreen.clickYesButtonForServiceOrder();
-//            Thread.sleep(10000);
 //            Assert.assertTrue(inspectionScreen.isServiceOrderSuccessMessageDisplayed(), "Success service order message is displayed");
             assertTrue(inspectionScreen.isServiceOrderSuccessMessageDisplayed(), "Success service order message is displayed", "Success service order message is not displayed");
             inspectionScreen.getServiceOrderNumber();

@@ -1,13 +1,10 @@
 package com.eInspection.mobileAndroid.Test;
 
-import com.eInspection.mobileAndroid.screens.BaseScreen;
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
-import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import io.appium.java_client.android.nativekey.AndroidKey;
 import io.appium.java_client.android.nativekey.KeyEvent;
-import org.openqa.selenium.NoSuchElementException;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -17,7 +14,6 @@ import org.testng.asserts.SoftAssert;
 
 @Listeners(ExtentReportListener.class)
 public class CheckinActivityTest extends BaseScreen {
-
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
     SoftAssert softAssert;
@@ -35,7 +31,6 @@ public class CheckinActivityTest extends BaseScreen {
     AttachMediaScreen attachMediaScreen;
     EquipmentHistoryScreen equipmentHistoryScreen;
     SearchResultScreen searchResultScreen;
-
 
     public CheckinActivityTest() {
         super();
@@ -64,18 +59,14 @@ public class CheckinActivityTest extends BaseScreen {
     }
 
     ///retryAnalyzer = RetryAnalyzer.class,
-    @Test(priority = 0, description = "TC07:-Verify Checkin Activity Test")
+    @Test(priority = 0, description = "TC05:-Verify Checkin Activity Test")
     public void verifyCheckinActivityTest() throws Exception {
         addLog(Status.INFO, checkinActivityTestLogs.VERIFY_CHECKIN_ACTIVITY_TEST_START);
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
-            customerConfiguration.setSerialNumber();
-            customerConfiguration.setCustomerUnitNumber();
-
             //Login
             settingsStartScreen.appSetting();
             System.out.println("Checkin form:" + customerConfiguration.getDefaultCheckInForm());
             loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-
             homeScreen.clickUnitSearch();
             searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
             searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
@@ -90,7 +81,6 @@ public class CheckinActivityTest extends BaseScreen {
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
-
             attachMediaScreen.clickVideoTab();
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
@@ -109,20 +99,8 @@ public class CheckinActivityTest extends BaseScreen {
             Thread.sleep(30000);
             equipmentHistoryScreen.clickDownloadPdf();
             waitFor(5000);
-//            try {
-//                if (equipmentHistoryScreen.checkOkBtnDisplayed()) {
-//                    equipmentHistoryScreen.clickOk();
-//                    waitFor(15000);
-//                    equipmentHistoryScreen.clickFirstRecordMenu();
-//                    Thread.sleep(20000);
-//                    equipmentHistoryScreen.clickDownloadPdf();
-//                    waitFor(5000);
-//                }
-//
-//            } catch (NoSuchElementException e) {
-//                System.out.println("Element not found");
-//            }
             assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
+            waitFor(4000);
         } else {
             addLog(Status.INFO, "Default form is not present");
         }

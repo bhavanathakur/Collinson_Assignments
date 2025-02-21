@@ -8,7 +8,6 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class SettingsStartScreen extends BaseScreen {
-
     CustomerConfiguration customerConfiguration;
 
     public SettingsStartScreen() {
@@ -23,7 +22,6 @@ public class SettingsStartScreen extends BaseScreen {
     }
 
     public void clickSaveBtn() throws Exception {
-
         WebElement saveBtn = waitForElementWithXPATH("//android.widget.Button[@text='Save']", ElementsName.Save_Btn);
         clickOn(saveBtn, ElementsName.Save_Btn);
         addLog(Status.INFO, "Clicked Save Button");
@@ -34,7 +32,6 @@ public class SettingsStartScreen extends BaseScreen {
         clickOn(saveBtn, ElementsName.Save_Btn);
         addLog(Status.INFO, "Clicked Save Settings Button");
     }
-
 
     public void clickTestConnectionsBtn() throws Exception {
         WebElement testConnectionsBtn = waitForElementWithID("com.eemphasys.einspectionplus:id/btnSubmit", ElementsName.Test_Connections_Btn);
@@ -59,44 +56,35 @@ public class SettingsStartScreen extends BaseScreen {
     }
 
     public void enterTenantCode(String tenant_code) throws Exception {
-
         WebElement enterTenantCodeTextBox = waitForElementWithID("com.eemphasys.einspectionplus:id/etTenantCode", ElementsName.Enter_Tenant_Code_TextBox);
         sendKeys(enterTenantCodeTextBox, tenant_code, ElementsName.Enter_Tenant_Code_TextBox);
         addLog(Status.INFO, "Entered Tenant code");
     }
 
     public void enterServiceURL(String service_url) throws Exception {
-
         WebElement enterServiceURLTextBox = waitForElementWithID("com.eemphasys.einspectionplus:id/etServiceUrl", ElementsName.Enter_Service_URL_TextBox);
         sendKeys(enterServiceURLTextBox, service_url, ElementsName.Enter_Service_URL_TextBox);
         addLog(Status.INFO, "Entered Service URL");
-
     }
-
 
     public void appSetting() throws Exception {
         clickSettingsBtn();
         enterServiceURL(customerConfiguration.getServiceURL());
         enterTenantCode(customerConfiguration.getTenant_code());
-//        clickSaveBtn();
         clickSaveSettingsBtn();
         clickPopupYesBtn();
-
     }
 
     public void clickDiagnosticsBtn() throws Exception {
-
         WebElement diagnosticsBtn = waitForElementWithXPATH("diagnosticsBtn", ElementsName.Diagnostics_Btn);
         clickOn(diagnosticsBtn, ElementsName.Diagnostics_Btn);
         addLog(Status.INFO, "Clicked Diagnostics Button");
     }
 
     public void ClickOnOfflineModeToggle() throws Exception {
-
         WebElement offlineModeToggle = waitForElementWithXPATH(cust.getProperty("offlineModeToggle"), ElementsName.Offline_Toggle);
         clickOn(offlineModeToggle, ElementsName.Offline_Toggle);
         addLog(Status.INFO, "Clicked on Offline Mode button");
-
     }
 
     public void clickPopupYesBtnForOfflineMode() throws Exception {
@@ -110,23 +98,16 @@ public class SettingsStartScreen extends BaseScreen {
         }
     }
 
-
     public void clickOnSettingsIconHamburger() throws Exception {
-
         WebElement settingsIcon = waitForElementWithXPATH(cust.getProperty("settingsIconHamburger"), ElementsName.Settings_Btn);
         clickOn(settingsIcon, ElementsName.Settings_Btn);
         addLog(Status.INFO, "Clicked on Settings Icon on Hamburger Menu");
-
-
     }
 
     public void clickOnSettingsIcon() throws Exception {
-
         WebElement settingsIcon = waitForElementWithXPATH(cust.getProperty("settingsIcon"), ElementsName.Settings_Btn);
         clickOn(settingsIcon, ElementsName.Settings_Btn);
         addLog(Status.INFO, "Clicked on Settings Icon on Hamburger Menu");
-
-
     }
 
     public String getOfflineSuccessMessage() throws Exception {
@@ -135,11 +116,9 @@ public class SettingsStartScreen extends BaseScreen {
     }
 
     public String getOfflineSyncSuccessMessage() throws Exception {
-
         WebElement OfflineDataSyncMessage = waitForElementWithXPATH(cust.getProperty("OfflineDataSyncMessage"), ElementsName.OfflineModeActivated);
         return OfflineDataSyncMessage.getText();
     }
-
 }
 
 

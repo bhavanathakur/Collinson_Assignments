@@ -71,6 +71,7 @@ public class LogDescription {
 
     public class VerifyMeterUpdateAndReplaceTestLogs {
         public final String VERIFY_METER_UPDATE_REPLACE_TEST_START = "Verify Meter Update and Replace Test Started";
+        public final String VERIFY_METER_UPDATE_WO_SO_TEST_START = "Verify Meter Update and Replace Test without Service order Started";
         public final String METER_UPDATE_SUCCESSFUL = "Meter reading updated successfully";
 
         public final String METER_UPDATE_Failed = "Meter reading failed to update";

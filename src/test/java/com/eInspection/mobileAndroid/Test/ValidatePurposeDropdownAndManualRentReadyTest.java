@@ -12,10 +12,8 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
-
 @Listeners(ExtentReportListener.class)
 public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
-
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
     SoftAssert softAssert;
@@ -64,19 +62,15 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
         checkoutSelectFormScreen = new CheckoutSelectFormScreen();
     }
 
-
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC21:-Verify Purpose dropdown for Random Unit and Check Manual ready Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC28:-Verify Purpose dropdown for Random Unit and Check Manual ready Test")
     public void verifyPurposeDropdownAndManualRentReadyForRandomUnitTest() throws Exception {
-
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         equipmentDetailScreen.clickActionButton();
-
         //Check-in activity
         addLog(Status.INFO, "Starting Check-in activity");
         actionScreen.clickCheckinTab();
@@ -86,26 +80,22 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
         checkinSelectFormScreen.clickStartNewDialog();
         defaultFormScreen.clickHeaderTab();
         defaultFormScreen.clickPurposeDropdown();
-
         softAssertion(defaultFormScreen.getDemoRentalDropdownText(), prop.getProperty("demo_rental_dropdown"), "Passed, Demo/Rental dropdown text match", "Demo/Rental dropdown text mismatch.", softAssert);
         softAssertion(defaultFormScreen.getSoldDropdownText(), prop.getProperty("sold_dropdown"), "Passed, Sold dropdown text match", "Sold dropdown text mismatch.", softAssert);
         softAssertion(defaultFormScreen.getPurchaseTradeDropdownText(), prop.getProperty("purchase_dropdown"), "Passed, Purchase/Trade dropdown text match", "Purchase/Trade dropdown text mismatch.", softAssert);
         softAssertion(defaultFormScreen.getTransferDropdownText(), prop.getProperty("transfer_dropdown"), "Passed, Transfer dropdown text match", "Transfer dropdown text mismatch.", softAssert);
         softAssertion(defaultFormScreen.getOtherDropdownText(), prop.getProperty("other_dropdown"), "Passed, Other dropdown text match", "Other dropdown text mismatch.", softAssert);
-
         driver.pressKey(new KeyEvent(AndroidKey.BACK));
         defaultFormScreen.clickSignatureTab();
         defaultFormScreen.performActivitySignature();
         defaultFormScreen.clickYesOnSOAlreadyGenerated();
         defaultFormScreen.clickOkButton();
         equipmentHistoryScreen.clickBackBtn();
-
         if ((customerConfiguration.rentReadyToggle()).equals("ON")) {
             if (equipmentDetailScreen.checkRentReadyToggleIsEnabled()) {
                 System.out.println("Rent ready toggle is enabled");
                 softAssertion(String.valueOf(equipmentDetailScreen.checkRentReadyToggleIsEnabled()), "true", "Passed, Rent ready toggle is enabled", "Failed, Rent ready toggle is not Enabled", softAssert);
                 addLog(Status.PASS, "Rent ready toggle is enabled");
-
                 //Click toggle and verify ON
             }
         } else if ((customerConfiguration.rentReadyToggle()).equals("OFF")) {
@@ -115,9 +105,7 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
         } else {
             addLog(Status.INFO, "Invalid option selected from sheet");
         }
-
         equipmentDetailScreen.clickActionButton();
-
         //      Check out activity
         addLog(Status.INFO, "Starting Check-out activity");
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
@@ -127,20 +115,17 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
             checkoutSelectFormScreen.clickStartNewDialog();
             defaultFormScreen.clickHeaderTab();
             defaultFormScreen.clickPurposeDropdown();
-
             softAssertion(defaultFormScreen.getDemoRentalDropdownText(), prop.getProperty("demo_rental_dropdown"), "Passed, Demo/Rental dropdown text match", "Demo/Rental dropdown text mismatch.", softAssert);
             softAssertion(defaultFormScreen.getSoldDropdownText(), prop.getProperty("sold_dropdown"), "Passed, Sold dropdown text match", "Sold dropdown text mismatch.", softAssert);
             softAssertion(defaultFormScreen.getPurchaseTradeDropdownText(), prop.getProperty("purchase_dropdown"), "Passed, Purchase/Trade dropdown text match", "Purchase/Trade dropdown text mismatch.", softAssert);
             softAssertion(defaultFormScreen.getTransferDropdownText(), prop.getProperty("transfer_dropdown"), "Passed, Transfer dropdown text match", "Transfer dropdown text mismatch.", softAssert);
             softAssertion(defaultFormScreen.getOtherDropdownText(), prop.getProperty("other_dropdown"), "Passed, Other dropdown text match", "Other dropdown text mismatch.", softAssert);
-
             driver.pressKey(new KeyEvent(AndroidKey.BACK));
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
             defaultFormScreen.clickYesOnSOAlreadyGenerated();
             defaultFormScreen.clickOkButton();
             equipmentHistoryScreen.clickBackBtn();
-
             if ((customerConfiguration.rentReadyToggle()).equals("ON")) {
                 if (equipmentDetailScreen.checkRentReadyToggleIsDisabled()) {
                     System.out.println("Rent ready toggle is disabled");
@@ -158,23 +143,19 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
         softAssert.assertAll();
     }
 
-    @Test(priority = 1, description = "TC22:-Verify Purpose dropdown for Rental Unit")
+    @Test(priority = 1, description = "TC29:-Verify Purpose dropdown for Rental Unit")
     public void verifyPurposeDropdownRentalUnitTest() throws Exception {
-
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumberPurposeValue());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumberPurposeValue());
-
         scrollToLastElement();
         String initialRentalLineStatus = equipmentDetailScreen.getOwnershipStatus();
         System.out.println("Rental line status : " + initialRentalLineStatus);
         scrollGesture("Model");
-
 //      Check out activity
-
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             if (initialRentalLineStatus.equals("Linked To Delivery")) {
                 addLog(Status.INFO, "Starting Check-out activity");
@@ -203,16 +184,13 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
                 } else {
                     System.out.println("Invalid flag provided from sheet");
                 }
-
             } else {
                 addLog(Status.INFO, "Checkout activity is not performed");
             }
-
             scrollToLastElement();
             String updatedRentalLineStatus = equipmentDetailScreen.getOwnershipStatus();
             System.out.println("Rental line status : " + updatedRentalLineStatus);
             scrollGesture("Model");
-
             if (updatedRentalLineStatus.equals("Delivered")) {
                 //       Check-in activity
                 addLog(Status.INFO, "Starting Check-in activity");
@@ -245,10 +223,8 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
             } else {
                 addLog(Status.INFO, "CheckIn activity is not performed");
             }
-
             softAssert.assertAll();
         }
-
     }
 
     @AfterMethod(alwaysRun = true)

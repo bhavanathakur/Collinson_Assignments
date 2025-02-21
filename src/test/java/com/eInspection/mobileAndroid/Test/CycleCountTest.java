@@ -3,7 +3,6 @@ package com.eInspection.mobileAndroid.Test;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
-import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -12,7 +11,6 @@ import org.testng.asserts.SoftAssert;
 
 @Listeners(ExtentReportListener.class)
 public class CycleCountTest extends BaseScreen {
-
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
     SoftAssert softAssert;
@@ -21,9 +19,7 @@ public class CycleCountTest extends BaseScreen {
     HamburgerMenuScreen hamburgerMenuScreen;
     CycleCountScreen cycleCountScreen;
     CycleCountDetailsScreen cycleCountDetailsScreen;
-
     ScanSummaryScreen scanSummaryScreen;
-
     LogDescription.CycleCountScreenLogs cycleCountScreenLogs;
 
     public CycleCountTest() {
@@ -43,13 +39,11 @@ public class CycleCountTest extends BaseScreen {
         cycleCountDetailsScreen = new CycleCountDetailsScreen();
         scanSummaryScreen = new ScanSummaryScreen();
         cycleCountScreenLogs = new LogDescription().new CycleCountScreenLogs();
-
     }
 
     //    retryAnalyzer = RetryAnalyzer.class,
-    @Test(priority = 0, description = "TC08:-Verify cycle count single scan test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC03:-Verify cycle count single scan test")
     public void verifySingleCycleCount() throws Exception {
-
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
@@ -62,10 +56,9 @@ public class CycleCountTest extends BaseScreen {
         scanSummaryScreen.clickSubmitScanBtn();
         waitFor(1000);
         assertion(cycleCountScreen.getToastSuccessMessage(), "Item counted successfully!", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE);
-
     }
 
-    @Test(priority = 1, description = "TC09:-Verify cycle count multiple scan test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC04:-Verify cycle count multiple scan test")
     public void verifyMultipleCycleCount() throws Exception {
         //Login
         settingsStartScreen.appSetting();
@@ -75,7 +68,6 @@ public class CycleCountTest extends BaseScreen {
         cycleCountScreen.clickMultipleScanTab();
         cycleCountScreen.enterSerialNoMultiTextbox(customerConfiguration.getRandomSerialNumber());
 //        cycleCountScreen.enterSerialNoMultiTextbox("1234");
-
         cycleCountScreen.clickGoBtn();
         waitFor(2000);
         cycleCountDetailsScreen.clickFirstRecord();
@@ -91,9 +83,8 @@ public class CycleCountTest extends BaseScreen {
         waitFor(7000);
         scanSummaryScreen.clickSubmitScanBtn();
         waitFor(1000);
-        Assert.assertEquals(cycleCountScreen.getToastSuccessMessage(), "2 Items submitted successfully.");
-//        assertion(cycleCountScreen.getToastSuccessMessage(), "2 Items submitted successfully.", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE_MULTI, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE_MULTI);
-
+//        Assert.assertEquals(cycleCountScreen.getToastSuccessMessage(), "2 Items submitted successfully.");
+        assertion(cycleCountScreen.getToastSuccessMessage(), "2 Items submitted successfully.", cycleCountScreenLogs.CYCLE_COUNT_SUCCESS_MESSAGE_MULTI, cycleCountScreenLogs.CYCLE_COUNT_FAIL_MESSAGE_MULTI);
     }
 
     @AfterMethod(alwaysRun = true)

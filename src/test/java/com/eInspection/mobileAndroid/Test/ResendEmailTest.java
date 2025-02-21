@@ -15,7 +15,6 @@ import org.testng.asserts.SoftAssert;
 
 @Listeners(ExtentReportListener.class)
 public class ResendEmailTest extends BaseScreen {
-
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
     SoftAssert softAssert;
@@ -25,12 +24,10 @@ public class ResendEmailTest extends BaseScreen {
     ActionScreen actionScreen;
     DefaultFormScreen defaultFormScreen;
     LogDescription.LoginTestLogs loginTestLogs;
-    // CheckinSelectFormScreen checkinSelectFormScreen;
     CheckoutSelectFormScreen checkoutSelectFormScreen;
     AttachMediaScreen attachMediaScreen;
     EquipmentHistoryScreen equipmentHistoryScreen;
     SearchResultScreen searchResultScreen;
-
 
     public ResendEmailTest() {
         super();
@@ -52,24 +49,17 @@ public class ResendEmailTest extends BaseScreen {
         attachMediaScreen = new AttachMediaScreen();
         equipmentHistoryScreen = new EquipmentHistoryScreen();
         searchResultScreen = new SearchResultScreen();
-
     }
 
-
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC08:-Verify Resend Email Text.")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC14:-Verify Resend Email Text.")
     public void verifyResendEmailTest() throws Exception {
-
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
-            customerConfiguration.setSerialNumber();
-            customerConfiguration.setCustomerUnitNumber();
-
             //Login
             settingsStartScreen.appSetting();
             loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
             assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
-
-
             homeScreen.clickUnitSearch();
+            waitFor(1000);
             searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
             searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
             equipmentDetailScreen.clickActionButton();

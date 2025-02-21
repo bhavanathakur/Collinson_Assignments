@@ -4,25 +4,21 @@ import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
+import io.appium.java_client.android.nativekey.AndroidKey;
+import io.appium.java_client.android.nativekey.KeyEvent;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
-import com.eInspection.mobileAndroid.screens.BaseScreen;
-import io.appium.java_client.android.nativekey.AndroidKey;
-import io.appium.java_client.android.nativekey.KeyEvent;
-
 @Listeners(ExtentReportListener.class)
 public class MeterUpdateAndReplaceTest extends BaseScreen {
-
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
     SoftAssert softAssert;
     CustomerConfiguration customerConfiguration;
     HomeScreen homeScreen;
-
     EquipmentDetailScreen equipmentDetailScreen;
     ActionScreen actionScreen;
     InspectionScreen inspectionScreen;
@@ -52,10 +48,9 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         inspectionSelectFormScreen = new InspectionSelectFormScreen();
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC14:-Validate Meter Flag, update and replace meter value test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC21:-Validate Meter Flag, update and replace meter value test")
     public void verifyMeterUpdateTest() throws Exception {
         addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
-
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
@@ -84,7 +79,6 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
                 defaultFormScreen.performActivitySignature();
                 waitFor(60000);
                 assertion(inspectionScreen.getMeterReadingUpdatedSuccessMessage(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update");
-
             } else if (customerConfiguration.meterUpdateToggle().equals("OFF")) {
                 addLog(Status.PASS, "Meter Update is OFF");
                 softAssertion(String.valueOf(!inspectionScreen.checkMeterReadingIsDisplayed()), "true", "Passed, Meter reading is not displayed", "Failed, Meter reading is displayed", softAssert);
@@ -94,8 +88,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         }
     }
 
-
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC15:-Validate Meter Replace Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC22:-Validate Meter Replace Test")
     public void verifyMeterReplaceTest() throws Exception {
         addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
         //Login
@@ -130,12 +123,10 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
                 defaultFormScreen.performActivitySignature();
 //                waitFor(30000);
                 assertion(inspectionScreen.getMeterReadingUpdatedSuccessMessage(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update");
-
                 inspectionScreen.clickOkButtonForNoActivity();
 //                waitFor(10000);
                 driver.pressKey(new KeyEvent(AndroidKey.BACK));
 //                waitFor(5000);
-
                 equipmentDetailScreen.clickActionButton();
                 actionScreen.clickInspectionTab();
 //                waitFor(2000);
@@ -165,6 +156,4 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         driver.quit();
         appiumService.stop();
     }
-
-
 }
