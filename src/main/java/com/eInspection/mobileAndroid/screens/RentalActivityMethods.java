@@ -3,8 +3,6 @@ package com.eInspection.mobileAndroid.screens;
 import com.aventstack.extentreports.Status;
 import io.appium.java_client.android.nativekey.AndroidKey;
 import io.appium.java_client.android.nativekey.KeyEvent;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 
 public class RentalActivityMethods extends BaseScreen {
     AddEquipmentScreen addEquipmentScreen;
@@ -38,13 +36,16 @@ public class RentalActivityMethods extends BaseScreen {
         actionScreen.clickCheckoutTab();
         checkoutSelectFormScreen.searchCheckoutDefaultForm(customerConfiguration.getDefaultCheckOutForm());
         checkoutSelectFormScreen.clickCheckoutDefaultForm();
+        driver.hideKeyboard();
         checkoutSelectFormScreen.clickStartNewDialog();
         defaultFormScreen.clickCameraIcon();
         attachMediaScreen.clickImageTab();
         attachMediaScreen.clickGalleryIcon();
         attachMediaScreen.selectFile();
         attachMediaScreen.clickDoneButton();
+        waitFor(2000);
         driver.pressKey(new KeyEvent(AndroidKey.BACK));
+        waitFor(2000);
         defaultFormScreen.clickSignatureTab();
         defaultFormScreen.performActivitySignature();
         defaultFormScreen.clickYesOnSOAlreadyGenerated();

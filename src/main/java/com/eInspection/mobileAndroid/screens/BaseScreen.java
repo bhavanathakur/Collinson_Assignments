@@ -174,7 +174,7 @@ public class BaseScreen {
             // Scroll to the element with partial text
             driver.findElement(AppiumBy.androidUIAutomator(
                     "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().textContains(\"" + partialText + "\"));"
-                                                          ));
+            ));
 //            waitFor(1000);
             // Center the text in the viewport
             int screenHeight = driver.manage().window().getSize().height;
@@ -207,10 +207,11 @@ public class BaseScreen {
         }
     }
 
-    public void scrollToLastElement() {
+    public void scrollToLastElement() throws Exception {
         // Scroll until the last element in android.widget.ScrollView
         driver.findElement(AppiumBy.androidUIAutomator(
                 "new UiScrollable(new UiSelector().className(\"android.widget.ScrollView\")).scrollToEnd(1)"));
+        waitFor(1000);
     }
 
     @SneakyThrows
@@ -220,7 +221,7 @@ public class BaseScreen {
             driver.findElement(AppiumBy.androidUIAutomator(
                     "new UiScrollable(new UiSelector()).scrollIntoView(new UiSelector().resourceId(\""
                             + element.getAttribute("resourceId") + "\"));"
-                                                          ));
+            ));
             waitFor(2000);
         } catch (Exception e) {
             // Log failure message and throw the exception
@@ -405,7 +406,7 @@ public class BaseScreen {
                     "left", 390, "top", 600, "width", 200, "height", 200,
                     "direction", "down",
                     "percent", 1.0
-                                                                                                                                  ));
+            ));
         }
     }
 
@@ -421,7 +422,7 @@ public class BaseScreen {
                     "left", 390, "top", 600, "width", 200, "height", 1500,
                     "direction", "up",
                     "percent", 1.0
-                                                                                                                                  ));
+            ));
         }
     }
     //public void addLog(Status status, String message){ ExtentReportListener.getTest().log(status ,message );}
@@ -446,7 +447,7 @@ public class BaseScreen {
                 "left", 390, "top", 600, "width", 200, "height", 200,
                 "direction", "down",
                 "percent", 5.0
-                                                                                                                              ));
+        ));
     }
 }
 

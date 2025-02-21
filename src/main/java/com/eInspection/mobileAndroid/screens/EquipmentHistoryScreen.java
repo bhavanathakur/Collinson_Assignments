@@ -2,7 +2,6 @@ package com.eInspection.mobileAndroid.screens;
 
 import com.aventstack.extentreports.Status;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 
@@ -76,7 +75,7 @@ public class EquipmentHistoryScreen extends BaseScreen {
         WebElement backBtn = waitForElementWithID(cust.getProperty("backBtn"), ElementsName.Back_btn);
         clickOn(backBtn, ElementsName.Back_btn);
         addLog(Status.INFO, "Clicked Back button");
-
+        waitFor(1000);
     }
 
     public void clickResendEmailBtn() throws Exception {

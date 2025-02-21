@@ -30,7 +30,8 @@ public class EquipmentDetailScreen extends BaseScreen {
         actionButton.isDisplayed();
     }
 
-    public String getOwnershipStatus() {
+    public String getOwnershipStatus() throws Exception {
+        waitFor(1000);
         WebElement ownerShipStatusText = driver.findElement(By.id(cust.getProperty("ownerShipStatusText")));
         return ownerShipStatusText.getText();
     }
