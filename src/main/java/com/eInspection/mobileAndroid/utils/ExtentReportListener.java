@@ -359,9 +359,9 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
             SimpleDateFormat ftFile = new SimpleDateFormat("yyyy-MM-dd_hh.mm.ss");
 
             message.setRecipients(Message.RecipientType.TO,
-//                    InternetAddress.parse(Constants.getRecepientList()));
+                    InternetAddress.parse(Constants.getRecepientList()));
 
-                    InternetAddress.parse(""));
+//                    InternetAddress.parse(""));
 
             //,sagar@mobiuso.com,bhavana.thakur@mobiuso.com,akshay@mobiuso.com
 

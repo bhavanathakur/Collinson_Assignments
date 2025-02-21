@@ -18,8 +18,8 @@ public class Constants extends BaseScreen {
         if (invokeByClient) {
             return "C:" + File.separator + "Automation" + File.separator + "eInspectionAndroidApk" + File.separator + "eInspectionPlus.apk";
         } else {
-//            return "C:" + File.separator + "Automation" + File.separator + "eInspectionAndroidApk" + File.separator + "eInspectionPlus.apk";
-            return "D:\\eInspectionPlus.apk";
+            return "C:" + File.separator + "Automation" + File.separator + "eInspectionAndroidApk" + File.separator + "eInspectionPlus.apk";
+//            return "D:\\eInspectionPlus.apk";
         }
     }
 
@@ -52,7 +52,7 @@ public class Constants extends BaseScreen {
         if (invokeByClient) {
             return "nmasekar@e-emphasys.com,akshay@mobiuso.com,agangan@vitaledge.com,spathare@e-emphasys.com,rani@mobiuso.com,sagar@mobiuso.com,lsabat@e-emphasys.com,rjoseph@e-emphasys.com,admello@e-emphasys.com";
         } else {
-            return "";
+            return "rani@mobiuso.com";
         }
     }
 

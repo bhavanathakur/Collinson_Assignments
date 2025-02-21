@@ -65,11 +65,9 @@ public class ValidateUpdateRentalContractLineStatusTest extends BaseScreen {
     public void verifyUpdateRentalUnitTest() throws Exception {
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
-        waitFor(8000);
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumberUpdateContractStatus());
-        waitFor(6000);
-        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumberUpdateContractStatus());
+        searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalContractLineUnitNumber());
+        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalContractLineUnitNumber());
         scrollToLastElement();
         String initialRentalLineStatus = equipmentDetailScreen.getOwnershipStatus();
         System.out.println("Rental line status : " + initialRentalLineStatus);

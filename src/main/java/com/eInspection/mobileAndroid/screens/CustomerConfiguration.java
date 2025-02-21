@@ -204,8 +204,8 @@ public class CustomerConfiguration extends BaseScreen {
         return rentalUnitNumberPurposeValue;
     }
 
-    public String getRentalUnitNumberUpdateContractStatus() {
-        this.rentalUnitNumberUpdateContractStatus = reader.getCellData(customerName, "rental_unit_number_update_contract_status*", 2);
+    public String getRentalContractLineUnitNumber() {
+        this.rentalUnitNumberUpdateContractStatus = reader.getCellData(customerName, "rental_contract_line_unit_number*", 2);
         return rentalUnitNumberUpdateContractStatus;
     }
 
