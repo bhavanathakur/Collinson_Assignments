@@ -12,7 +12,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.target>17</maven.compiler.target>
         <maven.compiler.source>17</maven.compiler.source>
-        <suiteFile>src/test/suites/Proxima_5.2.xml</suiteFile>
+        <customerName>${customerName}</customerName>
+        <!--        <suiteFile>src/test/suites/Proxima_5.2.xml</suiteFile>-->
     </properties>
 
     <build>
@@ -34,7 +35,8 @@
 
                 <configuration>
                     <suiteXmlFiles>
-                        <suiteXmlFile>${suiteFile}</suiteXmlFile>
+<!--                        <suiteXmlFile>${suiteFile}</suiteXmlFile>-->
+                        <suiteXmlFile>src/test/suites/${customerName}.xml</suiteXmlFile>
                     </suiteXmlFiles>
                 </configuration>
             </plugin>

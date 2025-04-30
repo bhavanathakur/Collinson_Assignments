@@ -290,6 +290,7 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
         StringBuilder html = new StringBuilder();
         html.append("<table border='1'>");
         html.append("<tr><th>Tests</th><th>Status</th><th>Actual Result</th><th>Screenshot</th></tr>");
+        html.append("<tr><th>Tests</th><th>Status</th><th>Actual Result</th></tr>");
         for (int i = 0; i < test_testList.size(); i++) {
             html.append("<tr>");
             html.append("<td style='width:auto'>").append(test_testList.get(i)).append("</td>");
@@ -311,11 +312,11 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
                     html.append("<td style='width:auto'>").append(fail_reasonList.get(k)).append("</td>");
                 }
             }
-            for (int l = 0; l < screenshot_List.size(); l++) {
-                if (i == l) {
-                    html.append("<td style='width:auto'>").append(screenshot_List.get(l)).append("</td>");
-                }
-            }
+//            for (int l = 0; l < screenshot_List.size(); l++) {
+//                if (i == l) {
+//                    html.append("<td style='width:auto'>").append(screenshot_List.get(l)).append("</td>");
+//                }
+//            }
         }
         html.append("</table>");
         String htmlTable = html.toString();

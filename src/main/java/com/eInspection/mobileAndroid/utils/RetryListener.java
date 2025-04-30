@@ -1,4 +1,4 @@
-package com.ePortal.web.utils;
+package com.eInspection.mobileAndroid.utils;
 
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import org.testng.IAnnotationTransformer;
