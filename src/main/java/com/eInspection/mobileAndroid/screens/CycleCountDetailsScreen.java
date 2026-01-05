@@ -26,7 +26,7 @@ public class CycleCountDetailsScreen extends BaseScreen {
 
     public void clickFirstRecord() throws Exception {
         try {
-            List<WebElement> cycleCountRecords = driver.findElements(By.xpath("//android.widget.TextView[contains(@text,'Mfg')]"));
+            List<WebElement> cycleCountRecords = getDriver().findElements(By.xpath("//android.widget.TextView[contains(@text,'Mfg')]"));
             waitFor(5000);
             waitForElement(cycleCountRecords.get(0), ElementsName.Cycle_count_details_first_record);
             clickOn(cycleCountRecords.get(0), ElementsName.Cycle_count_details_first_record);

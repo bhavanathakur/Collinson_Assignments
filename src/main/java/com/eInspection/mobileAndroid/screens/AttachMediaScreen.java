@@ -8,7 +8,7 @@ import org.openqa.selenium.support.PageFactory;
 
 public class AttachMediaScreen extends BaseScreen {
     public AttachMediaScreen() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
     }
 
     public void clickGalleryIcon() throws Exception {

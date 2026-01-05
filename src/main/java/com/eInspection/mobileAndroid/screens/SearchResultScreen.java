@@ -11,7 +11,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class SearchResultScreen extends BaseScreen {
     public SearchResultScreen() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
     }
 
     public void enterSearchText(String searchText) throws Exception {
@@ -79,7 +79,7 @@ public class SearchResultScreen extends BaseScreen {
     }
 
     public void clickFirstEntry() {
-        WebElement firstEntry = driver.findElement(By.xpath(prop.getProperty("android.widget.LinearLayout[1]")));
+        WebElement firstEntry = getDriver().findElement(By.xpath(prop.getProperty("android.widget.LinearLayout[1]")));
         firstEntry.click();
     }
 
@@ -105,7 +105,7 @@ public class SearchResultScreen extends BaseScreen {
     }
 
     public void selectFirstManufacturerEntry() {
-        WebElement firstEntry = driver.findElement(By.id(cust.getProperty("manufacturerFirstEntry")));
+        WebElement firstEntry = getDriver().findElement(By.id(cust.getProperty("manufacturerFirstEntry")));
         firstEntry.click();
     }
 

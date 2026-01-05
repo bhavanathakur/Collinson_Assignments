@@ -68,7 +68,7 @@ public class CycleCountScreen extends BaseScreen {
 
     public String getToastSuccessMessage() throws Exception {
         try {
-            WebElement itemCountedToast = driver.findElement(By.xpath(cust.getProperty("itemCountedToast")));
+            WebElement itemCountedToast = getDriver().findElement(By.xpath(cust.getProperty("itemCountedToast")));
             System.out.println(itemCountedToast.getText());
             return itemCountedToast.getText();
         } catch (NoSuchElementException e) {

@@ -39,7 +39,7 @@ public class ScanSummaryScreen extends BaseScreen {
     }
 
     public String getToastSuccessMessage() throws Exception {
-        WebElement itemSubmittedToast = driver.findElement(By.xpath(cust.getProperty("itemSubmittedToast")));
+        WebElement itemSubmittedToast = getDriver().findElement(By.xpath(cust.getProperty("itemSubmittedToast")));
         System.out.println(itemSubmittedToast.getText());
         return itemSubmittedToast.getText();
     }

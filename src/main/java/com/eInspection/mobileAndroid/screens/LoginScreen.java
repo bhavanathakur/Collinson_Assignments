@@ -50,7 +50,7 @@ public class LoginScreen extends BaseScreen {
     }
 
     public String getAppVersion() throws Exception {
-        WebElement appVersion = driver.findElement(By.xpath("//android.widget.TextView[contains(@text,'VERSION:')]"));
+        WebElement appVersion = getDriver().findElement(By.xpath("//android.widget.TextView[contains(@text,'VERSION:')]"));
         System.out.println("app version" + appVersion);
         return appVersion.getText();
     }

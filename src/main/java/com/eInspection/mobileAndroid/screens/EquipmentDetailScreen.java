@@ -13,7 +13,7 @@ public class EquipmentDetailScreen extends BaseScreen {
     SoftAssert softAssert;
 
     public EquipmentDetailScreen() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
         customerConfiguration = new CustomerConfiguration();
         softAssert = new SoftAssert();
     }
@@ -32,13 +32,13 @@ public class EquipmentDetailScreen extends BaseScreen {
 
     public String getOwnershipStatus() throws Exception {
         waitFor(1000);
-        WebElement ownerShipStatusText = driver.findElement(By.id(cust.getProperty("ownerShipStatusText")));
+        WebElement ownerShipStatusText = getDriver().findElement(By.id(cust.getProperty("ownerShipStatusText")));
         return ownerShipStatusText.getText();
     }
 
     public boolean checkAutoRentReadyToggle() {
         try {
-            WebElement rentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
+            WebElement rentReadyToggle = getDriver().findElement(By.id(cust.getProperty("rentReadyToggle")));
             return rentReadyToggle.isDisplayed();
         } catch (Exception e) {
             System.out.println("Auto rent ready toggle is not present");
@@ -51,7 +51,7 @@ public class EquipmentDetailScreen extends BaseScreen {
         int attempt = 0;
         while (attempt < maxScrollAttempts) {
             try {
-                WebElement rentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
+                WebElement rentReadyToggle = getDriver().findElement(By.id(cust.getProperty("rentReadyToggle")));
                 if (rentReadyToggle.isDisplayed()) {
                     return true;
                 }
@@ -68,7 +68,7 @@ public class EquipmentDetailScreen extends BaseScreen {
 
     public boolean checkRentReadyToggleIsDisabled() {
         try {
-            WebElement disabledRentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
+            WebElement disabledRentReadyToggle = getDriver().findElement(By.id(cust.getProperty("rentReadyToggle")));
             return !disabledRentReadyToggle.isEnabled();
         } catch (Exception e) {
             System.out.println("Rent ready toggle is not disabled");
@@ -79,7 +79,7 @@ public class EquipmentDetailScreen extends BaseScreen {
 
     public boolean checkRentReadyToggleIsEnabled() {
         try {
-            WebElement enabledRentReadyToggle = driver.findElement(By.id(cust.getProperty("rentReadyToggle")));
+            WebElement enabledRentReadyToggle = getDriver().findElement(By.id(cust.getProperty("rentReadyToggle")));
             return enabledRentReadyToggle.isEnabled();
         } catch (Exception e) {
             System.out.println("Rent ready toggle is not disabled");
@@ -88,7 +88,7 @@ public class EquipmentDetailScreen extends BaseScreen {
     }
 
     public String getRentalLineStatus() {
-        WebElement rentalLineStatusText = driver.findElement(By.id(cust.getProperty("ownerShipStatusText")));
+        WebElement rentalLineStatusText = getDriver().findElement(By.id(cust.getProperty("ownerShipStatusText")));
         return rentalLineStatusText.getText();
     }
 
@@ -125,7 +125,7 @@ public class EquipmentDetailScreen extends BaseScreen {
 
     public void clickOnBackButton() throws Exception {
         waitFor(3000);
-        WebElement backButtonDashBoard = driver.findElement(By.xpath(cust.getProperty("backButtonDashBoard")));
+        WebElement backButtonDashBoard = getDriver().findElement(By.xpath(cust.getProperty("backButtonDashBoard")));
         backButtonDashBoard.click();
         addLog(Status.INFO, "Clicked on back button");
     }

@@ -8,7 +8,7 @@ import org.openqa.selenium.support.PageFactory;
 
 public class CheckoutSelectFormScreen extends BaseScreen {
     public CheckoutSelectFormScreen() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
     }
 
     public void clickCheckoutTab() throws Exception {

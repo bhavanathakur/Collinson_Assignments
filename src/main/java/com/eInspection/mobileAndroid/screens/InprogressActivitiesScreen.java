@@ -13,7 +13,7 @@ import java.util.List;
 
 public class InprogressActivitiesScreen extends BaseScreen {
     public InprogressActivitiesScreen() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
     }
 
     public static String[] parseTransaction(String input) {
@@ -75,15 +75,15 @@ public class InprogressActivitiesScreen extends BaseScreen {
         HashSet<String> uniqueTransactionIds = new HashSet<String>();
         while (isScrollLeft) {
             waitFor(1000);
-            List<WebElement> list = driver.findElements(AppiumBy.xpath("//android.widget.TextView[@resource-id='com.eemphasys.einspectionplus:id/tvEquipmentVal']"));
+            List<WebElement> list = getDriver().findElements(AppiumBy.xpath("//android.widget.TextView[@resource-id='com.eemphasys.einspectionplus:id/tvEquipmentVal']"));
             System.out.println(list);
             for (WebElement element : list) {
                 System.out.println(element.getText());
                 uniqueTransactionIds.add(element.getText());
             }
-            String intialPageSource = driver.getPageSource();
+            String intialPageSource = getDriver().getPageSource();
             scrollBySmallAmount();
-            String endPageSource = driver.getPageSource();
+            String endPageSource = getDriver().getPageSource();
             if (intialPageSource.equals(endPageSource)) {
                 isScrollLeft = false;
             }

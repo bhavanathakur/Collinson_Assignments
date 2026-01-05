@@ -36,7 +36,7 @@ public class RentalActivityMethods extends BaseScreen {
         actionScreen.clickCheckoutTab();
         checkoutSelectFormScreen.searchCheckoutDefaultForm(customerConfiguration.getDefaultCheckOutForm());
         checkoutSelectFormScreen.clickCheckoutDefaultForm();
-        driver.hideKeyboard();
+        getDriver().hideKeyboard();
         checkoutSelectFormScreen.clickStartNewDialog();
         defaultFormScreen.clickCameraIcon();
         attachMediaScreen.clickImageTab();
@@ -44,7 +44,7 @@ public class RentalActivityMethods extends BaseScreen {
         attachMediaScreen.selectFile();
         attachMediaScreen.clickDoneButton();
         waitFor(2000);
-        driver.pressKey(new KeyEvent(AndroidKey.BACK));
+        getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
         waitFor(2000);
         defaultFormScreen.clickSignatureTab();
         defaultFormScreen.performActivitySignature();
@@ -60,14 +60,14 @@ public class RentalActivityMethods extends BaseScreen {
         actionScreen.clickCheckinTab();
         checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
         checkinSelectFormScreen.clickCheckinDefaultForm();
-        driver.hideKeyboard();
+        getDriver().hideKeyboard();
         checkinSelectFormScreen.clickStartNewDialog();
         defaultFormScreen.clickCameraIcon();
         attachMediaScreen.clickImageTab();
         attachMediaScreen.clickGalleryIcon();
         attachMediaScreen.selectFile();
         attachMediaScreen.clickDoneButton();
-        driver.pressKey(new KeyEvent(AndroidKey.BACK));
+        getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
         defaultFormScreen.clickSignatureTab();
         defaultFormScreen.performActivitySignature();
         defaultFormScreen.clickOkButton();

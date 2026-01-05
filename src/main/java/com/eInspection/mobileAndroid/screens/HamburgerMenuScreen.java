@@ -8,7 +8,7 @@ import org.openqa.selenium.support.PageFactory;
 
 public class HamburgerMenuScreen extends BaseScreen {
     public HamburgerMenuScreen() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
     }
 
     public void clickHamburgerMenu() throws Exception {

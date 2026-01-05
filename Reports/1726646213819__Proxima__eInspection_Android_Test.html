@@ -386,13 +386,13 @@ infoEvents: 19
         <td><span class="badge log fail-bg">Fail</span></td>
         <td>1:30:54 PM</td>
         <td>
-          <textarea readonly class="code-block">org.openqa.selenium.InvalidElementStateException: Cannot set the element to 'DriverName'. Did you interact with the correct element?
+          <textarea readonly class="code-block">org.openqa.selenium.InvalidElementStateException: Cannot set the element to 'getDriver()Name'. Did you interact with the correct element?
 Build info: version: '4.24.0', revision: '748ffc9bc3'
 System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '17.0.10'
-Driver info: io.appium.java_client.android.AndroidDriver
+getDriver() info: io.appium.java_client.android.AndroidgetDriver()
 Command: [02a83795-40ff-44df-8a36-c2b5db73d10a, sendKeysToElement {id=00000000-0000-0c6f-ffff-ffff0000025b, value=[Ljava.lang.CharSequence;@6f1a80fb}]
 Capabilities {appium:app: C:\Automation\eInspectionAn..., appium:appPackage: com.eemphasys.einspectionplus, appium:appWaitActivity: com.eemphasys.einspectionpl..., appium:appWaitPackage: com.eemphasys.einspectionplus, appium:autoGrantPermissions: true, appium:automationName: UIAutomator2, appium:databaseEnabled: false, appium:desired: {app: C:\Automation\eInspectionAn..., appWaitActivity: com.eemphasys.einspectionpl..., appWaitPackage: com.eemphasys.einspectionplus, autoGrantPermissions: true, automationName: UIAutomator2, deviceName: Test Device, ignoreHiddenApiPolicyError: true, platformName: ANDROID, user: 10, –session-override: true}, appium:deviceApiLevel: 31, appium:deviceManufacturer: LGE, appium:deviceModel: LM-G850, appium:deviceName: LMG850EMWa890da44, appium:deviceScreenDensity: 420, appium:deviceScreenSize: 1080x2340, appium:deviceUDID: LMG850EMWa890da44, appium:ignoreHiddenApiPolicyError: true, appium:javascriptEnabled: true, appium:locationContextEnabled: false, appium:networkConnectionEnabled: true, appium:pixelRatio: 2.625, appium:platformVersion: 12, appium:statBarHeight: 76, appium:takesScreenshot: true, appium:user: 10, appium:viewportRect: {height: 2264, left: 0, top: 76, width: 1080}, appium:warnings: {}, appium:webStorageEnabled: false, appium:–session-override: true, platformName: ANDROID}
-Element: [[AndroidDriver:  on ANDROID (02a83795-40ff-44df-8a36-c2b5db73d10a)] -> xpath: (//android.widget.TextView[@resource-id="com.eemphasys.einspectionplus:id/templateListName"])[9]]
+Element: [[AndroidgetDriver():  on ANDROID (02a83795-40ff-44df-8a36-c2b5db73d10a)] -> xpath: (//android.widget.TextView[@resource-id="com.eemphasys.einspectionplus:id/templateListName"])[9]]
 Session ID: 02a83795-40ff-44df-8a36-c2b5db73d10a
 	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
 	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
@@ -404,11 +404,11 @@ Session ID: 02a83795-40ff-44df-8a36-c2b5db73d10a
 	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
 	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
 	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:237)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at org.openqa.selenium.remote.RemoteWebgetDriver().execute(RemoteWebgetDriver().java:545)
 	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
 	at org.openqa.selenium.remote.RemoteWebElement.sendKeys(RemoteWebElement.java:110)
 	at com.eInspection.mobileAndroid.screens.BaseScreen.sendKeys(BaseScreen.java:152)
-	at com.eInspection.mobileAndroid.screens.ActionScreen.enterDriverName(ActionScreen.java:102)
+	at com.eInspection.mobileAndroid.screens.ActionScreen.entergetDriver()Name(ActionScreen.java:102)
 	at com.eInspection.mobileAndroid.Test.CreateServiceOrderTest.verifyCreateServiceOrderTest(CreateServiceOrderTest.java:79)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)

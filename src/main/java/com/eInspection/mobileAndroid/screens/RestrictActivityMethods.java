@@ -23,7 +23,7 @@ public class RestrictActivityMethods extends BaseScreen {
         actionScreen.clickCheckinTab();
         checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
         checkinSelectFormScreen.clickCheckinDefaultForm();
-        driver.hideKeyboard();
+        getDriver().hideKeyboard();
         checkinSelectFormScreen.clickStartNewDialog();
         defaultFormScreen.clickLinkedIdHeader();
         defaultFormScreen.clickLinkedIdToggleSwitch();
@@ -34,7 +34,7 @@ public class RestrictActivityMethods extends BaseScreen {
         actionScreen.clickCheckoutTab();
         checkoutSelectFormScreen.searchCheckoutDefaultForm(prop.getProperty("checkout_form"));
         checkoutSelectFormScreen.clickCheckoutDefaultForm();
-        driver.hideKeyboard();
+        getDriver().hideKeyboard();
         checkoutSelectFormScreen.clickStartNewDialog();
         defaultFormScreen.clickLinkedIdHeader();
         defaultFormScreen.clickLinkedIdToggleSwitch();

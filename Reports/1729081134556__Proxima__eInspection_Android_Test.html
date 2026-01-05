@@ -249,18 +249,18 @@ Server log: [35m[Appium][39m Welcome to Appium v2.5.1
 [35m[Appium][39m Non-default server args:
 [35m[Appium][39m { address: [32m'127.0.0.1'[39m }
 [35m[Appium][39m The autodetected Appium home path: C:\Users\ranik\.appium
-[35m[Appium][39m Attempting to load driver uiautomator2...
-[35m[Appium][39m Requiring driver at C:\Users\ranik\.appium\node_modules\appium-uiautomator2-driver\build\index.js
-[35m[Appium][39m AndroidUiautomator2Driver has been successfully loaded in 1.673s
+[35m[Appium][39m Attempting to load getDriver() uiautomator2...
+[35m[Appium][39m Requiring getDriver() at C:\Users\ranik\.appium\node_modules\appium-uiautomator2-getDriver()\build\index.js
+[35m[Appium][39m AndroidUiautomator2getDriver() has been successfully loaded in 1.673s
 [38;5;0m[HTTP][0m Could not start REST http interface listener. The requested port may already be in use. Please make sure there is no other instance of this server running already.
-[35m[Appium][39m Could not configure Appium server. It's possible that a driver or plugin tried to update the server and failed. Original error: listen EADDRINUSE: address already in use 127.0.0.1:4723
+[35m[Appium][39m Could not configure Appium server. It's possible that a getDriver() or plugin tried to update the server and failed. Original error: listen EADDRINUSE: address already in use 127.0.0.1:4723
 [35m[Appium][39m Error: listen EADDRINUSE: address already in use 127.0.0.1:4723
 [35m[Appium][39m     at Server.setupListenHandle [as _listen2] (node:net:1751:16)
 [35m[Appium][39m     at listenInCluster (node:net:1799:12)
 [35m[Appium][39m     at doListen (node:net:1948:7)
 [35m[Appium][39m     at processTicksAndRejections (node:internal/process/task_queues:83:21)
 
-	at io.appium.java_client.service.local.AppiumDriverLocalService.start(AppiumDriverLocalService.java:192)
+	at io.appium.java_client.service.local.AppiumgetDriver()LocalService.start(AppiumgetDriver()LocalService.java:192)
 	at com.eInspection.mobileAndroid.screens.BaseScreen.initialization(BaseScreen.java:81)
 	at com.eInspection.mobileAndroid.Test.MeterUpdateAndReplaceTest.setUp(MeterUpdateAndReplaceTest.java:42)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
@@ -296,8 +296,8 @@ Server log: [35m[Appium][39m Welcome to Appium v2.5.1
 	at com.intellij.rt.testng.RemoteTestNGStarter.main(RemoteTestNGStarter.java:109)
 Caused by: io.appium.java_client.service.local.AppiumServerAvailabilityChecker$ConnectionTimeout: ConnectionTimeout
 	at io.appium.java_client.service.local.AppiumServerAvailabilityChecker.waitUntilAvailable(AppiumServerAvailabilityChecker.java:72)
-	at io.appium.java_client.service.local.AppiumDriverLocalService.ping(AppiumDriverLocalService.java:144)
-	at io.appium.java_client.service.local.AppiumDriverLocalService.start(AppiumDriverLocalService.java:185)
+	at io.appium.java_client.service.local.AppiumgetDriver()LocalService.ping(AppiumgetDriver()LocalService.java:144)
+	at io.appium.java_client.service.local.AppiumgetDriver()LocalService.start(AppiumgetDriver()LocalService.java:185)
 	... 33 more
 Caused by: java.net.ConnectException: Connection refused: no further information
 	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
@@ -367,7 +367,7 @@ Caused by: java.net.ConnectException: Connection refused: no further information
         <td><span class="badge log skip-bg">Skip</span></td>
         <td>5:49:15 pm</td>
         <td>
-          <textarea readonly class="code-block">java.lang.NullPointerException: Cannot invoke "io.appium.java_client.android.AndroidDriver.quit()" because "com.eInspection.mobileAndroid.Test.MeterUpdateAndReplaceTest.driver" is null
+          <textarea readonly class="code-block">java.lang.NullPointerException: Cannot invoke "io.appium.java_client.android.AndroidgetDriver().quit()" because "com.eInspection.mobileAndroid.Test.MeterUpdateAndReplaceTest.getDriver()" is null
 	at com.eInspection.mobileAndroid.Test.MeterUpdateAndReplaceTest.tearDown(MeterUpdateAndReplaceTest.java:159)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)

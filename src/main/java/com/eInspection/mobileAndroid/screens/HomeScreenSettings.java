@@ -10,7 +10,7 @@ public class HomeScreenSettings extends BaseScreen {
     CustomerConfiguration customerConfiguration;
 
     public HomeScreenSettings() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
         customerConfiguration = new CustomerConfiguration();
     }
 
@@ -38,7 +38,7 @@ public class HomeScreenSettings extends BaseScreen {
     }
 
     public void clickDashboardBackButton() throws Exception {
-        WebElement backButtonDashBoard = driver.findElement(By.xpath(cust.getProperty("backButtonDashBoard")));
+        WebElement backButtonDashBoard = getDriver().findElement(By.xpath(cust.getProperty("backButtonDashBoard")));
         waitFor(2000);
         backButtonDashBoard.click();
         addLog(Status.INFO, "Clicked on back button");

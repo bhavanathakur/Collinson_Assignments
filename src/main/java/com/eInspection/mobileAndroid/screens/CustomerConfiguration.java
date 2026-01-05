@@ -20,7 +20,6 @@ public class CustomerConfiguration extends BaseScreen {
     static String linkedIdUnitNumber;
     static String unitNumberSO;
     static String barcodeNumber;
-    static String driverName;
     static String yardName;
     static String inprogressTransactionId;
     static String isDefaultFormPresentStatus;
@@ -45,6 +44,8 @@ public class CustomerConfiguration extends BaseScreen {
     static String serviceOrder;
     static String barcode_edited;
     static String manufacturerName;
+    static String APP_LINK;
+    private String driverName;
 
     public CustomerConfiguration() {
         reader = new ExcelReader(Constants.getCustomerDetailsFile());
@@ -61,10 +62,16 @@ public class CustomerConfiguration extends BaseScreen {
         return serviceURL;
     }
 
+    public String getAPPurl() {
+        this.APP_LINK = reader.getCellData(customerName, "app_link*", 2);
+        return APP_LINK;
+    }
+
     public String getTenant_code() {
         this.tenant_code = reader.getCellData(customerName, "tenant_code*", 2);
         return tenant_code;
     }
+
 
     public String getADLoginUsername() {
         this.ad_login_username = reader.getCellData(customerName, "ad_login_username*", 2);
@@ -147,8 +154,8 @@ public class CustomerConfiguration extends BaseScreen {
         return unitNumberSO;
     }
 
-    public String getDriverName() {
-        this.driverName = reader.getCellData(customerName, "driver_name*", 2);
+    public String getdriverName() {
+        this.driverName = reader.getCellData(customerName, "getDriver()_name*", 2);
         return driverName;
     }
 

@@ -8,7 +8,7 @@ import org.openqa.selenium.support.PageFactory;
 
 public class AddEquipmentScreen extends BaseScreen {
     public AddEquipmentScreen() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
     }
 
     public void enterCustomerName(String customer) throws Exception {
@@ -34,7 +34,7 @@ public class AddEquipmentScreen extends BaseScreen {
         scrollGesture("ADD EQUIPMENT");
         sendKeys(serialNumber, serial, ElementsName.Serial_Number);
         addLog(Status.INFO, "Entered Serial number");
-        driver.hideKeyboard();
+        getDriver().hideKeyboard();
     }
 
     public void enterCustomerUnit(String customerUnit) throws Exception {
@@ -42,7 +42,7 @@ public class AddEquipmentScreen extends BaseScreen {
         scrollGesture("ADD EQUIPMENT");
         sendKeys(customerUnitNumber, customerUnit, ElementsName.Customer_Unit_Number);
         addLog(Status.INFO, "Entered Customer unit number");
-        driver.hideKeyboard();
+        getDriver().hideKeyboard();
     }
 
     public void selectLineOfBusiness(String LOB) throws Exception {

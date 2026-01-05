@@ -249,12 +249,12 @@ Server log: [35m[Appium][39m Welcome to Appium v2.6.0
 [35m[Appium][39m Non-default server args:
 [35m[Appium][39m { address: [32m'127.0.0.1'[39m }
 [35m[Appium][39m The autodetected Appium home path: C:\Users\SagarQA\.appium
-[35m[Appium][39m Attempting to load driver uiautomator2...
-[35m[Appium][39m Attempting to load driver chromium...
-[35m[Appium][39m Requiring driver at C:\Users\SagarQA\.appium\node_modules\appium-uiautomator2-driver\build\index.js
-[35m[Appium][39m Requiring driver at C:\Users\SagarQA\.appium\node_modules\appium-chromium-driver\index.js
+[35m[Appium][39m Attempting to load getDriver() uiautomator2...
+[35m[Appium][39m Attempting to load getDriver() chromium...
+[35m[Appium][39m Requiring getDriver() at C:\Users\SagarQA\.appium\node_modules\appium-uiautomator2-getDriver()\build\index.js
+[35m[Appium][39m Requiring getDriver() at C:\Users\SagarQA\.appium\node_modules\appium-chromium-getDriver()\index.js
 
-	at io.appium.java_client.service.local.AppiumDriverLocalService.start(AppiumDriverLocalService.java:192)
+	at io.appium.java_client.service.local.AppiumgetDriver()LocalService.start(AppiumgetDriver()LocalService.java:192)
 	at com.eInspection.mobileAndroid.screens.BaseScreen.initialization(BaseScreen.java:79)
 	at com.eInspection.mobileAndroid.Test.CycleCountTest.setUp(CycleCountTest.java:35)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
@@ -290,8 +290,8 @@ Server log: [35m[Appium][39m Welcome to Appium v2.6.0
 	at com.intellij.rt.testng.RemoteTestNGStarter.main(RemoteTestNGStarter.java:105)
 Caused by: io.appium.java_client.service.local.AppiumServerAvailabilityChecker$ConnectionTimeout: ConnectionTimeout
 	at io.appium.java_client.service.local.AppiumServerAvailabilityChecker.waitUntilAvailable(AppiumServerAvailabilityChecker.java:72)
-	at io.appium.java_client.service.local.AppiumDriverLocalService.ping(AppiumDriverLocalService.java:144)
-	at io.appium.java_client.service.local.AppiumDriverLocalService.start(AppiumDriverLocalService.java:185)
+	at io.appium.java_client.service.local.AppiumgetDriver()LocalService.ping(AppiumgetDriver()LocalService.java:144)
+	at io.appium.java_client.service.local.AppiumgetDriver()LocalService.start(AppiumgetDriver()LocalService.java:185)
 	... 33 more
 Caused by: java.net.ConnectException: Connection refused: no further information
 	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
@@ -361,7 +361,7 @@ Caused by: java.net.ConnectException: Connection refused: no further information
         <td><span class="badge log skip-bg">Skip</span></td>
         <td>9:58:23 am</td>
         <td>
-          <textarea readonly class="code-block">java.lang.NullPointerException: Cannot invoke "io.appium.java_client.android.AndroidDriver.quit()" because "com.eInspection.mobileAndroid.Test.CycleCountTest.driver" is null
+          <textarea readonly class="code-block">java.lang.NullPointerException: Cannot invoke "io.appium.java_client.android.AndroidgetDriver().quit()" because "com.eInspection.mobileAndroid.Test.CycleCountTest.getDriver()" is null
 	at com.eInspection.mobileAndroid.Test.CycleCountTest.tearDown(CycleCountTest.java:116)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)

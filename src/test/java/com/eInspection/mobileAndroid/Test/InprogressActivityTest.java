@@ -11,6 +11,8 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
+import java.lang.reflect.Method;
+
 @Listeners(ExtentReportListener.class)
 public class InprogressActivityTest extends BaseScreen {
     SettingsStartScreen settingsStartScreen;
@@ -36,8 +38,9 @@ public class InprogressActivityTest extends BaseScreen {
     }
 
     @BeforeMethod
-    public void setUp() {
-        initialization();
+    public void setUp(Method method)
+    {
+        initialization(method);
         customerConfiguration = new CustomerConfiguration();
         settingsStartScreen = new SettingsStartScreen();
         loginScreen = new LoginScreen();
@@ -71,7 +74,7 @@ public class InprogressActivityTest extends BaseScreen {
             actionScreen.clickCheckinTab();
             checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
             checkinSelectFormScreen.clickCheckinDefaultForm();
-            driver.hideKeyboard();
+            getDriver().hideKeyboard();
             checkinSelectFormScreen.clickStartNewDialog();
             defaultFormScreen.clickCameraIcon();
             attachMediaScreen.clickImageTab();
@@ -82,7 +85,7 @@ public class InprogressActivityTest extends BaseScreen {
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             homeScreen.clickHamburgerMenu();
             hamburgerMenuScreen.clickInProgressTab();
             waitFor(2000);
@@ -115,7 +118,7 @@ public class InprogressActivityTest extends BaseScreen {
             actionScreen.clickCheckinTab();
             checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
             checkinSelectFormScreen.clickCheckinDefaultForm();
-            driver.hideKeyboard();
+            getDriver().hideKeyboard();
             checkinSelectFormScreen.clickStartNewDialog();
             defaultFormScreen.clickCameraIcon();
             attachMediaScreen.clickImageTab();
@@ -126,7 +129,7 @@ public class InprogressActivityTest extends BaseScreen {
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             homeScreen.clickHamburgerMenu();
             hamburgerMenuScreen.clickInProgressTab();
             waitFor(2000);
@@ -159,7 +162,7 @@ public class InprogressActivityTest extends BaseScreen {
             waitFor(2000);
             checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
             checkinSelectFormScreen.clickCheckinDefaultForm();
-            driver.hideKeyboard();
+            getDriver().hideKeyboard();
             checkinSelectFormScreen.clickStartNewDialog();
             defaultFormScreen.clickCameraIcon();
             attachMediaScreen.clickImageTab();
@@ -170,7 +173,7 @@ public class InprogressActivityTest extends BaseScreen {
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             homeScreen.clickHamburgerMenu();
             hamburgerMenuScreen.clickInProgressTab();
             customerConfiguration.setInprogressTransactionId(inprogressActivitiesScreen.getInprogressTractionId());
@@ -185,7 +188,7 @@ public class InprogressActivityTest extends BaseScreen {
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
-        driver.quit();
+        quitDriver();
         appiumService.stop();
     }
 }

@@ -12,7 +12,7 @@ public class InspectionScreen extends BaseScreen {
     CustomerConfiguration customerConfiguration;
 
     public InspectionScreen() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
     }
 
     public void clickInspectionDefaultOption() throws Exception {
@@ -57,7 +57,6 @@ public class InspectionScreen extends BaseScreen {
         clickOn(submitButton, ElementsName.Ok_Button_Inspection_Form);
         addLog(Status.INFO, "Clicked on Ok button");
     }
-
     public void enterDriverName(String driverName) throws Exception {
         WebElement NameSign = waitForElementWithXPATH(cust.getProperty("NameOnSignature"), ElementsName.Driver_Name);
         sendKeys(NameSign, driverName, ElementsName.Driver_Name);
@@ -169,7 +168,7 @@ public class InspectionScreen extends BaseScreen {
             clickUsingAction(currentMeterReadingOption);
             currentMeterReadingOption.clear();
             currentMeterReadingOption.sendKeys(meterReading);
-            driver.hideKeyboard();
+            getDriver().hideKeyboard();
             addLog(Status.INFO, "Entered Current Meter Reading Option on Inspection Default Form");
         } else {
             System.out.println("element not available");
@@ -212,7 +211,7 @@ public class InspectionScreen extends BaseScreen {
 
     public Boolean checkMeterReadingUpdateSuccessMsgDisplayed() throws Exception {
         try {
-            WebElement meterReadingUpdatedSuccessOption = driver.findElement(By.xpath(cust.getProperty("meterReadingUpdatedSuccessOption")));
+            WebElement meterReadingUpdatedSuccessOption = getDriver().findElement(By.xpath(cust.getProperty("meterReadingUpdatedSuccessOption")));
             waitForElement(meterReadingUpdatedSuccessOption, ElementsName.SuccessServiceOrderMessage);
             if (meterReadingUpdatedSuccessOption.isDisplayed()) {
                 addLog(Status.FAIL, "Meter reading updated message is displayed");
@@ -244,7 +243,7 @@ public class InspectionScreen extends BaseScreen {
             clickUsingAction(lastMeterReadingOption);
             lastMeterReadingOption.clear();
             lastMeterReadingOption.sendKeys(meterReading);
-            driver.hideKeyboard();
+            getDriver().hideKeyboard();
         } else {
             System.out.println("element not available to click");
         }

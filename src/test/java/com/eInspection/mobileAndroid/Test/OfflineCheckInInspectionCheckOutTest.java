@@ -12,6 +12,8 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
+import java.lang.reflect.Method;
+
 @Listeners(ExtentReportListener.class)
 public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
     SettingsStartScreen settingsStartScreen;
@@ -40,8 +42,9 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
     }
 
     @BeforeMethod
-    public void setUp() {
-        initialization();
+    public void setUp(Method method)
+    {
+        initialization(method);
         customerConfiguration = new CustomerConfiguration();
         settingsStartScreen = new SettingsStartScreen();
         loginScreen = new LoginScreen();
@@ -105,7 +108,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
             checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
             checkinSelectFormScreen.clickCheckinDefaultForm();
             checkinSelectFormScreen.clickStartNewDialog();
-            driver.hideKeyboard();
+            getDriver().hideKeyboard();
             defaultFormScreen.clickCameraIcon();
             attachMediaScreen.clickImageTab();
             attachMediaScreen.clickGalleryIcon();
@@ -115,13 +118,13 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
             softAssertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED, softAssert);
             defaultFormScreen.clickOkButton();
             assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             hamburgerMenuScreen.clickHamburgerMenu();
             settingsStartScreen.clickOnSettingsIconHamburger();
             homeScreenSettings.clickGeneralSettingsTab();
@@ -168,7 +171,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
             inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
             inspectionSelectFormScreen.clickInspectionDefaultForm();
             inspectionSelectFormScreen.clickStartNewDialog();
-            driver.hideKeyboard();
+            getDriver().hideKeyboard();
             defaultFormScreen.clickCameraIcon();
             attachMediaScreen.clickImageTab();
             attachMediaScreen.clickGalleryIcon();
@@ -178,13 +181,13 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
             assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
             defaultFormScreen.clickOkButton();
             assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             hamburgerMenuScreen.clickHamburgerMenu();
             settingsStartScreen.clickOnSettingsIconHamburger();
             homeScreenSettings.clickGeneralSettingsTab();
@@ -233,7 +236,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
             checkoutSelectFormScreen.searchCheckoutDefaultForm(customerConfiguration.getDefaultCheckOutForm());
             checkoutSelectFormScreen.clickCheckoutDefaultForm();
             checkoutSelectFormScreen.clickStartNewDialog();
-            driver.hideKeyboard();
+            getDriver().hideKeyboard();
             defaultFormScreen.clickCameraIcon();
             attachMediaScreen.clickImageTab();
             attachMediaScreen.clickGalleryIcon();
@@ -243,13 +246,13 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
             assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
             defaultFormScreen.clickOkButton();
             assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             hamburgerMenuScreen.clickHamburgerMenu();
             settingsStartScreen.clickOnSettingsIconHamburger();
             homeScreenSettings.clickGeneralSettingsTab();
@@ -264,7 +267,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
-        driver.quit();
+       quitDriver();
         appiumService.stop();
     }
 }

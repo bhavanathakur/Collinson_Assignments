@@ -8,6 +8,8 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
+import java.lang.reflect.Method;
+
 @Listeners(ExtentReportListener.class)
 public class AutoUpdateRentReadyTest extends BaseScreen {
     SettingsStartScreen settingsStartScreen;
@@ -24,8 +26,9 @@ public class AutoUpdateRentReadyTest extends BaseScreen {
     }
 
     @BeforeMethod
-    public void setUp() {
-        initialization();
+    public void setUp(Method method)
+    {
+        initialization(method);
         customerConfiguration = new CustomerConfiguration();
         loginScreen = new LoginScreen();
         settingsStartScreen = new SettingsStartScreen();
@@ -58,7 +61,7 @@ public class AutoUpdateRentReadyTest extends BaseScreen {
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
-        driver.quit();
+        quitDriver();
         appiumService.stop();
     }
 }

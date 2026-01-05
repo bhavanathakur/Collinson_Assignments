@@ -7,7 +7,7 @@ import org.openqa.selenium.support.PageFactory;
 
 public class EquipmentHistoryScreen extends BaseScreen {
     public EquipmentHistoryScreen() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
     }
 
     public void clickMenuOption() throws Exception {

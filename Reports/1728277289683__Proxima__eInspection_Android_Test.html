@@ -242,11 +242,11 @@ infoEvents: 0
         <td><span class="badge log skip-bg">Skip</span></td>
         <td>10:32:01 am</td>
         <td>
-          <textarea readonly class="code-block">org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Cannot start the 'com.eemphasys.einspectionplus' application. Consider checking the driver's troubleshooting documentation. Original error: 'com.eemphasys.einspectionplus.view.activity.Login' or 'com.eemphasys.einspectionplus.com.eemphasys.einspectionplus.view.activity.Login' never started. Consider checking the driver's troubleshooting documentation. 
+          <textarea readonly class="code-block">org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Cannot start the 'com.eemphasys.einspectionplus' application. Consider checking the getDriver()'s troubleshooting documentation. Original error: 'com.eemphasys.einspectionplus.view.activity.Login' or 'com.eemphasys.einspectionplus.com.eemphasys.einspectionplus.view.activity.Login' never started. Consider checking the getDriver()'s troubleshooting documentation.
 Host info: host: 'LAPTOP-8H9OAPJI', ip: '203.193.134.40'
 Build info: version: '4.25.0', revision: '8a8aea2337'
 System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '17.0.8'
-Driver info: io.appium.java_client.android.AndroidDriver
+getDriver() info: io.appium.java_client.android.AndroidgetDriver()
 Command: [null, newSession {capabilities=[{appium:ignoreHiddenApiPolicyError=true, appium:automationName=UIAutomator2, appium:user=10, platformName=ANDROID, appium:appWaitActivity=com.eemphasys.einspectionplus.view.activity.Login, appium:deviceName=estAndroid, appium:appWaitPackage=com.eemphasys.einspectionplus, appium:no-reset=false, appium:autoGrantPermissions=true, appium:app=D:\eInspectionPlus.apk, appium:–session-override=true}], desiredCapabilities=Capabilities {appium:app: D:\eInspectionPlus.apk, appium:appWaitActivity: com.eemphasys.einspectionpl..., appium:appWaitPackage: com.eemphasys.einspectionplus, appium:autoGrantPermissions: true, appium:automationName: UIAutomator2, appium:deviceName: estAndroid, appium:ignoreHiddenApiPolicyError: true, appium:no-reset: false, appium:user: 10, appium:–session-override: true, platformName: ANDROID}}]
 Capabilities {appium:app: D:\eInspectionPlus.apk, appium:appWaitActivity: com.eemphasys.einspectionpl..., appium:appWaitPackage: com.eemphasys.einspectionplus, appium:autoGrantPermissions: true, appium:automationName: UIAutomator2, appium:deviceName: estAndroid, appium:ignoreHiddenApiPolicyError: true, appium:no-reset: false, appium:user: 10, appium:–session-override: true, platformName: ANDROID}
 	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
@@ -258,12 +258,12 @@ Capabilities {appium:app: D:\eInspectionPlus.apk, appium:appWaitActivity: com.ee
 	at io.appium.java_client.remote.AppiumProtocolHandshake.createSession(AppiumProtocolHandshake.java:96)
 	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:176)
 	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:237)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
-	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:268)
-	at org.openqa.selenium.remote.RemoteWebDriver.<init>(RemoteWebDriver.java:174)
-	at io.appium.java_client.AppiumDriver.<init>(AppiumDriver.java:90)
-	at io.appium.java_client.AppiumDriver.<init>(AppiumDriver.java:102)
-	at io.appium.java_client.android.AndroidDriver.<init>(AndroidDriver.java:109)
+	at org.openqa.selenium.remote.RemoteWebgetDriver().execute(RemoteWebgetDriver().java:545)
+	at io.appium.java_client.AppiumgetDriver().startSession(AppiumgetDriver().java:268)
+	at org.openqa.selenium.remote.RemoteWebgetDriver().<init>(RemoteWebgetDriver().java:174)
+	at io.appium.java_client.AppiumgetDriver().<init>(AppiumgetDriver().java:90)
+	at io.appium.java_client.AppiumgetDriver().<init>(AppiumgetDriver().java:102)
+	at io.appium.java_client.android.AndroidgetDriver().<init>(AndroidgetDriver().java:109)
 	at com.eInspection.mobileAndroid.screens.BaseScreen.initialization(BaseScreen.java:96)
 	at com.eInspection.mobileAndroid.Test.RentalUnitActivityTest.setUp(RentalUnitActivityTest.java:44)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)

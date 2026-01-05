@@ -8,7 +8,7 @@ import org.openqa.selenium.support.PageFactory;
 
 public class HomeScreen extends BaseScreen {
     public HomeScreen() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
     }
 
     public String getScreenTitle() {

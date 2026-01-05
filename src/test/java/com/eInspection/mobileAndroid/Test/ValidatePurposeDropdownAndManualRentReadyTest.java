@@ -12,6 +12,8 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
+import java.lang.reflect.Method;
+
 @Listeners(ExtentReportListener.class)
 public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
     SettingsStartScreen settingsStartScreen;
@@ -39,8 +41,9 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
     }
 
     @BeforeMethod
-    public void setUp() {
-        initialization();
+    public void setUp(Method method)
+    {
+        initialization(method);
         customerConfiguration = new CustomerConfiguration();
         settingsStartScreen = new SettingsStartScreen();
         loginScreen = new LoginScreen();
@@ -76,7 +79,7 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
         actionScreen.clickCheckinTab();
         checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
         checkinSelectFormScreen.clickCheckinDefaultForm();
-        driver.hideKeyboard();
+        getDriver().hideKeyboard();
         checkinSelectFormScreen.clickStartNewDialog();
         defaultFormScreen.clickHeaderTab();
         defaultFormScreen.clickPurposeDropdown();
@@ -85,7 +88,7 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
         softAssertion(defaultFormScreen.getPurchaseTradeDropdownText(), prop.getProperty("purchase_dropdown"), "Passed, Purchase/Trade dropdown text match", "Purchase/Trade dropdown text mismatch.", softAssert);
         softAssertion(defaultFormScreen.getTransferDropdownText(), prop.getProperty("transfer_dropdown"), "Passed, Transfer dropdown text match", "Transfer dropdown text mismatch.", softAssert);
         softAssertion(defaultFormScreen.getOtherDropdownText(), prop.getProperty("other_dropdown"), "Passed, Other dropdown text match", "Other dropdown text mismatch.", softAssert);
-        driver.pressKey(new KeyEvent(AndroidKey.BACK));
+        getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
         defaultFormScreen.clickSignatureTab();
         defaultFormScreen.performActivitySignature();
         defaultFormScreen.clickYesOnSOAlreadyGenerated();
@@ -120,7 +123,7 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
             softAssertion(defaultFormScreen.getPurchaseTradeDropdownText(), prop.getProperty("purchase_dropdown"), "Passed, Purchase/Trade dropdown text match", "Purchase/Trade dropdown text mismatch.", softAssert);
             softAssertion(defaultFormScreen.getTransferDropdownText(), prop.getProperty("transfer_dropdown"), "Passed, Transfer dropdown text match", "Transfer dropdown text mismatch.", softAssert);
             softAssertion(defaultFormScreen.getOtherDropdownText(), prop.getProperty("other_dropdown"), "Passed, Other dropdown text match", "Other dropdown text mismatch.", softAssert);
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
             defaultFormScreen.clickYesOnSOAlreadyGenerated();
@@ -198,7 +201,7 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
                 actionScreen.clickCheckinTab();
                 checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
                 checkinSelectFormScreen.clickCheckinDefaultForm();
-                driver.hideKeyboard();
+                getDriver().hideKeyboard();
                 checkinSelectFormScreen.clickStartNewDialog();
                 defaultFormScreen.clickHeaderTab();
                 softAssertion(defaultFormScreen.getPurposeDropdownRentalValue(), prop.getProperty("demo_rental_dropdown"), "Purpose value is matched as expected", "Failed to match purpose value for rental", softAssert);
@@ -229,7 +232,7 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
-        driver.quit();
+       quitDriver();
         appiumService.stop();
     }
 }

@@ -13,6 +13,8 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
+import java.lang.reflect.Method;
+
 @Listeners(ExtentReportListener.class)
 public class CheckoutActivityTest extends BaseScreen {
     SettingsStartScreen settingsStartScreen;
@@ -38,8 +40,9 @@ public class CheckoutActivityTest extends BaseScreen {
     }
 
     @BeforeMethod
-    public void setUp() {
-        initialization();
+    public void setUp(Method method)
+    {
+        initialization(method);
         customerConfiguration = new CustomerConfiguration();
         settingsStartScreen = new SettingsStartScreen();
         loginScreen = new LoginScreen();
@@ -83,14 +86,14 @@ public class CheckoutActivityTest extends BaseScreen {
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
             assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
             defaultFormScreen.clickOkButton();
             Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(), prop.getProperty("equipment_history"));
             equipmentHistoryScreen.clickFirstRecordMenu();
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             waitFor(30000);
             equipmentHistoryScreen.clickFirstRecordMenu();
             Thread.sleep(30000);
@@ -105,7 +108,7 @@ public class CheckoutActivityTest extends BaseScreen {
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
-        driver.quit();
+       quitDriver();
         appiumService.stop();
     }
 }

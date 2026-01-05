@@ -121,7 +121,8 @@ public class ElementsName extends BaseScreen {
 
     public static String Ok_Button_Inspection_Form = "Ok button on Inspection form";
 
-    public static String DriverName = "Enter Driver Name on Signature form";
+
+    public static String Driver_Name = "Enter getDriver() Name on Signature form";
 
     public static String CustomerNameSign = "Click on Customer Name on Signature form";
     public static String CustomerName = "Enter Customer Name on Signature form";
@@ -142,7 +143,7 @@ public class ElementsName extends BaseScreen {
     public static String Activity_Success_Button = "Activity Success button on Default Checkin Form screen";
     public static String YardNameSign = "Click on Yard Name on Signature form";
     public static String Yard_Tab = "Yard Tab on Signature form";
-    public static String Driver_Name = "Driver Name on Signature form";
+    public static String driver_Name = "getDriver() Name on Signature form";
     public static String Customer_Name_Signature = "Customer Name on Signature form";
     public static String Yard_Name_Signature = "Yard Name on Signature form";
     public static String Signature_Submit_Button = "Signature Submit Button on Signature form";

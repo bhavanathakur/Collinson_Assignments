@@ -12,6 +12,8 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
+import java.lang.reflect.Method;
+
 @Listeners(ExtentReportListener.class)
 public class CheckinActivityTest extends BaseScreen {
     SettingsStartScreen settingsStartScreen;
@@ -37,8 +39,9 @@ public class CheckinActivityTest extends BaseScreen {
     }
 
     @BeforeMethod
-    public void setUp() {
-        initialization();
+    public void setUp(Method method)
+    {
+        initialization(method);
         customerConfiguration = new CustomerConfiguration();
         settingsStartScreen = new SettingsStartScreen();
         loginScreen = new LoginScreen();
@@ -74,7 +77,7 @@ public class CheckinActivityTest extends BaseScreen {
             actionScreen.clickCheckinTab();
             checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
             checkinSelectFormScreen.clickCheckinDefaultForm();
-            driver.hideKeyboard();
+            getDriver().hideKeyboard();
             checkinSelectFormScreen.clickStartNewDialog();
             defaultFormScreen.clickCameraIcon();
             attachMediaScreen.clickImageTab();
@@ -85,7 +88,7 @@ public class CheckinActivityTest extends BaseScreen {
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
             attachMediaScreen.clickDoneButton();
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
             waitFor(2000);
@@ -93,7 +96,7 @@ public class CheckinActivityTest extends BaseScreen {
             defaultFormScreen.clickOkButton();
             Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(), prop.getProperty("equipment_history"));
             equipmentHistoryScreen.clickFirstRecordMenu();
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             waitFor(30000);
             equipmentHistoryScreen.clickFirstRecordMenu();
             Thread.sleep(30000);
@@ -108,7 +111,7 @@ public class CheckinActivityTest extends BaseScreen {
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
-        driver.quit();
+       quitDriver();
         appiumService.stop();
     }
 }

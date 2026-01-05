@@ -9,7 +9,7 @@ import org.openqa.selenium.support.PageFactory;
 
 public class CheckinSelectFormScreen extends BaseScreen {
     public CheckinSelectFormScreen() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
     }
 
     public void clickCheckinTab() throws Exception {
@@ -53,12 +53,12 @@ public class CheckinSelectFormScreen extends BaseScreen {
     }
 
     public String getMakeText() {
-        WebElement makeText = driver.findElement(By.xpath(cust.getProperty("makeFieldText")));
+        WebElement makeText = getDriver().findElement(By.xpath(cust.getProperty("makeFieldText")));
         return makeText.getText();
     }
 
     public String getSerialNoText() {
-        WebElement serialNumber = driver.findElement(By.xpath(cust.getProperty("serialNumberFieldText")));
+        WebElement serialNumber = getDriver().findElement(By.xpath(cust.getProperty("serialNumberFieldText")));
         return serialNumber.getText();
     }
 }

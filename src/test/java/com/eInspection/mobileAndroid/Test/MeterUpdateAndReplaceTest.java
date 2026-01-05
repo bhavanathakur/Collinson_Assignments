@@ -12,6 +12,8 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
+import java.lang.reflect.Method;
+
 @Listeners(ExtentReportListener.class)
 public class MeterUpdateAndReplaceTest extends BaseScreen {
     SettingsStartScreen settingsStartScreen;
@@ -34,8 +36,9 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
     }
 
     @BeforeMethod
-    public void setUp() {
-        initialization();
+    public void setUp(Method method)
+    {
+        initialization(method);
         customerConfiguration = new CustomerConfiguration();
         settingsStartScreen = new SettingsStartScreen();
         loginScreen = new LoginScreen();
@@ -114,7 +117,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
                 softAssertion(checkinScreen.getMeterReadingUpdatedSuccessMessage(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update", softAssert);
                 checkinScreen.clickOkButtonForNoActivity();
                 waitFor(10000);
-                driver.pressKey(new KeyEvent(AndroidKey.BACK));
+                getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
                 equipmentDetailScreen.clickActionButton();
                 actionScreen.clickCheckinTab();
                 checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
@@ -137,7 +140,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
-        driver.quit();
+       quitDriver();
         appiumService.stop();
     }
 }

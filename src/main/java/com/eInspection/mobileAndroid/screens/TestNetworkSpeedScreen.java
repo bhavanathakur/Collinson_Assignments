@@ -8,7 +8,7 @@ import org.openqa.selenium.support.PageFactory;
 
 public class TestNetworkSpeedScreen extends BaseScreen {
     public TestNetworkSpeedScreen() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
     }
 
     public void clickSendReportBtn() throws Exception {

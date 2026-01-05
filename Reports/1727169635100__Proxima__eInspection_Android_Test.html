@@ -242,13 +242,13 @@ infoEvents: 0
         <td><span class="badge log skip-bg">Skip</span></td>
         <td>2:51:02 pm</td>
         <td>
-          <textarea readonly class="code-block">org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Cannot start the 'io.appium.settings' application. Consider checking the driver's troubleshooting documentation. Original error: Error executing adbExec. Original error: 'Command 'C:\\Users\\ranik\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe -P 5037 -s emulator-5554 shell am start -n io.appium.settings/.Settings -a android.intent.action.MAIN -c android.intent.category.LAUNCHER' exited with code 1'; Command output: Error type 3
+          <textarea readonly class="code-block">org.openqa.selenium.SessionNotCreatedException: Could not start a new session. Response code 500. Message: An unknown server-side error occurred while processing the command. Original error: Cannot start the 'io.appium.settings' application. Consider checking the getDriver()'s troubleshooting documentation. Original error: Error executing adbExec. Original error: 'Command 'C:\\Users\\ranik\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe -P 5037 -s emulator-5554 shell am start -n io.appium.settings/.Settings -a android.intent.action.MAIN -c android.intent.category.LAUNCHER' exited with code 1'; Command output: Error type 3
 Error: Activity class {io.appium.settings/io.appium.settings.Settings} does not exist.
  
 Host info: host: 'LAPTOP-ET3GSR6K', ip: '192.168.0.104'
 Build info: version: '4.25.0', revision: '8a8aea2337'
 System info: os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '17.0.8'
-Driver info: io.appium.java_client.android.AndroidDriver
+getDriver() info: io.appium.java_client.android.AndroidgetDriver()
 Command: [null, newSession {capabilities=[{appium:deviceName=Test Device, appium:–session-override=true, appium:appWaitActivity=com.eemphasys.einspectionplus.view.activity.Login, appium:appWaitPackage=com.eemphasys.einspectionplus, appium:app=C:\Automation\eInspectionAndroidApk\eInspectionPlus.apk, platformName=ANDROID, appium:automationName=UIAutomator2, appium:ignoreHiddenApiPolicyError=true, appium:user=10, appium:autoGrantPermissions=true}], desiredCapabilities=Capabilities {appium:app: C:\Automation\eInspectionAn..., appium:appWaitActivity: com.eemphasys.einspectionpl..., appium:appWaitPackage: com.eemphasys.einspectionplus, appium:autoGrantPermissions: true, appium:automationName: UIAutomator2, appium:deviceName: Test Device, appium:ignoreHiddenApiPolicyError: true, appium:user: 10, appium:–session-override: true, platformName: ANDROID}}]
 Capabilities {appium:app: C:\Automation\eInspectionAn..., appium:appWaitActivity: com.eemphasys.einspectionpl..., appium:appWaitPackage: com.eemphasys.einspectionplus, appium:autoGrantPermissions: true, appium:automationName: UIAutomator2, appium:deviceName: Test Device, appium:ignoreHiddenApiPolicyError: true, appium:user: 10, appium:–session-override: true, platformName: ANDROID}
 	at org.openqa.selenium.remote.ProtocolHandshake.createSession(ProtocolHandshake.java:114)
@@ -260,12 +260,12 @@ Capabilities {appium:app: C:\Automation\eInspectionAn..., appium:appWaitActivity
 	at io.appium.java_client.remote.AppiumProtocolHandshake.createSession(AppiumProtocolHandshake.java:96)
 	at io.appium.java_client.remote.AppiumCommandExecutor.createSession(AppiumCommandExecutor.java:176)
 	at io.appium.java_client.remote.AppiumCommandExecutor.execute(AppiumCommandExecutor.java:237)
-	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
-	at io.appium.java_client.AppiumDriver.startSession(AppiumDriver.java:268)
-	at org.openqa.selenium.remote.RemoteWebDriver.<init>(RemoteWebDriver.java:174)
-	at io.appium.java_client.AppiumDriver.<init>(AppiumDriver.java:90)
-	at io.appium.java_client.AppiumDriver.<init>(AppiumDriver.java:102)
-	at io.appium.java_client.android.AndroidDriver.<init>(AndroidDriver.java:109)
+	at org.openqa.selenium.remote.RemoteWebgetDriver().execute(RemoteWebgetDriver().java:545)
+	at io.appium.java_client.AppiumgetDriver().startSession(AppiumgetDriver().java:268)
+	at org.openqa.selenium.remote.RemoteWebgetDriver().<init>(RemoteWebgetDriver().java:174)
+	at io.appium.java_client.AppiumgetDriver().<init>(AppiumgetDriver().java:90)
+	at io.appium.java_client.AppiumgetDriver().<init>(AppiumgetDriver().java:102)
+	at io.appium.java_client.android.AndroidgetDriver().<init>(AndroidgetDriver().java:109)
 	at com.eInspection.mobileAndroid.screens.BaseScreen.initialization(BaseScreen.java:94)
 	at com.eInspection.mobileAndroid.Test.LoginTest.setUp(LoginTest.java:31)
 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)

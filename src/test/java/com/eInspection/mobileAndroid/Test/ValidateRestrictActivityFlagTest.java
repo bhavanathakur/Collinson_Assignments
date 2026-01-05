@@ -11,6 +11,8 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
+import java.lang.reflect.Method;
+
 @Listeners(ExtentReportListener.class)
 public class ValidateRestrictActivityFlagTest extends BaseScreen {
     SettingsStartScreen settingsStartScreen;
@@ -29,8 +31,9 @@ public class ValidateRestrictActivityFlagTest extends BaseScreen {
     }
 
     @BeforeMethod
-    public void setUp() {
-        initialization();
+    public void setUp(Method method)
+    {
+        initialization(method);
         customerConfiguration = new CustomerConfiguration();
         settingsStartScreen = new SettingsStartScreen();
         loginScreen = new LoginScreen();
@@ -58,9 +61,9 @@ public class ValidateRestrictActivityFlagTest extends BaseScreen {
                 restrictActivityMethods.restrictCheckinActivity();
                 softAssertion(String.valueOf(defaultFormScreen.isRestrictDialogDisplayed()), "true", "Pass", "Failed", softAssert);
                 defaultFormScreen.clickOk();
-                driver.pressKey(new KeyEvent(AndroidKey.BACK));
+                getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
                 waitFor(2000);
-                driver.pressKey(new KeyEvent(AndroidKey.BACK));
+                getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
 //                waitFor(3000);
                 //perform checkout
                 restrictActivityMethods.restrictCheckoutActivity();
@@ -71,9 +74,9 @@ public class ValidateRestrictActivityFlagTest extends BaseScreen {
                 restrictActivityMethods.restrictCheckinActivity();
                 softAssertion(String.valueOf(defaultFormScreen.isRestrictDialogDisplayed()), "true", "Pass", "Failed", softAssert);
                 defaultFormScreen.clickOk();
-                driver.pressKey(new KeyEvent(AndroidKey.BACK));
+                getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
                 waitFor(2000);
-                driver.pressKey(new KeyEvent(AndroidKey.BACK));
+                getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
                 //perform checkout
                 restrictActivityMethods.restrictCheckoutActivity();
                 softAssertion(defaultFormScreen.getRestrictToggleText(), "Select All", "Pass", "Fail", softAssert);
@@ -81,9 +84,9 @@ public class ValidateRestrictActivityFlagTest extends BaseScreen {
                 //perform checkin
                 restrictActivityMethods.restrictCheckinActivity();
                 softAssertion(defaultFormScreen.getRestrictToggleText(), "Select All", "Pass", "Fail", softAssert);
-                driver.pressKey(new KeyEvent(AndroidKey.BACK));
+                getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
                 waitFor(2000);
-                driver.pressKey(new KeyEvent(AndroidKey.BACK));
+                getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
                 //perform checkout
                 restrictActivityMethods.restrictCheckoutActivity();
                 softAssertion(String.valueOf(defaultFormScreen.isRestrictDialogDisplayed()), "true", "Pass", "Failed", softAssert);
@@ -92,16 +95,16 @@ public class ValidateRestrictActivityFlagTest extends BaseScreen {
                 //perform checkin
                 restrictActivityMethods.restrictCheckinActivity();
                 softAssertion(defaultFormScreen.getRestrictToggleText(), "Select All", "Pass", "Fail", softAssert);
-                driver.pressKey(new KeyEvent(AndroidKey.BACK));
+                getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
                 waitFor(2000);
-                driver.pressKey(new KeyEvent(AndroidKey.BACK));
+                getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
                 //perform checkout
                 restrictActivityMethods.restrictCheckoutActivity();
                 softAssertion(defaultFormScreen.getRestrictToggleText(), "Select All", "Pass", "Fail", softAssert);
             } else {
                 System.out.println("Invalid value from dropdown");
             }
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             waitFor(3000);
         }
         softAssert.assertAll();
@@ -109,7 +112,7 @@ public class ValidateRestrictActivityFlagTest extends BaseScreen {
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
-        driver.quit();
+       quitDriver();
         appiumService.stop();
     }
 }

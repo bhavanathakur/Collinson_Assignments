@@ -8,7 +8,7 @@ import org.openqa.selenium.support.PageFactory;
 
 public class InspectionSelectFormScreen extends BaseScreen {
     public InspectionSelectFormScreen() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
     }
 
     public void clickInspectionTab() throws Exception {

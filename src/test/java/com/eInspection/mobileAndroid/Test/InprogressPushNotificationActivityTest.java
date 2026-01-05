@@ -11,6 +11,8 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
+import java.lang.reflect.Method;
+
 @Listeners(ExtentReportListener.class)
 public class InprogressPushNotificationActivityTest extends BaseScreen {
     SettingsStartScreen settingsStartScreen;
@@ -33,8 +35,9 @@ public class InprogressPushNotificationActivityTest extends BaseScreen {
     }
 
     @BeforeMethod
-    public void setUp() {
-        initialization();
+    public void setUp(Method method)
+    {
+        initialization(method);
         customerConfiguration = new CustomerConfiguration();
         settingsStartScreen = new SettingsStartScreen();
         softAssert = new SoftAssert();
@@ -80,7 +83,7 @@ public class InprogressPushNotificationActivityTest extends BaseScreen {
             waitFor(1000);
             checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
             checkinSelectFormScreen.clickCheckinDefaultForm();
-            driver.hideKeyboard();
+            getDriver().hideKeyboard();
             waitFor(1000);
             checkinSelectFormScreen.clickStartNewDialog();
 //            waitFor(1000);
@@ -93,7 +96,7 @@ public class InprogressPushNotificationActivityTest extends BaseScreen {
             attachMediaScreen.clickDoneButton();
 //            waitFor(3000);
             addLog(Status.INFO, "Image uploaded from gallery");
-            driver.pressKey(new KeyEvent(AndroidKey.BACK));
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
 //            waitFor(3000);
             homeScreen.clickHamburgerMenu();
 //            waitFor(5000);
@@ -115,7 +118,7 @@ public class InprogressPushNotificationActivityTest extends BaseScreen {
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
-        driver.quit();
+       quitDriver();
         appiumService.stop();
     }
 }

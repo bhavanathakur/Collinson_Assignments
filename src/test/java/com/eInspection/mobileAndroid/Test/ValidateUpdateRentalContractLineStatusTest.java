@@ -9,6 +9,8 @@ import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
+import java.lang.reflect.Method;
+
 @Listeners(ExtentReportListener.class)
 public class ValidateUpdateRentalContractLineStatusTest extends BaseScreen {
     SettingsStartScreen settingsStartScreen;
@@ -37,8 +39,9 @@ public class ValidateUpdateRentalContractLineStatusTest extends BaseScreen {
     }
 
     @BeforeMethod
-    public void setUp() {
-        initialization();
+    public void setUp(Method method)
+    {
+        initialization(method);
         customerConfiguration = new CustomerConfiguration();
         settingsStartScreen = new SettingsStartScreen();
         loginScreen = new LoginScreen();
@@ -117,7 +120,7 @@ public class ValidateUpdateRentalContractLineStatusTest extends BaseScreen {
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
-        driver.quit();
+        quitDriver();
         appiumService.stop();
     }
 }

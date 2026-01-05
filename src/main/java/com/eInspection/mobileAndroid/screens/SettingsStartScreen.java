@@ -11,7 +11,7 @@ public class SettingsStartScreen extends BaseScreen {
     CustomerConfiguration customerConfiguration;
 
     public SettingsStartScreen() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
         customerConfiguration = new CustomerConfiguration();
     }
 

@@ -250,7 +250,7 @@ public class ExtentReportListener extends BaseScreen implements ITestListener {
     public String getScreenshot() throws IOException {
 
         String dateName = new SimpleDateFormat("yyyyMMddhhmmss").format(new Date());
-        TakesScreenshot ts = (TakesScreenshot) driver;
+        TakesScreenshot ts = (TakesScreenshot) getDriver();
         File source = ts.getScreenshotAs(OutputType.FILE);
 
 

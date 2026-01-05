@@ -7,7 +7,7 @@ import org.openqa.selenium.support.PageFactory;
 
 public class ActionScreen extends BaseScreen {
     public ActionScreen() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
     }
 
     public void clickCheckinTab() throws Exception {

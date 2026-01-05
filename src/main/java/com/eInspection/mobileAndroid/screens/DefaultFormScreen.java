@@ -10,7 +10,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class DefaultFormScreen extends BaseScreen {
     public DefaultFormScreen() {
-        PageFactory.initElements(new AppiumFieldDecorator(this.driver), this);
+        PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
     }
 
     public void clickCameraIcon() throws Exception {
@@ -56,43 +56,43 @@ public class DefaultFormScreen extends BaseScreen {
     public String getPurposeDropdownRentalValue() throws Exception {
         waitFor(2000);
         scrollToTextPartialMatchWithTextInCenter("Purpose");
-        WebElement purposeDropdownRentalValue = driver.findElement(By.id(cust.getProperty("purposeDropdownRentalValue")));
+        WebElement purposeDropdownRentalValue = getDriver().findElement(By.id(cust.getProperty("purposeDropdownRentalValue")));
         return purposeDropdownRentalValue.getText();
     }
 
     public String getDemoRentalDropdownText() throws Exception {
         waitFor(1000);
-        WebElement demoRentalDropdown = driver.findElement(By.xpath(cust.getProperty("demoRentalDropdown")));
+        WebElement demoRentalDropdown = getDriver().findElement(By.xpath(cust.getProperty("demoRentalDropdown")));
         return demoRentalDropdown.getText();
     }
 
     public String getSoldDropdownText() throws Exception {
         waitFor(1000);
-        WebElement soldDropdown = driver.findElement(By.xpath(cust.getProperty("soldDropdown")));
+        WebElement soldDropdown = getDriver().findElement(By.xpath(cust.getProperty("soldDropdown")));
         return soldDropdown.getText();
     }
 
     public String getPurchaseTradeDropdownText() throws Exception {
         waitFor(1000);
-        WebElement purchaseTradeDropdown = driver.findElement(By.xpath(cust.getProperty("purchaseTradeDropdown")));
+        WebElement purchaseTradeDropdown = getDriver().findElement(By.xpath(cust.getProperty("purchaseTradeDropdown")));
         return purchaseTradeDropdown.getText();
     }
 
     public String getTransferDropdownText() throws Exception {
         waitFor(1000);
-        WebElement transferDropdown = driver.findElement(By.xpath(cust.getProperty("transferDropdown")));
+        WebElement transferDropdown = getDriver().findElement(By.xpath(cust.getProperty("transferDropdown")));
         return transferDropdown.getText();
     }
 
     public String getOtherDropdownText() throws Exception {
         waitFor(1000);
-        WebElement otherDropdown = driver.findElement(By.xpath(cust.getProperty("otherDropdown")));
+        WebElement otherDropdown = getDriver().findElement(By.xpath(cust.getProperty("otherDropdown")));
         return otherDropdown.getText();
     }
 
     public void performActivitySignature() throws Exception {
         performSign();
-        enterDriverName("DriverName");
+        driverName("driverName");
         performSign();
         clickCustomerTab();
         performSign();
@@ -105,11 +105,11 @@ public class DefaultFormScreen extends BaseScreen {
         clickSubmitSignatureButton();
     }
 
-    public void enterDriverName(String dName) throws Exception {
+    public void driverName(String dName) throws Exception {
         waitFor(2000);
         WebElement driverName = waitForElementWithXPATH(cust.getProperty("NameOnSignature"), ElementsName.Driver_Name);
         sendKeys(driverName, dName, ElementsName.Driver_Name);
-        addLog(Status.INFO, "Entered Driver Name on Sign Form");
+        addLog(Status.INFO, "Entered getDriver() Name on Sign Form");
     }
 
     public void clickCustomerTab() throws Exception {
@@ -219,7 +219,7 @@ public class DefaultFormScreen extends BaseScreen {
     }
 
     public String getRestrictToggleText() throws Exception {
-        WebElement restrictToggleText = driver.findElement(By.xpath(cust.getProperty("restrictToggle")));
+        WebElement restrictToggleText = getDriver().findElement(By.xpath(cust.getProperty("restrictToggle")));
         return restrictToggleText.getText();
     }
 }
