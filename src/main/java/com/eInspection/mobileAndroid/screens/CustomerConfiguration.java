@@ -45,7 +45,10 @@ public class CustomerConfiguration extends BaseScreen {
     static String barcode_edited;
     static String manufacturerName;
     static String APP_LINK;
-    private String driverName;
+    static String driverName;
+    static String login_username;
+    static String login_password;
+
 
     public CustomerConfiguration() {
         reader = new ExcelReader(Constants.getCustomerDetailsFile());
@@ -142,6 +145,16 @@ public class CustomerConfiguration extends BaseScreen {
     public String getExpiredUnitNumber() {
         this.expiredUnitNumber = reader.getCellData(customerName, "expired_unit_number*", 2);
         return expiredUnitNumber;
+    }
+
+    public String getLoginUsername() {
+        this.login_username = reader.getCellData(customerName, "login_username*", 2);
+        return login_username;
+    }
+
+    public String getLoginPassword() {
+        this.login_password = reader.getCellData(customerName, "login_password*", 2);
+        return login_password;
     }
 
     public String getLinkedIdUnitNumber() {

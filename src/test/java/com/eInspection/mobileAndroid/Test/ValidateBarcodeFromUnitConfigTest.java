@@ -53,10 +53,10 @@ public class ValidateBarcodeFromUnitConfigTest extends BaseScreen {
             //Login
             settingsStartScreen.appSetting();
             System.out.println("Checkin form:" + customerConfiguration.getDefaultCheckInForm());
-            loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+            loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
             homeScreen.clickUnitSearch();
-            searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
-            searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+            searchResultScreen.enterUnitSearchText("EQ0000065");
+            searchResultScreen.clickSearchedUnitNumber("EQ0000065");
             scrollToLastElement();
             equipmentDetailScreen.clickBarcodeScanButton();
             scanBarcodeScreen.enterBarcodeScanNumber(customerConfiguration.getEditedBarcode());
@@ -72,6 +72,6 @@ public class ValidateBarcodeFromUnitConfigTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         quitDriver();
-        appiumService.stop();
+
     }
 }

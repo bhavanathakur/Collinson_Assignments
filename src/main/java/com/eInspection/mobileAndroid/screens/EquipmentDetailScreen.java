@@ -18,6 +18,24 @@ public class EquipmentDetailScreen extends BaseScreen {
         softAssert = new SoftAssert();
     }
 
+    public void clickDocumentManagement() throws Exception {
+        WebElement documentManagement = waitForElementWithID(cust.getProperty("documentManagementTab"), ElementsName.documentManagement);
+        clickOn(documentManagement, ElementsName.documentManagement);
+        addLog(Status.INFO, "Clicked Document Management button on Equipment detail screen");
+
+    }
+
+    public String getBarcodeValue(){
+        WebElement barcodeValue = waitForElementWithXPATH(cust.getProperty("barcodeValueElement"), ElementsName.Barcode_Code_Value);
+        return  barcodeValue.getText();
+
+    }
+    public void clickImageBarCode() throws Exception {
+        WebElement imageBarcode = waitForElementWithXPATH(cust.getProperty("imageBarcode"), ElementsName.Image_Barcode);
+        clickOn(imageBarcode, ElementsName.Image_Barcode);
+        addLog(Status.INFO, "Clicked Image Barcode on Equipment Details Screen");
+    }
+
     public void clickActionButton() throws Exception {
         WebElement actionButton = waitForElementWithID(cust.getProperty("actionButton"), ElementsName.Action_button);
         clickOn(actionButton, ElementsName.Action_button);

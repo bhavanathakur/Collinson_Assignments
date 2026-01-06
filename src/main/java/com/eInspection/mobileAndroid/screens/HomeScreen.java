@@ -41,4 +41,13 @@ public class HomeScreen extends BaseScreen {
         clickOn(hamburgerMenu, ElementsName.Hamburger_Menu);
         addLog(Status.INFO, "Clicked hamburger menu on home screen");
     }
+
+
+
+
+    public void get() throws Exception {
+        WebElement imageBarcode = waitForElementWithXPATH(cust.getProperty("imageBarcode"), ElementsName.Image_Barcode);
+        clickOn(imageBarcode, ElementsName.Image_Barcode);
+        addLog(Status.INFO, "Clicked Image Barcode on Equipment Details Screen");
+    }
 }

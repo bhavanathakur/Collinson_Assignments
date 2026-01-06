@@ -60,6 +60,7 @@ public class ElementsName extends BaseScreen {
     public static String In_Progress_Activity_Counter = "In progress activity counter tab on Hamburger Menu Screen";
 
 
+
     //HomePage
 
     public static String Sreen_Title = "Screen title on Home Screen";
@@ -96,8 +97,9 @@ public class ElementsName extends BaseScreen {
     public static String Ok_Button_Download_Offline = "Ok button on Download Offline popup";
     public static String Barcode_update_msg = "Barcode update on Equipment details screen.";
     public static String Barcode_Update_Msg_Ok_Btn = "Barcode update popup yes btn on Equipment details screen.";
+    public static String documentManagement="Document Management tab on Equipment details screen";
 
-
+    public static String Select_Filter="Select Filter on Document Management";
 //ActionScreen
 
     public static String Checkin_Tab = "Checkin tab on Action Screen";
@@ -168,6 +170,7 @@ public class ElementsName extends BaseScreen {
     public static String Video_Tab = "Video Tab on Attach media screen";
     public static String Done_Button = "Done Button on Attach media screen";
     public static String Selected_File = "Selected File on Attach media screen";
+    public static String Add_Button = "Add Button on Attach media screen";
 
     public static String Submit_Signature_Name = "Signature Submit button for creation service order";
 
@@ -246,4 +249,12 @@ public class ElementsName extends BaseScreen {
     public static String Back_Btn_General_Settings = "Back Btn on General Setting tab on home screen settings.";
 
 
+    public static String selectSalesElement = "Sales option in Filter on Document Management";
+    public static String selectAllElement="All option in Filter on Document Management";;
+    public static String Apply_Button="Apply button in Filter on Document Management";;;
+    public static String Image_Barcode="Image barcode on Equipment Details screen";
+    public static String Edit_Icon="Edit icon on hamburger menu ";
+    public static String Service_centre="Service Centre tab on hamburger menu";
+    public static String Service_centre_Search="Service Centre search on hamburger menu";
+    public static String Company_And_Service_Element="Company And Service on hamburger menu";
 }

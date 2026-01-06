@@ -30,10 +30,32 @@ public class LoginScreen extends BaseScreen {
         addLog(Status.INFO, "Clicked SignIn button");
     }
 
+    public String getVersionPart(String fullText, int index) {
+        if (fullText == null || fullText.isEmpty()) {
+            return "";
+        }
+
+        // Remove "VERSION:" and split by any number of spaces
+        String[] parts = fullText.replace("VERSION:", "")
+                .trim()
+                .split("\\s+"); // handles multiple spaces
+
+        if (index >= 0 && index < parts.length) {
+            return parts[index];
+        }
+        return "";
+    }
+
     public void clickTroubleSignInBtn() throws Exception {
         WebElement troubleSignInBtn = waitForElementWithID("com.eemphasys.einspectionplus:id/troubleSign", ElementsName.Trouble_SignInBtn);
         clickOn(troubleSignInBtn, ElementsName.Trouble_SignInBtn);
         addLog(Status.INFO, "Clicked Trouble SignIn button");
+    }
+
+    public void clickOk() throws Exception {
+        WebElement warningDialog = waitForElementWithID(cust.getProperty("okWarningDialog"), ElementsName.Warning_Dialog);
+        clickOn(warningDialog, ElementsName.Warning_Dialog);
+        waitFor(2000);
     }
 
     public void enterUsername(String username) throws Exception {
@@ -59,7 +81,7 @@ public class LoginScreen extends BaseScreen {
         enterUsername(username);
         enterPassword(password);
         clickSignInBtn();
-
+        clickOk();
     }
 
 }

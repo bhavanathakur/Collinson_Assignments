@@ -28,6 +28,30 @@ public class ScanBarcodeScreen extends BaseScreen {
         addLog(Status.INFO, "Clicked Go Button");
     }
 
+    public void clickCloseBtn() throws Exception {
+        WebElement goBtn = waitForElementWithID(cust.getProperty("goBtn"), ElementsName.Barcode_scan_go_btn);
+        clickOn(goBtn, ElementsName.Barcode_scan_go_btn);
+        addLog(Status.INFO, "Clicked Go Button");
+    }
+
+    public String getNextBarcode(String barcode) throws Exception {
+        clickCloseBtn();
+        try {
+            if (barcode == null || barcode.trim().isEmpty() ||
+                    barcode.equalsIgnoreCase("NA") || barcode.equalsIgnoreCase("N/A")) {
+                return "BAR-05";
+            }
+
+            String[] parts = barcode.split("-");
+            if (parts.length < 2) return "BAR-05";
+
+            int number = Integer.parseInt(parts[1]);
+            return parts[0] + "-" + (number + 1);
+        } catch (Exception e) {
+            return "BAR-05";
+        }
+    }
+
     public void clickHamburgerMenu() throws Exception {
         WebElement hamburgerMenu = waitForElementWithID(cust.getProperty("hamburgerMenu"), ElementsName.Barcode_scan_Hamburger_Menu);
         clickOn(hamburgerMenu, ElementsName.Barcode_scan_Hamburger_Menu);

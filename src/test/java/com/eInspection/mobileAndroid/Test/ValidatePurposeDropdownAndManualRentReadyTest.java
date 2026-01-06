@@ -233,7 +233,7 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
        quitDriver();
-        appiumService.stop();
+
     }
 }
 

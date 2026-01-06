@@ -2,6 +2,7 @@ package com.eInspection.mobileAndroid.Test;
 
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
+import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -21,6 +22,7 @@ public class BarcodeScanTest extends BaseScreen {
     HamburgerMenuScreen hamburgerMenuScreen;
     ScanBarcodeScreen scanBarcodeScreen;
     SearchResultScreen searchResultScreen;
+    EquipmentDetailScreen equipmentDetailScreen;
     LogDescription.LoginTestLogs loginTestLogs;
     LogDescription.CycleCountScreenLogs cycleCountScreenLogs;
     LogDescription.BarcodeScanLogs barcodeScanLogs;
@@ -44,6 +46,9 @@ public class BarcodeScanTest extends BaseScreen {
         cycleCountScreenLogs = new LogDescription().new CycleCountScreenLogs();
         loginTestLogs = new LogDescription().new LoginTestLogs();
         barcodeScanLogs = new LogDescription().new BarcodeScanLogs();
+        equipmentDetailScreen=new EquipmentDetailScreen();
+
+
     }
 
     //    retryAnalyzer = RetryAnalyzer.class,
@@ -51,7 +56,7 @@ public class BarcodeScanTest extends BaseScreen {
     public void verifyBarcodeScanTest() throws Exception {
         //Login
         settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickBarcodeScan();
         scanBarcodeScreen.enterBarcodeNumber(customerConfiguration.getBarcodeNumber());
         scanBarcodeScreen.clickGoBtn();
@@ -59,6 +64,38 @@ public class BarcodeScanTest extends BaseScreen {
 //        assertion(searchResultScreen.getBarcodeNumber(customerConfiguration.getBarcodeNumber()), customerConfiguration.getBarcodeNumber(), barcodeScanLogs.BARCODE_SCAN_SUCCESS_MESSAGE, barcodeScanLogs.BARCODE_SCAN_FAIL_MESSAGE);
         Assert.assertEquals(searchResultScreen.getBarcodeNumber(customerConfiguration.getBarcodeNumber()), customerConfiguration.getBarcodeNumber());
     }
+
+
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 1, description = "Validate the Barcode update for Equipment")
+
+    public void verifyBarcodeUpdateForEquipment() throws Exception
+    {
+        //Login
+        settingsStartScreen.appSetting();
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
+        waitFor(8000);
+        assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
+        waitFor(10000);
+        homeScreen.clickUnitSearch();
+        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
+        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+        waitFor(8000);
+        String barcodeValue=equipmentDetailScreen.getBarcodeValue();
+        System.out.println("barcode: "+ barcodeValue);
+        equipmentDetailScreen.clickBarcodeScanButton();
+//        commonElements.clickBluetoothAllowBtn();
+//        commonElements.clickCameraAccessAllowBtn();
+        // scanBarcodeScreen.clickCloseBtn();
+        String updatedBarcodeValue= scanBarcodeScreen.getNextBarcode(barcodeValue);
+        System.out.println(updatedBarcodeValue);
+        scanBarcodeScreen.enterBarcodeNumber(updatedBarcodeValue);
+        scanBarcodeScreen.clickGoBtn();
+        scanBarcodeScreen.clickConfirmationPopupYesBtn();
+        System.out.println("updatedBarcodeValue");
+        String expectedMessage= "The Barcode # " + updatedBarcodeValue + " of the Unit # " + customerConfiguration.getUnitNumber() + " has been updated successfully.";
+        System.out.println(expectedMessage);
+    }
+
 
     @AfterMethod(alwaysRun = true)
     public void tearDown() {

@@ -27,6 +27,11 @@ public class HamburgerMenuScreen extends BaseScreen {
         addLog(Status.INFO, "Clicked on inprogress tab");
     }
 
+    public String getCompanyAndServicePlacement() throws Exception {
+        WebElement companyAndServiceElement = waitForElementWithXPATH(cust.getProperty("companyAndServiceText"), ElementsName.Company_And_Service_Element);
+        return companyAndServiceElement.getText();
+    }
+
     public void clickCycleCountTab() throws Exception {
         WebElement cycleCountTab = waitForElementWithID(cust.getProperty("cycleCountTab"), ElementsName.Cycle_Count_Tab);
         clickOn(cycleCountTab, ElementsName.Cycle_Count_Tab);
@@ -36,6 +41,25 @@ public class HamburgerMenuScreen extends BaseScreen {
         WebElement homeTab = waitForElementWithID(cust.getProperty("homeTab"), ElementsName.Home_Tab);
         clickOn(homeTab, ElementsName.Home_Tab);
     }
+
+
+    public void clickEditIcon() throws Exception {
+        WebElement editIcon = waitForElementWithXPATH(cust.getProperty("editIcon"), ElementsName.Edit_Icon);
+        clickOn(editIcon, ElementsName.Home_Tab);
+    }
+
+    public void clickServiceCentre() throws Exception {
+        WebElement serviceCentre = waitForElementWithXPATH(cust.getProperty("serviceCentre"), ElementsName.Service_centre);
+        clickOn(serviceCentre, ElementsName.Service_centre);
+    }
+
+    public void enterServiceSearchText(String searchText) throws Exception {
+        WebElement searchServiceCentre = waitForElementWithXPATH(cust.getProperty("serviceCentreSearch"), ElementsName.Service_centre_Search);
+        clickOn(searchServiceCentre, ElementsName.Service_centre_Search);
+        sendKeys(searchServiceCentre, searchText, ElementsName.Service_centre_Search);
+        addLog(Status.INFO, "Entered Search Text");
+    }
+
 
     public void clickCollectDiagnosticsBtn() throws Exception {
         WebElement collectDiagnosticBtn = waitForElementWithXPATH(cust.getProperty("collectDiagnosticBtn"), ElementsName.Collect_Diagnostics_Btn);
@@ -49,5 +73,10 @@ public class HamburgerMenuScreen extends BaseScreen {
         } catch (NoSuchElementException e) {
             return "0";
         }
+    }
+
+    public void clickServiceCentreSearch(String serviceCentre) {
+        WebElement firstServiceCentre = waitForElementWithXPATH(cust.getProperty("firstserviceCentre"), ElementsName.Service_centre_Search);
+        clickOn(firstServiceCentre, ElementsName.Service_centre_Search);
     }
 }

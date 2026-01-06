@@ -69,7 +69,7 @@ public class BaseScreen {
                 customerName = System.getProperty("customer", prop.getProperty("customer"));
                 deviceName = System.getProperty("device", prop.getProperty("device"));
             } else {
-                customerName = "Proxima";
+                customerName = "Proxima_3.3.1";
                 deviceName = "TestAndroid";
             }
         } catch (FileNotFoundException e) {
@@ -77,10 +77,12 @@ public class BaseScreen {
         } catch (IOException e) {
             e.printStackTrace();
         }
+
     }
 
     @SneakyThrows
     public void initialization(Method testMethod) {
+
         customerConfiguration = new CustomerConfiguration();
         APP_URL = customerConfiguration.getAPPurl();
         System.out.println("App URL : " + APP_URL);
@@ -164,7 +166,7 @@ public class BaseScreen {
 //        }
 //    }
 
-    public void clickOn(WebElement element, String elementName) throws Exception {
+    public void clickOn(WebElement element, String elementName)  {
         try {
             element.click();
         } catch (Exception e) {
