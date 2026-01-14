@@ -257,4 +257,7 @@ public class ElementsName extends BaseScreen {
     public static String Service_centre="Service Centre tab on hamburger menu";
     public static String Service_centre_Search="Service Centre search on hamburger menu";
     public static String Company_And_Service_Element="Company And Service on hamburger menu";
+    public static String set_no="Set No field on Equipment Details screen";
+    public static String Position_no="Position No field on Equipment Details screen";
+
 }

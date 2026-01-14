@@ -1,6 +1,7 @@
 package com.eInspection.mobileAndroid.screens;
 
 import com.aventstack.extentreports.Status;
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
@@ -9,9 +10,23 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class SearchResultScreen extends BaseScreen {
     public SearchResultScreen() {
         PageFactory.initElements(new AppiumFieldDecorator(this.getDriver()), this);
+    }
+
+    public void enterSearchText() throws Exception {
+        WebElement search = waitForElementWithID(cust.getProperty("search"), ElementsName.Search);
+        clickOn(search, ElementsName.Search);
+        int num = 10000 + (int)(Math.random() * 90000000);
+        String searchText = String.valueOf(num);
+        sendKeys(search, searchText, ElementsName.Search);
+        addLog(Status.INFO, "Entered Search Text");
+        waitFor(4000);
+        getDriver().hideKeyboard();
     }
 
     public void enterSearchText(String searchText) throws Exception {
@@ -32,6 +47,64 @@ public class SearchResultScreen extends BaseScreen {
         clickOn(addNewEquipmentRadioButton, ElementsName.Add_New_Equipment_Radio_Button);
         addLog(Status.INFO, "Clicked add New Equipment Radio Button.");
     }
+
+
+    public List<String> getRecordsMatchesSimple(String prefix) throws Exception {
+
+        // 1. Search the prefix
+        WebElement unitSearch = waitForElementWithID(cust.getProperty("search"),ElementsName.Unit_Search_Text);
+        clickOn(unitSearch, ElementsName.Unit_Search_Text);
+
+        unitSearch.clear();
+        sendKeys(unitSearch, prefix, ElementsName.Unit_Search_Text);
+        addLog(Status.INFO, "Typed prefix: " + prefix);
+        getDriver().hideKeyboard();
+        Thread.sleep(1500);
+
+
+        List<WebElement> serialRows = getDriver().findElements(
+                AppiumBy.xpath("//*[contains(@text,'Serial # :')]")
+        );
+
+        addLog(Status.INFO, "Visible Serial Rows: " + serialRows.size());
+
+        List<String> matches = new ArrayList<>();
+
+        for (WebElement row : serialRows) {
+            String fullText = row.getText(); // e.g., "Serial # : CAT0012"
+            String serial = fullText.replace("Serial # :", "").trim();
+
+            if (serial.startsWith(prefix)) {
+                matches.add(serial);
+            }
+        }
+
+        addLog(Status.INFO, "Matching serials: " + matches);
+        return matches;
+    }
+
+    public void clickOnMatchedRecord(String value) throws Exception {
+
+        String targetTextSerial = "Serial # : " + value;
+        String targetTextUnit = "Unit # : " + value;
+
+        System.out.println(targetTextSerial);
+        addLog(Status.INFO, "Searching for record: " + value);
+
+        // XPath using text match for serial or unit
+        String xpath = "//*[contains(@text,'" + targetTextSerial + "') or contains(@text,'" + targetTextUnit + "')]";
+
+        System.out.println(xpath);
+        // Wait for matching element
+        WebElement match = waitForElementWithXPATH(xpath, ElementsName.Searched_Unit_Number);
+
+        // Click on the card parent so whole row is selected
+
+        clickOn(match, ElementsName.Searched_Unit_Number);
+
+        addLog(Status.PASS, "Clicked on matching record: " + value);
+    }
+
 
     public void enterUnitSearchText(String unitSearchText) throws Exception {
         WebElement unitSearch = waitForElementWithID(cust.getProperty("search"), ElementsName.Unit_Search_Text);

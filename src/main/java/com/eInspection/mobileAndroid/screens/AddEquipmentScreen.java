@@ -29,6 +29,28 @@ public class AddEquipmentScreen extends BaseScreen {
         addLog(Status.INFO, "Selected model option");
     }
 
+    public String getCustomerWarningMessage(){
+        WebElement customerWarningMessage=waitForElementWithID(cust.getProperty("alertMessage"),ElementsName.customerName);
+        return customerWarningMessage.getText();
+
+    }
+
+
+
+    public void clickOkButton() throws Exception {
+        waitFor(5000);
+        WebElement okButtonForSuccessDownload = waitForElementWithXPATH(cust.getProperty("okButtonForSuccessDownload"), ElementsName.Ok_Button_Download_Offline);
+        clickOn(okButtonForSuccessDownload, ElementsName.Ok_Button_Download_Offline);
+        addLog(Status.INFO, "Clicked on Ok button on Download offline popup");
+        waitFor(5000);
+    }
+
+    public String getModelWarningMessage(){
+        WebElement modelWarningMessage=waitForElementWithID(cust.getProperty("alertMessage"),ElementsName.Model_Name);
+        return modelWarningMessage.getText();
+
+    }
+
     public void enterSerial(String serial) throws Exception {
         WebElement serialNumber = waitForElementWithXPATH(cust.getProperty("serialNumber"), ElementsName.Serial_Number);
         scrollGesture("ADD EQUIPMENT");

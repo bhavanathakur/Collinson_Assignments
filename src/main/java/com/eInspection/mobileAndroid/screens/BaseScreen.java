@@ -70,7 +70,7 @@ public class BaseScreen {
                 deviceName = System.getProperty("device", prop.getProperty("device"));
             } else {
                 customerName = "Proxima_3.3.1";
-                deviceName = "TestAndroid";
+                deviceName = "Galaxy S23";
             }
         } catch (FileNotFoundException e) {
             e.printStackTrace();
@@ -355,6 +355,16 @@ public class BaseScreen {
         }
     }
 
+
+    public boolean isElementPresent(WebElement element, String elementName) {
+        try {
+            waitForElement(element, elementName);
+            return element.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     public void tapUsingCoordinates(int x, int y) {
         try {
             PointerInput pointerInput = new PointerInput(PointerInput.Kind.TOUCH, "finger");
@@ -450,18 +460,27 @@ public class BaseScreen {
     public boolean isEndOfPage(String pageSource) {
         return pageSource.equals(getDriver().getPageSource());
     }
-
     public void scrollTillEndOfScreen() {
-        String pageSource = "";
-        while (!isEndOfPage(pageSource)) {
-            pageSource = getDriver().getPageSource();
-            boolean canScrollMore = (Boolean) ((JavascriptExecutor) driver).executeScript("mobile: scrollGesture", ImmutableMap.of(
-                    "left", 390, "top", 600, "width", 200, "height", 200,
+        String previousPageSource = "";
+        String currentPageSource = getDriver().getPageSource();
+
+        while (!currentPageSource.equals(previousPageSource)) {
+
+            previousPageSource = currentPageSource;
+
+            ((JavascriptExecutor) getDriver()).executeScript("mobile: scrollGesture", ImmutableMap.of(
+                    "left", 100,
+                    "top", 400,
+                    "width", 300,
+                    "height", 600,
                     "direction", "down",
-                    "percent", 1.0
+                    "percent", 0.85
             ));
+
+            currentPageSource = getDriver().getPageSource();
         }
     }
+
 
     public boolean isStartOfPage(String pageSource) {
         return pageSource.equals(getDriver().getPageSource());
@@ -471,7 +490,7 @@ public class BaseScreen {
         String pageSource = "";
         while (!isStartOfPage(pageSource)) {
             pageSource = getDriver().getPageSource();
-            boolean canScrollMore = (Boolean) ((JavascriptExecutor) driver).executeScript("mobile: scrollGesture", ImmutableMap.of(
+            boolean canScrollMore = (Boolean) ((JavascriptExecutor) getDriver()).executeScript("mobile: scrollGesture", ImmutableMap.of(
                     "left", 390, "top", 600, "width", 200, "height", 1500,
                     "direction", "up",
                     "percent", 1.0

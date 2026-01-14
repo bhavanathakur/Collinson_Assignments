@@ -133,6 +133,19 @@ public class EquipmentDetailScreen extends BaseScreen {
         return successString;
     }
 
+    public boolean isSetNumberPresent() {
+        WebElement setNoElement = waitForElementWithXPATH(cust.getProperty("setNo"), ElementsName.set_no);
+        return  isElementPresent(setNoElement,ElementsName.set_no);
+
+    }
+
+    public boolean isPositionNumberPresent() {
+        WebElement setNoElement = waitForElementWithXPATH(cust.getProperty("positionNo"), ElementsName.Position_no);
+        return  isElementPresent(setNoElement,ElementsName.Position_no);
+
+    }
+
+
     public void clickOkButton() throws Exception {
         waitFor(5000);
         WebElement okButtonForSuccessDownload = waitForElementWithXPATH(cust.getProperty("okButtonForSuccessDownload"), ElementsName.Ok_Button_Download_Offline);

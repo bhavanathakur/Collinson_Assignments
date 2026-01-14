@@ -5,6 +5,10 @@ import java.io.File;
 public class Constants extends BaseScreen {
     public static final long EXPLICIT_WAIT = 60;
     public static final long IMPLICIT_WAIT = 5;
+    public static String ById = "id";
+    public static String ByXpath = "xpath";
+    public static String ByAccessibilityID = "accessibilityId";
+    public static String ByUiAutomator = "uiAutomator";
 
     public static final String OUTPUT_FOLDER = "./Reports/";
     public static final String ConfigFile_Path = System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "java" + File.separator + "com" + File.separator + "eInspection" + File.separator + "mobileAndroid" + File.separator + "config" + File.separator + "config.properties";
