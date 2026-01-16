@@ -30,6 +30,12 @@ public class LoginScreen extends BaseScreen {
         addLog(Status.INFO, "Clicked SignIn button");
     }
 
+    public void clickADSignInBtn() throws Exception {
+        WebElement signInBtn = waitForElementWithID(cust.getProperty("signInBtn"), ElementsName.SignIn_Btn);
+        clickOn(signInBtn, ElementsName.SignIn_Btn);
+        addLog(Status.INFO, "Clicked SignIn button");
+    }
+
     public String getVersionPart(String fullText, int index) {
         if (fullText == null || fullText.isEmpty()) {
             return "";
@@ -45,6 +51,21 @@ public class LoginScreen extends BaseScreen {
         }
         return "";
     }
+
+
+
+    public void clickNextBtn() throws Exception {
+        WebElement nextBtn = waitForElementWithXPATH(cust.getProperty("nextButton"), ElementsName.Next_Button);
+        clickOn(nextBtn, ElementsName.Next_Button);
+        addLog(Status.INFO, "Clicked Next button");
+    }
+
+    public void clickAzureSignInBtn() throws Exception {
+        WebElement signInBtn = waitForElementWithXPATH(cust.getProperty("nextButton"), ElementsName.Next_Button);
+        clickOn(signInBtn, ElementsName.SignIn_Btn);
+        addLog(Status.INFO, "Clicked SignIn button");
+    }
+
 
     public void clickTroubleSignInBtn() throws Exception {
         WebElement troubleSignInBtn = waitForElementWithID("com.eemphasys.einspectionplus:id/troubleSign", ElementsName.Trouble_SignInBtn);
@@ -75,6 +96,29 @@ public class LoginScreen extends BaseScreen {
         WebElement appVersion = getDriver().findElement(By.xpath("//android.widget.TextView[contains(@text,'VERSION:')]"));
         System.out.println("app version" + appVersion);
         return appVersion.getText();
+    }
+    public void enterAzureUsername(String username) throws Exception {
+        WebElement enterAzureUsernameTextBox = waitForElementWithXPATH(cust.getProperty("enterUsernameTextBox"), ElementsName.Enter_Username_TextBox);
+        sendKeys(enterAzureUsernameTextBox, username, ElementsName.Enter_Username_TextBox);
+        addLog(Status.INFO, "Entered Enter Username");
+    }
+    public void enterAzurePassword(String password) throws Exception {
+        WebElement enterAzurePasswordTextBox = waitForElementWithXPATH(cust.getProperty("enterPasswordTextBox"), ElementsName.Enter_Password_TextBox);
+        sendKeys(enterAzurePasswordTextBox, password, ElementsName.Enter_Password_TextBox);
+        addLog(Status.INFO, "Entered Password");
+
+    }
+
+    public void enterADUsername(String username) throws Exception {
+        WebElement enterAzureUsernameTextBox = waitForElementWithID(cust.getProperty("aDUsername"), ElementsName.Enter_Username_TextBox);
+        sendKeys(enterAzureUsernameTextBox, username, ElementsName.Enter_Username_TextBox);
+        addLog(Status.INFO, "Entered Enter Username");
+    }
+    public void enterADPassword(String password) throws Exception {
+        WebElement enterAzurePasswordTextBox = waitForElementWithID(cust.getProperty("aDPassword"), ElementsName.Enter_Password_TextBox);
+        sendKeys(enterAzurePasswordTextBox, password, ElementsName.Enter_Password_TextBox);
+        addLog(Status.INFO, "Entered Password");
+
     }
 
     public void performLogin(String username, String password) throws Exception {

@@ -48,6 +48,10 @@ public class CustomerConfiguration extends BaseScreen {
     static String driverName;
     static String login_username;
     static String login_password;
+    static String auth_type;
+    static String azure_username;
+    static String azure_password;
+
 
 
     public CustomerConfiguration() {
@@ -84,6 +88,22 @@ public class CustomerConfiguration extends BaseScreen {
     public String getADLoginPassword() {
         this.ad_login_password = reader.getCellData(customerName, "ad_login_password*", 2);
         return ad_login_password;
+    }
+
+    public String getAzureUsername() {
+        this.azure_username = reader.getCellData(customerName, "azure_username*", 2);
+        return azure_username;
+    }
+
+
+    public String getAzurePassword() {
+        this.azure_password = reader.getCellData(customerName, "azure_password*", 2);
+        return azure_password;
+    }
+
+    public String getAuth_type() {
+        this.auth_type = reader.getCellData(customerName, "auth_type*", 2);
+        return auth_type;
     }
 
     public String getSerialNumber() {

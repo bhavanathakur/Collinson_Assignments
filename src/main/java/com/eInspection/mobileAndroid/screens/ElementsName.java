@@ -260,4 +260,5 @@ public class ElementsName extends BaseScreen {
     public static String set_no="Set No field on Equipment Details screen";
     public static String Position_no="Position No field on Equipment Details screen";
 
+    public static String Next_Button = "Next Button on Azure Login page";
 }
