@@ -155,7 +155,7 @@ public class BaseScreen {
     }
 
     public void longPressAction(WebElement element) {
-        ((JavascriptExecutor) driver).executeScript("mobile: longClickGesture", ImmutableMap.of("elementId", ((RemoteWebElement) element).getId(), "duration", 5000));
+        ((JavascriptExecutor) getDriver()).executeScript("mobile: longClickGesture", ImmutableMap.of("elementId", ((RemoteWebElement) element).getId(), "duration", 5000));
     }
 //    public void clickOn(WebElement element) {
 //        try {

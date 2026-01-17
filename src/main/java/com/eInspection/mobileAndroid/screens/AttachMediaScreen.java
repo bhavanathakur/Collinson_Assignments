@@ -59,6 +59,29 @@ public class AttachMediaScreen extends BaseScreen {
         addLog(Status.INFO, "Selected file from gallery");
     }
 
+
+    public void syncButton() throws Exception {
+        WebElement syncButton = waitForElementWithID(cust.getProperty("syncButton"), ElementsName.Selected_File);
+        waitForElement(syncButton, ElementsName.Selected_File);
+        clickOn(syncButton, ElementsName.Selected_File);
+        addLog(Status.INFO, "Selected file from gallery");
+    }
+
+    public boolean verifySyncedIcon() throws Exception {
+        WebElement syncedIcon = waitForElementWithXPATH(cust.getProperty("syncedIcon"), ElementsName.Selected_File);
+        waitForElement(syncedIcon, ElementsName.Selected_File);
+        return syncedIcon.isDisplayed();
+    }
+
+
+
+    public void longPressSelectedFile(){
+        WebElement videoFile = waitForElementWithXPATH(cust.getProperty("firstImage"), ElementsName.Selected_File);
+
+        longPressAction(videoFile);
+
+    }
+
     public void clickDoneButton() throws Exception {
         WebElement doneButton = waitForElementWithID(cust.getProperty("doneButton"), ElementsName.Done_Button);
         clickOn(doneButton, ElementsName.Done_Button);

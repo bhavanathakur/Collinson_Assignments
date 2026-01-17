@@ -4,6 +4,7 @@ import com.eInspection.mobileAndroid.screens.*;
 
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
+import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -87,6 +88,12 @@ public void setUp(Method method) throws MalformedURLException {
         attachMediaScreen.clickGalleryIcon();
         waitFor(6000);
         attachMediaScreen.selectFile();
+        attachMediaScreen.clickAddButton();
+        waitFor(2000);
+        attachMediaScreen.longPressSelectedFile();
+        attachMediaScreen.syncButton();
+        waitFor(6000);
+        Assert.assertTrue(attachMediaScreen.verifySyncedIcon());
 //            attachMediaScreen.clickAllowFullAccess();
 //            attachMediaScreen.selectFirstImage();
 //            attachMediaScreen.clickDoneButton();

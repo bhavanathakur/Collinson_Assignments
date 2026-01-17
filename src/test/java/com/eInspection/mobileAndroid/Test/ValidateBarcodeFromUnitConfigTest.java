@@ -59,7 +59,7 @@ public class ValidateBarcodeFromUnitConfigTest extends BaseScreen {
             searchResultScreen.clickSearchedUnitNumber("EQ0000065");
             scrollToLastElement();
             equipmentDetailScreen.clickBarcodeScanButton();
-            scanBarcodeScreen.enterBarcodeScanNumber(customerConfiguration.getEditedBarcode());
+            scanBarcodeScreen.enterBarcodeScanNumber("BAR-05");
             scanBarcodeScreen.clickGoBtnScanBarcode();
             scanBarcodeScreen.clickConfirmationPopupYesBtn();
             assertion(equipmentDetailScreen.getBarcodeNumberUpdateMsg(), "The Barcode # " + customerConfiguration.getEditedBarcode() + " of the Unit # " + customerConfiguration.getUnitNumber() + " has been updated successfully.", validateBarcodeFromUnitConfigTest.BARCODE_UPDATE_FAIL_MSG, validateBarcodeFromUnitConfigTest.BARCODE_UPDATE_SUCCESS_MSG);
