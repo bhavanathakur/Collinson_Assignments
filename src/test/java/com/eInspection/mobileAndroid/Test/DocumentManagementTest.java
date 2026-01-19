@@ -94,6 +94,7 @@ public void setUp(Method method) throws MalformedURLException {
         attachMediaScreen.syncButton();
         waitFor(6000);
         Assert.assertTrue(attachMediaScreen.verifySyncedIcon());
+        waitFor(3000);
 //            attachMediaScreen.clickAllowFullAccess();
 //            attachMediaScreen.selectFirstImage();
 //            attachMediaScreen.clickDoneButton();

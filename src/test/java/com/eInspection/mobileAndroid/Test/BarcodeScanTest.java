@@ -47,8 +47,6 @@ public class BarcodeScanTest extends BaseScreen {
         loginTestLogs = new LogDescription().new LoginTestLogs();
         barcodeScanLogs = new LogDescription().new BarcodeScanLogs();
         equipmentDetailScreen=new EquipmentDetailScreen();
-
-
     }
 
     //    retryAnalyzer = RetryAnalyzer.class,
