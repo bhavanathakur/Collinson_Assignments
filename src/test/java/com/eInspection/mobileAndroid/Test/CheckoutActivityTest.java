@@ -109,7 +109,7 @@ public class CheckoutActivityTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
        quitDriver();
-        appiumService.stop();
+
     }
 }
 

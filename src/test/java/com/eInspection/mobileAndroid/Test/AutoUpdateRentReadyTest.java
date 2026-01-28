@@ -45,7 +45,7 @@ public class AutoUpdateRentReadyTest extends BaseScreen {
         if ((customerConfiguration.autoRentReadyToggle()).equals("OFF")) {
             //Login
             settingsStartScreen.appSetting();
-            loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+            loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
 //            waitFor(8000);
             homeScreen.clickUnitSearch();
             searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumber());
@@ -62,6 +62,5 @@ public class AutoUpdateRentReadyTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         quitDriver();
-        appiumService.stop();
     }
 }

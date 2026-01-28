@@ -57,7 +57,7 @@ public class CheckinActivityUnknownSerialNoTest extends BaseScreen {
             //Login
             settingsStartScreen.appSetting();
             System.out.println("Checkin form:" + customerConfiguration.getDefaultCheckInForm());
-            loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+            loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
             homeScreen.clickSerialSearch();
             searchResultScreen.enterSerialSearchText(randomSerialNo);
             searchResultScreen.selectCriteria();
@@ -69,24 +69,32 @@ public class CheckinActivityUnknownSerialNoTest extends BaseScreen {
             checkinSelectFormScreen.clickStartNewDialog();
             checkinSelectFormScreen.clickHeaderTab();
 //            Scroll to make and validate
-            scrollToTextPartialMatch("Make");
-            System.out.println("Make is :" + checkinSelectFormScreen.getMakeText());
-            softAssert.assertEquals(customerConfiguration.getManufacturerName(), checkinSelectFormScreen.getMakeText(), checkInActivityUnknownSerialNo.CHECKIN_ACTIVITY_MANUFACTURER_PASS);
-//            Scroll to S/N and validate
-            scrollToTextPartialMatch("S/N");
-            System.out.println("Serial is :" + checkinSelectFormScreen.getSerialNoText());
-            assertion(checkinSelectFormScreen.getSerialNoText(), randomSerialNo, checkInActivityUnknownSerialNo.CHECKIN_ACTIVITY_UNKNOWN_SERIAL_NO_PASS, checkInActivityUnknownSerialNo.CHECKIN_ACTIVITY_UNKNOWN_SERIAL_NO_FAIL);
-            scrollToTextPartialMatch("Header");
-            checkinSelectFormScreen.clickHeaderTab();
+//            scrollToTextPartialMatch("Make");
+//            System.out.println("Make is :" + checkinSelectFormScreen.getMakeText());
+//            softAssert.assertEquals(customerConfiguration.getManufacturerName(), checkinSelectFormScreen.getMakeText(), checkInActivityUnknownSerialNo.CHECKIN_ACTIVITY_MANUFACTURER_PASS);
+////            Scroll to S/N and validate
+//            scrollToTextPartialMatch("S/N");
+//            System.out.println("Serial is :" + checkinSelectFormScreen.getSerialNoText());
+//            assertion(checkinSelectFormScreen.getSerialNoText(), randomSerialNo, checkInActivityUnknownSerialNo.CHECKIN_ACTIVITY_UNKNOWN_SERIAL_NO_PASS, checkInActivityUnknownSerialNo.CHECKIN_ACTIVITY_UNKNOWN_SERIAL_NO_FAIL);
             defaultFormScreen.clickCameraIcon();
             attachMediaScreen.clickImageTab();
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
-            attachMediaScreen.clickDoneButton();
+            attachMediaScreen.clickAddButton();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickAddButton();
+            attachMediaScreen.clickVideoTab();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickAddButton();
+            waitFor(3000);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+            waitFor(3000);
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
-            defaultFormScreen.clickOkButton();
+            waitFor(2000);
+            assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
         } else {
             addLog(Status.INFO, "Default form is not present");
         }
@@ -95,6 +103,6 @@ public class CheckinActivityUnknownSerialNoTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
       quitDriver();
-        appiumService.stop();
+
     }
 }

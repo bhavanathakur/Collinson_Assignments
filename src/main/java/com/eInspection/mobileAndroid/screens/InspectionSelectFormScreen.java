@@ -27,6 +27,14 @@ public class InspectionSelectFormScreen extends BaseScreen {
         addLog(Status.INFO, "Entered search text for inspection form");
     }
 
+
+    public void clickInspectionDefaultForm(String defaultForm) throws Exception {
+        WebElement serviceOrderForm = waitForElementWithXPATH("//android.widget.TextView[@resource-id=\"com.eemphasys.einspectionplus:id/templateListName\" and @text=\""+defaultForm+"\"]",ElementsName.Inspection_Default_Form);
+        waitFor(1000);
+        clickOn(serviceOrderForm, ElementsName.Inspection_Default_Form);
+        addLog(Status.INFO, "Clicked on Inspection default form");
+    }
+
     public void clickInspectionDefaultForm() throws Exception {
         WebElement inspectionDefaultForm = waitForElementWithXPATH(cust.getProperty("inspectionForm"), ElementsName.Inspection_Default_Form);
         clickOn(inspectionDefaultForm, ElementsName.Inspection_Default_Form);

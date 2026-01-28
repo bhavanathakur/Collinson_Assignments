@@ -27,7 +27,7 @@ public class DefaultFormScreen extends BaseScreen {
 
     public void clickSignatureTab() throws Exception {
         waitFor(10000);
-        scrollToText("Signature *");
+        scrollToText("Signatures");
         waitFor(5000);
         WebElement signatureTab = waitForElementWithXPATH(cust.getProperty("signatureTab"), ElementsName.Signature_Tab);
         clickOn(signatureTab, ElementsName.Signature_Tab);
@@ -98,9 +98,9 @@ public class DefaultFormScreen extends BaseScreen {
         performSign();
         enterCustomerName("CustomerName");
         performSign();
-        clickYardName();
+        clickCustomerTab();
         performSign();
-        enterYardName("YardName");
+        enterCustomerName("CustomerName");
         performSign();
         clickSubmitSignatureButton();
     }

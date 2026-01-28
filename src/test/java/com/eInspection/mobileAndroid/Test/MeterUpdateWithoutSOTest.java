@@ -57,7 +57,7 @@ public class MeterUpdateWithoutSOTest extends BaseScreen {
         addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_WO_SO_TEST_START);
         //Login
         settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());

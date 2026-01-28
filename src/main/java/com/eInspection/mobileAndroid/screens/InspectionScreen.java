@@ -40,6 +40,15 @@ public class InspectionScreen extends BaseScreen {
         addLog(Status.INFO, "Clicked on Cooling System form option");
     }
 
+
+    public void clickHeaderTab() throws Exception {
+        WebElement headerTab = waitForElementWithXPATH(cust.getProperty("headerOption"), ElementsName.Click_Header_Tab);
+        clickOn(headerTab, ElementsName.Click_Header_Tab);
+        addLog(Status.INFO, "Clicked on header tab form");
+    }
+
+
+
     public void clickServiceableRadioButtonOption() throws Exception {
         WebElement serviceableRadioButton = waitForElementWithXPATH(cust.getProperty("serviceableRadioButton"), ElementsName.ServiceableRadioButton);
         clickOn(serviceableRadioButton, ElementsName.ServiceableRadioButton);

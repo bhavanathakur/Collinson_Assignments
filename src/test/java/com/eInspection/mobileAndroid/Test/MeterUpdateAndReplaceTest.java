@@ -60,7 +60,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
         //Login
         settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
@@ -141,6 +141,6 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
        quitDriver();
-        appiumService.stop();
+
     }
 }

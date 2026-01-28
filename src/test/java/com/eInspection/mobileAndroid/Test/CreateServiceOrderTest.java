@@ -55,21 +55,20 @@ public class CreateServiceOrderTest extends BaseScreen {
         addLog(Status.INFO, createServiceOrderTestLogs.VERIFY_SERVICE_ORDER_TEST_START);
         //Login
         settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
-        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+        searchResultScreen.enterUnitSearchText("EQ0000065");
+        searchResultScreen.clickSearchedUnitNumber("EQ0000065");
         equipmentDetailScreen.clickActionButton();
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             actionScreen.clickInspectionTab();
-            inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
-            inspectionSelectFormScreen.clickInspectionDefaultForm();
+            inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getServiceOrderForm());
+            inspectionSelectFormScreen.clickInspectionDefaultForm(customerConfiguration.getServiceOrderForm());
             inspectionScreen.clickStartNewOption();
-            inspectionScreen.clickCoolingSystemOption();
+          //  inspectionScreen.clickCoolingSystemOption();
+            inspectionScreen.clickHeaderTab();
             inspectionScreen.clickServiceableRadioButtonOption();
             inspectionScreen.clickSubmitButton();
-            inspectionScreen.clickOkButton();
-            defaultFormScreen.performActivitySignature();
             inspectionScreen.clickYesButtonForServiceOrder();
 //            Assert.assertTrue(inspectionScreen.isServiceOrderSuccessMessageDisplayed(), "Success service order message is displayed");
             assertTrue(inspectionScreen.isServiceOrderSuccessMessageDisplayed(), "Success service order message is displayed", "Success service order message is not displayed");

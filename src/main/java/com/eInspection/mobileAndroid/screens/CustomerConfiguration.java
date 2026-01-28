@@ -51,6 +51,7 @@ public class CustomerConfiguration extends BaseScreen {
     static String auth_type;
     static String azure_username;
     static String azure_password;
+    static String serviceOrderForm;
 
 
 
@@ -154,7 +155,7 @@ public class CustomerConfiguration extends BaseScreen {
     }
 
     public String getUnitNumber() {
-        this.unitNumber = reader.getCellData(customerName, "unit_number", 2);
+        this.unitNumber = reader.getCellData(customerName, "unit_number*", 2);
         return unitNumber;
     }
 
@@ -317,5 +318,10 @@ public class CustomerConfiguration extends BaseScreen {
     public String getExpiredUnitStatus() {
         this.showExpiredUnitStatus = reader.getCellData(customerName, "show_expired_unit_status*", 2);
         return showExpiredUnitStatus;
+    }
+
+    public String getServiceOrderForm() {
+        this.serviceOrderForm = reader.getCellData(customerName, "service_order_form_name*", 2);
+        return serviceOrderForm;
     }
 }

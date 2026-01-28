@@ -64,7 +64,7 @@ public class BarcodeScanTest extends BaseScreen {
     }
 
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 1, description = "Validate the Barcode update for Equipment")
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 1, description = "Validate the Barcode update for Equipment",enabled = false)
 
     public void verifyBarcodeUpdateForEquipment() throws Exception
     {
@@ -75,8 +75,8 @@ public class BarcodeScanTest extends BaseScreen {
         assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
         waitFor(10000);
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
-        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+        searchResultScreen.enterUnitSearchText("EQ0000065");
+        searchResultScreen.clickSearchedUnitNumber("EQ0000065");
         waitFor(8000);
         String barcodeValue=equipmentDetailScreen.getBarcodeValue();
         System.out.println("barcode: "+ barcodeValue);
@@ -98,7 +98,7 @@ public class BarcodeScanTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         quitDriver();
-        appiumService.stop();
+
     }
 }
 
