@@ -41,7 +41,7 @@ public class SendingCollectDiagnosticsTest extends BaseScreen {
     public void verifySendingCollectDiagnosticsTest() throws Exception {
         //Login
         settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickHamburgerMenu();
         hamburgerMenuScreen.clickCollectDiagnosticsBtn();
         System.out.println(testNetworkSpeedScreen.getTestCompletedText());
@@ -52,6 +52,6 @@ public class SendingCollectDiagnosticsTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         quitDriver();
-        appiumService.stop();
+
     }
 }

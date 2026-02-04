@@ -65,7 +65,7 @@ public class ValidateShowExpiredUnitTest extends BaseScreen {
             //Login
             settingsStartScreen.appSetting();
             System.out.println("Checkin form:" + customerConfiguration.getDefaultCheckInForm());
-            loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+            loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
             homeScreen.clickUnitSearch();
             if (customerConfiguration.getExpiredUnitStatus().equals("ON")) {
                 searchResultScreen.enterUnitSearchText(customerConfiguration.getExpiredUnitNumber());
@@ -85,6 +85,6 @@ public class ValidateShowExpiredUnitTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
        quitDriver();
-        appiumService.stop();
+
     }
 }

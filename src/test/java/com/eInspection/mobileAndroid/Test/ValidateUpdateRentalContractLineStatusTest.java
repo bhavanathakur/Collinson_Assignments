@@ -67,7 +67,7 @@ public class ValidateUpdateRentalContractLineStatusTest extends BaseScreen {
     @Test(description = "TC31:-Verify Update Rental Line Status Test")
     public void verifyUpdateRentalUnitTest() throws Exception {
         settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalContractLineUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalContractLineUnitNumber());
@@ -121,7 +121,7 @@ public class ValidateUpdateRentalContractLineStatusTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         quitDriver();
-        appiumService.stop();
+
     }
 }
 

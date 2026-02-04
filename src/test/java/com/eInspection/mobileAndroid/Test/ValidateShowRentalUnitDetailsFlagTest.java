@@ -49,7 +49,7 @@ public class ValidateShowRentalUnitDetailsFlagTest extends BaseScreen {
     @Test(description = "TC20:-Verify Show Rental Unit Details Test")
     public void verifyShowRentalUnitDetailsTest() throws Exception {
         settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumberShowRentalUnit());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumberShowRentalUnit());
@@ -68,6 +68,6 @@ public class ValidateShowRentalUnitDetailsFlagTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
       quitDriver();
-        appiumService.stop();
+
     }
 }

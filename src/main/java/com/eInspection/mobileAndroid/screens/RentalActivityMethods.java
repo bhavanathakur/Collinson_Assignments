@@ -15,6 +15,7 @@ public class RentalActivityMethods extends BaseScreen {
     SearchResultScreen searchResultScreen;
     CheckoutSelectFormScreen checkoutSelectFormScreen;
     CustomerConfiguration customerConfiguration;
+    LogDescription.CheckinActivityTestLogs checkinActivityTestLogs;
 
     public RentalActivityMethods() {
         super();
@@ -27,7 +28,7 @@ public class RentalActivityMethods extends BaseScreen {
         attachMediaScreen = new AttachMediaScreen();
         customerConfiguration = new CustomerConfiguration();
         equipmentHistoryScreen = new EquipmentHistoryScreen();
-    }
+        checkinActivityTestLogs = new LogDescription().new CheckinActivityTestLogs();    }
 
     public void rentalCheckoutActivity() throws Exception {
         addLog(Status.INFO, "Starting Check-out activity");
@@ -42,15 +43,21 @@ public class RentalActivityMethods extends BaseScreen {
         attachMediaScreen.clickImageTab();
         attachMediaScreen.clickGalleryIcon();
         attachMediaScreen.selectFile();
-        attachMediaScreen.clickDoneButton();
-        waitFor(2000);
+        attachMediaScreen.clickAddButton();
+        attachMediaScreen.clickGalleryIcon();
+        attachMediaScreen.selectFile();
+        attachMediaScreen.clickAddButton();
+        attachMediaScreen.clickVideoTab();
+        attachMediaScreen.clickGalleryIcon();
+        attachMediaScreen.selectFile();
+        attachMediaScreen.clickAddButton();
+        waitFor(3000);
         getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
-        waitFor(2000);
+        waitFor(3000);
         defaultFormScreen.clickSignatureTab();
         defaultFormScreen.performActivitySignature();
-        defaultFormScreen.clickYesOnSOAlreadyGenerated();
-        defaultFormScreen.clickOkButton();
-        equipmentHistoryScreen.clickBackBtn();
+        waitFor(2000);
+        assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
     }
 
     public void rentalCheckinActivity() throws Exception {

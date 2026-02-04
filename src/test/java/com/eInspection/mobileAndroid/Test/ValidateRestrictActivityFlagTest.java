@@ -50,7 +50,7 @@ public class ValidateRestrictActivityFlagTest extends BaseScreen {
     public void verifyRestrictActivityTest() throws Exception {
         //Login
         settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getLinkedIdUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getLinkedIdUnitNumber());
@@ -113,6 +113,6 @@ public class ValidateRestrictActivityFlagTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
        quitDriver();
-        appiumService.stop();
+
     }
 }

@@ -111,7 +111,7 @@ public class SettingsStartScreen extends BaseScreen {
     }
 
     public String getOfflineSuccessMessage() throws Exception {
-        WebElement offlineModeSuccessMessage = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(cust.getProperty("offlineModeSuccessMessage"))));
+        WebElement offlineModeSuccessMessage = waitForElementWithXPATH(cust.getProperty("offlineModeSuccessMessage"), ElementsName.SuccessMessage_Download_Offline);
         return offlineModeSuccessMessage.getText();
     }
 

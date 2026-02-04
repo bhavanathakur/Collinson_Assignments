@@ -197,7 +197,7 @@ public class InspectionScreen extends BaseScreen {
 
     public String getLastMeterReadingValue() throws Exception {
         scrollGesture("Last Meter Reading");
-        WebElement currentMeterReadingOption = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(cust.getProperty("currentMeterReadingOption"))));
+        WebElement currentMeterReadingOption =waitForElementWithXPATH(cust.getProperty("currentMeterReadingOption"), ElementsName.currentMeterReadingOption);
         String meterLastMeterReading = currentMeterReadingOption.getText();
         return meterLastMeterReading;
     }

@@ -69,7 +69,7 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
     public void verifyPurposeDropdownAndManualRentReadyForRandomUnitTest() throws Exception {
         //Login
         settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
@@ -150,7 +150,7 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
     public void verifyPurposeDropdownRentalUnitTest() throws Exception {
         //Login
         settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumberPurposeValue());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumberPurposeValue());

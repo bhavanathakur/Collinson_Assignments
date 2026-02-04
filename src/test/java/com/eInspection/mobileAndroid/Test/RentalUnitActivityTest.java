@@ -34,6 +34,7 @@ public class RentalUnitActivityTest extends BaseScreen {
     RentalActivityMethods rentalActivityMethods;
     SoftAssert softAssert;
 
+
     public RentalUnitActivityTest() {
         super();
     }
@@ -62,6 +63,7 @@ public class RentalUnitActivityTest extends BaseScreen {
         checkoutSelectFormScreen = new CheckoutSelectFormScreen();
         rentalActivityMethods = new RentalActivityMethods();
         softAssert = new SoftAssert();
+        checkinActivityTestLogs = new LogDescription().new CheckinActivityTestLogs();
     }
 
     //    retryAnalyzer = RetryAnalyzer.class
@@ -69,7 +71,7 @@ public class RentalUnitActivityTest extends BaseScreen {
     public void verifyRentalUnitActivityTest() throws Exception {
         //Login
         settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumber());

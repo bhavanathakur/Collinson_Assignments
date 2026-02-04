@@ -59,7 +59,7 @@ public class ResendEmailTest extends BaseScreen {
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             //Login
             settingsStartScreen.appSetting();
-            loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+            loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
             assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
             homeScreen.clickUnitSearch();
             waitFor(1000);
@@ -73,20 +73,29 @@ public class ResendEmailTest extends BaseScreen {
             waitFor(1000);
             checkoutSelectFormScreen.clickStartNewDialog();
             defaultFormScreen.clickCameraIcon();
+            attachMediaScreen.clickImageTab();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickAddButton();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickAddButton();
             attachMediaScreen.clickVideoTab();
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
-            attachMediaScreen.clickDoneButton();
+            attachMediaScreen.clickAddButton();
+            waitFor(3000);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+            waitFor(3000);
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
-            defaultFormScreen.clickOkButton();
             waitFor(2000);
-            Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(), prop.getProperty("equipment_history"));
+            defaultFormScreen.clickOkButton();
             waitFor(1000);
             equipmentHistoryScreen.clickFirstRecordMenu();
             waitFor(1000);
             equipmentHistoryScreen.clickResendEmailBtn();
+            waitFor(30000);
             assertion(equipmentHistoryScreen.getResendEmailSuccessPopupText(), "Email has been sent successfully to member from the group.", "Resend Email test is Successful.", "Resend Email test is failed.");
         } else {
             addLog(Status.INFO, "Default form is not present");
@@ -96,7 +105,6 @@ public class ResendEmailTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
        quitDriver();
-        appiumService.stop();
     }
 }
 

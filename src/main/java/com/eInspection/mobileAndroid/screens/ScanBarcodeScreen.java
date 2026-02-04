@@ -35,7 +35,6 @@ public class ScanBarcodeScreen extends BaseScreen {
     }
 
     public String getNextBarcode(String barcode) throws Exception {
-        clickCloseBtn();
         try {
             if (barcode == null || barcode.trim().isEmpty() ||
                     barcode.equalsIgnoreCase("NA") || barcode.equalsIgnoreCase("N/A")) {

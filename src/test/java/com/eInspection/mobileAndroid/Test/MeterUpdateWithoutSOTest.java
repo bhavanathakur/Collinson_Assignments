@@ -4,6 +4,8 @@ import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
+import io.appium.java_client.android.nativekey.AndroidKey;
+import io.appium.java_client.android.nativekey.KeyEvent;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -28,6 +30,7 @@ public class MeterUpdateWithoutSOTest extends BaseScreen {
     DefaultFormScreen defaultFormScreen;
     SearchResultScreen searchResultScreen;
     InspectionSelectFormScreen inspectionSelectFormScreen;
+    AttachMediaScreen attachMediaScreen;
 
     public MeterUpdateWithoutSOTest() {
         super();
@@ -50,6 +53,7 @@ public class MeterUpdateWithoutSOTest extends BaseScreen {
         searchResultScreen = new SearchResultScreen();
         defaultFormScreen = new DefaultFormScreen();
         inspectionSelectFormScreen = new InspectionSelectFormScreen();
+        attachMediaScreen=new AttachMediaScreen();
     }
 
     @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC18 :Validate Meter update without service order test(enabling/disabling).")
@@ -60,8 +64,8 @@ public class MeterUpdateWithoutSOTest extends BaseScreen {
         loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
-        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+        searchResultScreen.enterUnitSearchText("EQ0016322");
+        searchResultScreen.clickSearchedUnitNumber("EQ0016322");
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             equipmentDetailScreen.clickActionButton();
             actionScreen.clickInspectionTab();
@@ -73,13 +77,30 @@ public class MeterUpdateWithoutSOTest extends BaseScreen {
                 inspectionScreen.clickMeterReadingOption();
                 String meterReading = inspectionScreen.getCurrentMeterReading();
                 inspectionScreen.enterCurrentMeterReading(meterReading);
-                inspectionScreen.clickSubmitButton();
-                defaultFormScreen.clickSignatureOkButton();
+                defaultFormScreen.clickCameraIcon();
+                attachMediaScreen.clickImageTab();
+                attachMediaScreen.clickGalleryIcon();
+                attachMediaScreen.selectFile();
+                attachMediaScreen.clickAddButton();
+                attachMediaScreen.clickGalleryIcon();
+                attachMediaScreen.selectFile();
+                attachMediaScreen.clickAddButton();
+                attachMediaScreen.clickVideoTab();
+                attachMediaScreen.clickGalleryIcon();
+                attachMediaScreen.selectFile();
+                attachMediaScreen.clickAddButton();
+                waitFor(7000);
+                getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+                waitFor(3000);
+                defaultFormScreen.clickSignatureTab();
                 defaultFormScreen.performActivitySignature();
+                waitFor(2000);
                 waitFor(20000);
+                scrollBySmallAmount();
                 if (customerConfiguration.meterUpdateWithoutSOToggle().equals("ON")) {
                     System.out.println("Boolean value" + inspectionScreen.checkMeterReadingUpdateSuccessMsgDisplayed());
 //                    assertion(inspectionScreen.getMeterReadingUpdatedSuccessMessage(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update");
+                    scrollBySmallAmount();
                     Assert.assertEquals(inspectionScreen.getMeterReadingUpdatedSuccessMessage(), "Meter reading updated successfully");
                 } else if (customerConfiguration.meterUpdateWithoutSOToggle().equals("OFF")) {
                     System.out.println("Boolean value" + inspectionScreen.checkMeterReadingUpdateSuccessMsgDisplayed());

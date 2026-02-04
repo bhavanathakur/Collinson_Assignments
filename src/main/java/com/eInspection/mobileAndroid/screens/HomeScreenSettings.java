@@ -22,6 +22,7 @@ public class HomeScreenSettings extends BaseScreen {
 
     public void clickOnOfflineModeToggle() throws Exception {
         WebElement offlineModeToggle = waitForElementWithXPATH(cust.getProperty("offlineModeToggle"), ElementsName.Offline_Toggle);
+        clickOn(offlineModeToggle, ElementsName.Offline_Toggle);
         addLog(Status.INFO, "Clicked on Offline Mode button");
     }
 

@@ -1,6 +1,7 @@
 package com.eInspection.mobileAndroid.screens;
 
 import com.aventstack.extentreports.Status;
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
@@ -251,8 +252,22 @@ public class CheckinScreen extends BaseScreen {
         addLog(Status.INFO, "Entered Last Meter Reading Option on Inspection Default Form");
     }
 
+    public void scrollToMeterSequence(String textToFind) {
+
+
+
+        getDriver().findElement(
+                AppiumBy.androidUIAutomator(
+                        "new UiScrollable(new UiSelector().scrollable(true))" +
+                                ".scrollIntoView(new UiSelector().textContains(\"" + textToFind + "\"))"
+                )
+        );
+    }
+
+
     public int getMeterSequence() throws Exception {
-        WebElement meterSequenceLabel = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(cust.getProperty("meterSequenceLabel"))));
+        scrollToMeterSequence("30. Meter Sequence :");
+        WebElement meterSequenceLabel = waitForElementWithXPATH(cust.getProperty("meterSequenceLabel"), ElementsName.meterSequenceLabel);
         String meterSequence = meterSequenceLabel.getText();
         System.out.println("meterSequence value: " + meterSequence);
         int colonIndex = meterSequence.indexOf(':');

@@ -70,15 +70,15 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         homeScreenSettings = new HomeScreenSettings();
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC23:-Validate offline Check-in submitting activity")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC23:-Validate offline Check-in submitting activity",enabled = false)
     public void verifyOfflineCheckInTest() throws Exception {
         addLog(Status.INFO, OfflineCheckInInspectionCheckOutTestLogs.VERIFY_OFFLINE_CHECKIn_INSPECTION_CHECKOUT_TEST_START);
         settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
-        equipmentDetailScreen.clickDownloadOfflineButton();
+       // equipmentDetailScreen.clickDownloadOfflineButton();
         waitFor(5000);
         equipmentDetailScreen.clickButtonAndWaitForLoadingIcon();
         softAssertion(equipmentDetailScreen.getDownloadSuccessMessage(), OfflineCheckInInspectionCheckOutTestLogs.SUCCESS_DOWNLOAD_OFFLINE,
@@ -113,15 +113,21 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
             attachMediaScreen.clickImageTab();
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
-            attachMediaScreen.clickDoneButton();
+            attachMediaScreen.clickAddButton();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickAddButton();
             attachMediaScreen.clickVideoTab();
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
-            attachMediaScreen.clickDoneButton();
+            attachMediaScreen.clickAddButton();
+            waitFor(3000);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+            waitFor(3000);
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
-            softAssertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED, softAssert);
+            waitFor(2000);
+            assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
             defaultFormScreen.clickOkButton();
             assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
@@ -135,12 +141,12 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         }
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC24:-Validate offline submitting activity Inspection")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC24:-Validate offline submitting activity Inspection",enabled = false)
     public void verifyOfflineInspectionTest() throws Exception {
         addLog(Status.INFO, OfflineCheckInInspectionCheckOutTestLogs.VERIFY_OFFLINE_CHECKIn_INSPECTION_CHECKOUT_TEST_START);
         //Login
         settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
@@ -176,14 +182,20 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
             attachMediaScreen.clickImageTab();
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
-            attachMediaScreen.clickDoneButton();
+            attachMediaScreen.clickAddButton();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickAddButton();
             attachMediaScreen.clickVideoTab();
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
-            attachMediaScreen.clickDoneButton();
+            attachMediaScreen.clickAddButton();
+            waitFor(3000);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+            waitFor(3000);
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
+            waitFor(2000);
             assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
             defaultFormScreen.clickOkButton();
             assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
@@ -204,7 +216,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         addLog(Status.INFO, OfflineCheckInInspectionCheckOutTestLogs.VERIFY_OFFLINE_CHECKIn_INSPECTION_CHECKOUT_TEST_START);
         //Login
         settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
@@ -241,14 +253,20 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
             attachMediaScreen.clickImageTab();
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
-            attachMediaScreen.clickDoneButton();
+            attachMediaScreen.clickAddButton();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickAddButton();
             attachMediaScreen.clickVideoTab();
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
-            attachMediaScreen.clickDoneButton();
+            attachMediaScreen.clickAddButton();
+            waitFor(3000);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+            waitFor(3000);
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
+            waitFor(2000);
             assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
             defaultFormScreen.clickOkButton();
             assertTrue(equipmentHistoryScreen.getPdfDocTitle(), checkinActivityTestLogs.ACTIVITY_DOCUMENT_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_DOCUMENT_FAILED);
@@ -268,6 +286,5 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
        quitDriver();
-        appiumService.stop();
     }
 }

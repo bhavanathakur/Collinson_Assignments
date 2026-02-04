@@ -449,6 +449,35 @@ public class BaseScreen {
         }
     }
 
+    public void scrollUpAfterExitFromField() throws Exception {
+
+        // 1️⃣ Exit from field
+        try {
+            getDriver().hideKeyboard();
+        } catch (Exception ignored) {}
+        waitFor(7000);
+        JavascriptExecutor js = (JavascriptExecutor) getDriver();
+
+        boolean canScrollMore = true;
+        int maxScrolls = 8;
+
+        while (canScrollMore && maxScrolls-- > 0) {
+
+            canScrollMore = (Boolean) js.executeScript(
+                    "mobile: scrollGesture",
+                    ImmutableMap.of(
+                            "left", 100,
+                            "top", 200,
+                            "width", 800,
+                            "height", 1200,
+                            "direction", "up",
+                            "percent", 0.7
+                    )
+            );
+        }
+    }
+
+
     public void assertTrue(boolean condition, String passMessage, String failMessage) {
         if (condition) {
             addLog(Status.PASS, passMessage);
@@ -486,17 +515,33 @@ public class BaseScreen {
         return pageSource.equals(getDriver().getPageSource());
     }
 
+
     public void scrollTillTopOfScreen() {
-        String pageSource = "";
-        while (!isStartOfPage(pageSource)) {
-            pageSource = getDriver().getPageSource();
-            boolean canScrollMore = (Boolean) ((JavascriptExecutor) getDriver()).executeScript("mobile: scrollGesture", ImmutableMap.of(
-                    "left", 390, "top", 600, "width", 200, "height", 1500,
-                    "direction", "up",
-                    "percent", 1.0
-            ));
+
+        JavascriptExecutor js = (JavascriptExecutor) getDriver();
+
+        boolean canScrollMore = true;
+        int maxScrolls = 10; // safety limit
+        int count = 0;
+
+        while (canScrollMore && count < maxScrolls) {
+
+            canScrollMore = (Boolean) js.executeScript(
+                    "mobile: scrollGesture",
+                    ImmutableMap.of(
+                            "left", 100,
+                            "top", 100,
+                            "width", 800,
+                            "height", 1200,
+                            "direction", "up",
+                            "percent", 0.8
+                    )
+            );
+
+            count++;
         }
     }
+
     //public void addLog(Status status, String message){ ExtentReportListener.getTest().log(status ,message );}
 
     public void clickUsingAction(WebElement element) {
@@ -515,12 +560,19 @@ public class BaseScreen {
     }
 
     public void scrollBySmallAmount() {
-        boolean canScrollMore = (Boolean) ((JavascriptExecutor) driver).executeScript("mobile: scrollGesture", ImmutableMap.of(
-                "left", 390, "top", 600, "width", 200, "height", 200,
-                "direction", "down",
-                "percent", 5.0
-        ));
+        ((JavascriptExecutor) getDriver()).executeScript(
+                "mobile: scrollGesture",
+                ImmutableMap.of(
+                        "left", 390,
+                        "top", 600,
+                        "width", 200,
+                        "height", 200,
+                        "direction", "down",
+                        "percent", 0.05
+                )
+        );
     }
+
 }
 
 

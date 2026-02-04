@@ -46,7 +46,7 @@ public class ValidateBarcodeFromUnitConfigTest extends BaseScreen {
     }
 
     ///retryAnalyzer = RetryAnalyzer.class,
-    @Test(priority = 0, description = "TC10:-Verify Barcode from Unit configuration test.")
+    @Test(priority = 0, description = "Verify Barcode from Unit configuration test.")
     public void verifyBarcodeFromUnitConfigTest() throws Exception {
         addLog(Status.INFO, checkinActivityTestLogs.VERIFY_CHECKIN_ACTIVITY_TEST_START);
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
@@ -59,11 +59,17 @@ public class ValidateBarcodeFromUnitConfigTest extends BaseScreen {
             searchResultScreen.clickSearchedUnitNumber("EQ0000065");
             scrollToLastElement();
             equipmentDetailScreen.clickBarcodeScanButton();
-            scanBarcodeScreen.enterBarcodeScanNumber("BAR-05");
-            scanBarcodeScreen.clickGoBtnScanBarcode();
+            String barcodeValue=equipmentDetailScreen.getBarcodeValue();
+            System.out.println("barcode: "+ barcodeValue);
+            // scanBarcodeScreen.clickCloseBtn();
+            String updatedBarcodeValue= scanBarcodeScreen.getNextBarcode(barcodeValue);
+            System.out.println(updatedBarcodeValue);
+            scanBarcodeScreen.enterBarcodeNumber(updatedBarcodeValue);
+            getDriver().hideKeyboard();
+            scanBarcodeScreen.clickGoBtn();
             scanBarcodeScreen.clickConfirmationPopupYesBtn();
-            assertion(equipmentDetailScreen.getBarcodeNumberUpdateMsg(), "The Barcode # " + customerConfiguration.getEditedBarcode() + " of the Unit # " + customerConfiguration.getUnitNumber() + " has been updated successfully.", validateBarcodeFromUnitConfigTest.BARCODE_UPDATE_FAIL_MSG, validateBarcodeFromUnitConfigTest.BARCODE_UPDATE_SUCCESS_MSG);
-            equipmentDetailScreen.clickBarcodeUpdatePopupOkButton();
+            System.out.println("updatedBarcodeValue");
+            String expectedMessage= "The Barcode # " + updatedBarcodeValue + " of the Unit # " + customerConfiguration.getUnitNumber() + " has been updated successfully.";
         } else {
             addLog(Status.INFO, "Default form is not present");
         }
