@@ -1,6 +1,7 @@
 package com.eInspection.mobileAndroid.screens;
 
 import com.aventstack.extentreports.Status;
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -26,7 +27,7 @@ public class CheckoutSelectFormScreen extends BaseScreen {
     }
 
     public void clickCheckoutDefaultForm() throws Exception {
-        WebElement checkoutDefaultForm = waitForElementWithXPATH(cust.getProperty("checkoutForm"), ElementsName.Checkout_Default_Form);
+        WebElement checkoutDefaultForm = getDriver().findElement(AppiumBy.androidUIAutomator("new UiSelector().text(\"Checkout Default\").instance(0)"));
         clickOn(checkoutDefaultForm, ElementsName.Checkout_Default_Form);
         addLog(Status.INFO, "Clicked on checkout default form");
     }

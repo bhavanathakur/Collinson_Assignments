@@ -45,7 +45,7 @@ public class DefaultFormScreen extends BaseScreen {
     }
 
     public void clickPurposeDropdown() throws Exception {
-        waitFor(2000);
+        waitFor(60000);
         scrollToText("Purpose");
         WebElement purposeDropdown = waitForElementWithID(cust.getProperty("purposeDropdown"), ElementsName.Purpose_Dropdown);
         clickOn(purposeDropdown, ElementsName.Purpose_Dropdown);
@@ -62,7 +62,7 @@ public class DefaultFormScreen extends BaseScreen {
 
     public String getDemoRentalDropdownText() throws Exception {
         waitFor(1000);
-        WebElement demoRentalDropdown = getDriver().findElement(By.xpath(cust.getProperty("demoRentalDropdown")));
+        WebElement demoRentalDropdown = getDriver().findElement(By.id(cust.getProperty("purposeDropdownRentalValue")));
         return demoRentalDropdown.getText();
     }
 
@@ -208,7 +208,7 @@ public class DefaultFormScreen extends BaseScreen {
     }
 
     public Boolean isRestrictDialogDisplayed() throws Exception {
-        WebElement warningDialog = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id(cust.getProperty("warningDialog"))));
+        WebElement warningDialog = waitForElementWithXPATH(cust.getProperty("restrictDialog"), ElementsName.Warning_Dialog);
         return warningDialog.isDisplayed();
     }
 

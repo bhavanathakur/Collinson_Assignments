@@ -52,20 +52,22 @@ public class ValidateRestrictActivityFlagTest extends BaseScreen {
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText(customerConfiguration.getLinkedIdUnitNumber());
-        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getLinkedIdUnitNumber());
+        searchResultScreen.enterUnitSearchText("EQ0000019");
+        searchResultScreen.clickSearchedUnitNumber("EQ0000019");
         equipmentDetailScreen.clickActionButton();
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
+            System.out.println(customerConfiguration.getRestrictActivityStatus());
             if (customerConfiguration.getRestrictActivityStatus().equals("Both")) {
                 //perform checkin
                 restrictActivityMethods.restrictCheckinActivity();
                 softAssertion(String.valueOf(defaultFormScreen.isRestrictDialogDisplayed()), "true", "Pass", "Failed", softAssert);
                 defaultFormScreen.clickOk();
                 getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
-                waitFor(2000);
+                waitFor(7000);
                 getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
-//                waitFor(3000);
-                //perform checkout
+                waitFor(4000);
+                getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+                equipmentDetailScreen.clickActionButton();
                 restrictActivityMethods.restrictCheckoutActivity();
                 softAssertion(String.valueOf(defaultFormScreen.isRestrictDialogDisplayed()), "true", "Pass", "Failed", softAssert);
                 defaultFormScreen.clickOk();

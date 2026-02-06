@@ -1,9 +1,11 @@
 package com.eInspection.mobileAndroid.screens;
 
 import com.aventstack.extentreports.Status;
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 import org.testng.asserts.SoftAssert;
@@ -191,13 +193,12 @@ public class EquipmentDetailScreen extends BaseScreen {
 //            scrollGesture("Model");
 //        }
     }
+    public boolean isRentalContractDisplayed() throws Exception {
+        int maxScrollAttempts = 3;
 
-    public Boolean isRentalContractDisplayed() throws Exception {
-        int maxScrollAttempts = 2;
-        int attempt = 0;
-        while (attempt < maxScrollAttempts) {
+        for (int attempt = 1; attempt <= maxScrollAttempts; attempt++) {
             try {
-                WebElement rentalContract = waitForElementWithXPATH(cust.getProperty("rentalContract"), ElementsName.Rental_Contract);
+                WebElement rentalContract = getDriver().findElement(By.xpath(cust.getProperty("rentalContract")));
                 if (rentalContract.isDisplayed()) {
                     return true;
                 }
@@ -211,6 +212,7 @@ public class EquipmentDetailScreen extends BaseScreen {
         addLog(Status.INFO, "Rental Contract is not displayed after scrolling");
         return false;
     }
+
 
     public Boolean isRentalLineStatusDisplayed() throws Exception {
         int maxScrollAttempts = 2;

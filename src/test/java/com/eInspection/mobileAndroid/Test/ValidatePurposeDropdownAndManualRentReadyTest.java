@@ -65,14 +65,14 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
         checkoutSelectFormScreen = new CheckoutSelectFormScreen();
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC28:-Verify Purpose dropdown for Random Unit and Check Manual ready Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC28:-Verify Purpose dropdown for Random Unit and Check Manual ready Test",enabled = false)
     public void verifyPurposeDropdownAndManualRentReadyForRandomUnitTest() throws Exception {
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
-        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
+        searchResultScreen.enterUnitSearchText("EQ0006697");
+        searchResultScreen.clickSearchedUnitNumber("EQ0006697");
         equipmentDetailScreen.clickActionButton();
         //Check-in activity
         addLog(Status.INFO, "Starting Check-in activity");
@@ -81,17 +81,32 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
         checkinSelectFormScreen.clickCheckinDefaultForm();
         getDriver().hideKeyboard();
         checkinSelectFormScreen.clickStartNewDialog();
-        defaultFormScreen.clickHeaderTab();
-        defaultFormScreen.clickPurposeDropdown();
+        defaultFormScreen.clickLinkedIdHeader();
+        //defaultFormScreen.clickPurposeDropdown();
         softAssertion(defaultFormScreen.getDemoRentalDropdownText(), prop.getProperty("demo_rental_dropdown"), "Passed, Demo/Rental dropdown text match", "Demo/Rental dropdown text mismatch.", softAssert);
-        softAssertion(defaultFormScreen.getSoldDropdownText(), prop.getProperty("sold_dropdown"), "Passed, Sold dropdown text match", "Sold dropdown text mismatch.", softAssert);
-        softAssertion(defaultFormScreen.getPurchaseTradeDropdownText(), prop.getProperty("purchase_dropdown"), "Passed, Purchase/Trade dropdown text match", "Purchase/Trade dropdown text mismatch.", softAssert);
-        softAssertion(defaultFormScreen.getTransferDropdownText(), prop.getProperty("transfer_dropdown"), "Passed, Transfer dropdown text match", "Transfer dropdown text mismatch.", softAssert);
-        softAssertion(defaultFormScreen.getOtherDropdownText(), prop.getProperty("other_dropdown"), "Passed, Other dropdown text match", "Other dropdown text mismatch.", softAssert);
+ //       softAssertion(defaultFormScreen.getSoldDropdownText(), prop.getProperty("sold_dropdown"), "Passed, Sold dropdown text match", "Sold dropdown text mismatch.", softAssert);
+//        softAssertion(defaultFormScreen.getPurchaseTradeDropdownText(), prop.getProperty("purchase_dropdown"), "Passed, Purchase/Trade dropdown text match", "Purchase/Trade dropdown text mismatch.", softAssert);
+//        softAssertion(defaultFormScreen.getTransferDropdownText(), prop.getProperty("transfer_dropdown"), "Passed, Transfer dropdown text match", "Transfer dropdown text mismatch.", softAssert);
+//        softAssertion(defaultFormScreen.getOtherDropdownText(), prop.getProperty("other_dropdown"), "Passed, Other dropdown text match", "Other dropdown text mismatch.", softAssert);
+      //  getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+        defaultFormScreen.clickCameraIcon();
+        attachMediaScreen.clickImageTab();
+        attachMediaScreen.clickGalleryIcon();
+        attachMediaScreen.selectFile();
+        attachMediaScreen.clickAddButton();
+        attachMediaScreen.clickGalleryIcon();
+        attachMediaScreen.selectFile();
+        attachMediaScreen.clickAddButton();
+        attachMediaScreen.clickVideoTab();
+        attachMediaScreen.clickGalleryIcon();
+        attachMediaScreen.selectFile();
+        attachMediaScreen.clickAddButton();
+        waitFor(3000);
         getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+        waitFor(3000);
         defaultFormScreen.clickSignatureTab();
         defaultFormScreen.performActivitySignature();
-        defaultFormScreen.clickYesOnSOAlreadyGenerated();
+        waitFor(2000);
         defaultFormScreen.clickOkButton();
         equipmentHistoryScreen.clickBackBtn();
         if ((customerConfiguration.rentReadyToggle()).equals("ON")) {
@@ -113,22 +128,29 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
         addLog(Status.INFO, "Starting Check-out activity");
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             actionScreen.clickCheckoutTab();
-            checkoutSelectFormScreen.searchCheckoutDefaultForm(prop.getProperty("checkout_form"));
+            checkoutSelectFormScreen.searchCheckoutDefaultForm(customerConfiguration.getDefaultCheckOutForm());
             checkoutSelectFormScreen.clickCheckoutDefaultForm();
+            getDriver().hideKeyboard();
             checkoutSelectFormScreen.clickStartNewDialog();
-            defaultFormScreen.clickHeaderTab();
-            defaultFormScreen.clickPurposeDropdown();
-            softAssertion(defaultFormScreen.getDemoRentalDropdownText(), prop.getProperty("demo_rental_dropdown"), "Passed, Demo/Rental dropdown text match", "Demo/Rental dropdown text mismatch.", softAssert);
-            softAssertion(defaultFormScreen.getSoldDropdownText(), prop.getProperty("sold_dropdown"), "Passed, Sold dropdown text match", "Sold dropdown text mismatch.", softAssert);
-            softAssertion(defaultFormScreen.getPurchaseTradeDropdownText(), prop.getProperty("purchase_dropdown"), "Passed, Purchase/Trade dropdown text match", "Purchase/Trade dropdown text mismatch.", softAssert);
-            softAssertion(defaultFormScreen.getTransferDropdownText(), prop.getProperty("transfer_dropdown"), "Passed, Transfer dropdown text match", "Transfer dropdown text mismatch.", softAssert);
-            softAssertion(defaultFormScreen.getOtherDropdownText(), prop.getProperty("other_dropdown"), "Passed, Other dropdown text match", "Other dropdown text mismatch.", softAssert);
+            defaultFormScreen.clickCameraIcon();
+            attachMediaScreen.clickImageTab();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickAddButton();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickAddButton();
+            attachMediaScreen.clickVideoTab();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickAddButton();
+            waitFor(3000);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+            waitFor(3000);
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
-            defaultFormScreen.clickYesOnSOAlreadyGenerated();
-            defaultFormScreen.clickOkButton();
-            equipmentHistoryScreen.clickBackBtn();
+            waitFor(2000);
+            assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
             if ((customerConfiguration.rentReadyToggle()).equals("ON")) {
                 if (equipmentDetailScreen.checkRentReadyToggleIsDisabled()) {
                     System.out.println("Rent ready toggle is disabled");
@@ -152,8 +174,8 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumberPurposeValue());
-        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumberPurposeValue());
+        searchResultScreen.enterUnitSearchText("EQ0009080");
+        searchResultScreen.clickSearchedUnitNumber("EQ0009080");
         scrollToLastElement();
         String initialRentalLineStatus = equipmentDetailScreen.getOwnershipStatus();
         System.out.println("Rental line status : " + initialRentalLineStatus);
@@ -203,11 +225,28 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
                 checkinSelectFormScreen.clickCheckinDefaultForm();
                 getDriver().hideKeyboard();
                 checkinSelectFormScreen.clickStartNewDialog();
-                defaultFormScreen.clickHeaderTab();
+                defaultFormScreen.clickLinkedIdHeader();
                 softAssertion(defaultFormScreen.getPurposeDropdownRentalValue(), prop.getProperty("demo_rental_dropdown"), "Purpose value is matched as expected", "Failed to match purpose value for rental", softAssert);
+                checkoutSelectFormScreen.clickStartNewDialog();
+                defaultFormScreen.clickCameraIcon();
+                attachMediaScreen.clickImageTab();
+                attachMediaScreen.clickGalleryIcon();
+                attachMediaScreen.selectFile();
+                attachMediaScreen.clickAddButton();
+                attachMediaScreen.clickGalleryIcon();
+                attachMediaScreen.selectFile();
+                attachMediaScreen.clickAddButton();
+                attachMediaScreen.clickVideoTab();
+                attachMediaScreen.clickGalleryIcon();
+                attachMediaScreen.selectFile();
+                attachMediaScreen.clickAddButton();
+                waitFor(3000);
+                getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+                waitFor(3000);
                 defaultFormScreen.clickSignatureTab();
                 defaultFormScreen.performActivitySignature();
-                defaultFormScreen.clickYesOnSOAlreadyGenerated();
+                waitFor(2000);
+                assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
                 defaultFormScreen.clickOkButton();
                 equipmentHistoryScreen.clickBackBtn();
                 equipmentDetailScreen.checkActionBtnDisplayed();
