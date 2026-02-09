@@ -68,7 +68,7 @@ public class CheckoutActivityTest extends BaseScreen {
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             //Login
             settingsStartScreen.appSetting();
-            loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+            loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
             homeScreen.clickUnitSearch();
             searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
             searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
@@ -81,14 +81,20 @@ public class CheckoutActivityTest extends BaseScreen {
             attachMediaScreen.clickImageTab();
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
-            attachMediaScreen.clickDoneButton();
+            attachMediaScreen.clickAddButton();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickAddButton();
             attachMediaScreen.clickVideoTab();
             attachMediaScreen.clickGalleryIcon();
             attachMediaScreen.selectFile();
-            attachMediaScreen.clickDoneButton();
+            attachMediaScreen.clickAddButton();
+            waitFor(3000);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+            waitFor(3000);
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
+            waitFor(2000);
             assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
             defaultFormScreen.clickOkButton();
             Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(), prop.getProperty("equipment_history"));

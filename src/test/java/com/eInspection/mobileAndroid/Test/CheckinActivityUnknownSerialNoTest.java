@@ -3,6 +3,7 @@ package com.eInspection.mobileAndroid.Test;
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
+import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import io.appium.java_client.android.nativekey.AndroidKey;
 import io.appium.java_client.android.nativekey.KeyEvent;
 import org.testng.annotations.AfterMethod;
@@ -49,7 +50,7 @@ public class CheckinActivityUnknownSerialNoTest extends BaseScreen {
     }
 
     ///retryAnalyzer = RetryAnalyzer.class,
-    @Test(priority = 0, description = "TC07:-Verify Checkin Activity with unknown serial number test")
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC07:-Verify Checkin Activity with unknown serial number test")
     public void verifyCheckinActivityUnknownSerialNoTest() throws Exception {
         addLog(Status.INFO, checkinActivityTestLogs.VERIFY_CHECKIN_ACTIVITY_TEST_START);
         String randomSerialNo = getRandomString();

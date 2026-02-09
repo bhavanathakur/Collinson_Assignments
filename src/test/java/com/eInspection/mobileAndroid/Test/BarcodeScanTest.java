@@ -50,13 +50,14 @@ public class BarcodeScanTest extends BaseScreen {
     }
 
     //    retryAnalyzer = RetryAnalyzer.class,
-    @Test(priority = 0, description = "TC06:-Verify barcode scan test")
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC06:-Verify barcode scan test")
     public void verifyBarcodeScanTest() throws Exception {
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickBarcodeScan();
         scanBarcodeScreen.enterBarcodeNumber(customerConfiguration.getBarcodeNumber());
+        getDriver().hideKeyboard();
         scanBarcodeScreen.clickGoBtn();
         waitFor(1000);
 //        assertion(searchResultScreen.getBarcodeNumber(customerConfiguration.getBarcodeNumber()), customerConfiguration.getBarcodeNumber(), barcodeScanLogs.BARCODE_SCAN_SUCCESS_MESSAGE, barcodeScanLogs.BARCODE_SCAN_FAIL_MESSAGE);

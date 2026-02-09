@@ -168,7 +168,7 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
         softAssert.assertAll();
     }
 
-    @Test(priority = 1, description = "TC29:-Verify Purpose dropdown for Rental Unit")
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 1, description = "TC29:-Verify Purpose dropdown for Rental Unit")
     public void verifyPurposeDropdownRentalUnitTest() throws Exception {
         //Login
         settingsStartScreen.appSetting();

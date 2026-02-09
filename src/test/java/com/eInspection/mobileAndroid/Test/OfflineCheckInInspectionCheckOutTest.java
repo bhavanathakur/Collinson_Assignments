@@ -70,7 +70,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         homeScreenSettings = new HomeScreenSettings();
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC23:-Validate offline Check-in submitting activity",enabled = false)
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC23:-Validate offline Check-in submitting activity")
     public void verifyOfflineCheckInTest() throws Exception {
         addLog(Status.INFO, OfflineCheckInInspectionCheckOutTestLogs.VERIFY_OFFLINE_CHECKIn_INSPECTION_CHECKOUT_TEST_START);
         settingsStartScreen.appSetting();
@@ -141,7 +141,7 @@ public class OfflineCheckInInspectionCheckOutTest extends BaseScreen {
         }
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC24:-Validate offline submitting activity Inspection",enabled = false)
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC24:-Validate offline submitting activity Inspection")
     public void verifyOfflineInspectionTest() throws Exception {
         addLog(Status.INFO, OfflineCheckInInspectionCheckOutTestLogs.VERIFY_OFFLINE_CHECKIn_INSPECTION_CHECKOUT_TEST_START);
         //Login

@@ -284,6 +284,18 @@ public class BaseScreen {
         }
     }
 
+    public void scrollTo(String textToFind) {
+
+
+
+        getDriver().findElement(
+                AppiumBy.androidUIAutomator(
+                        "new UiScrollable(new UiSelector().scrollable(true))" +
+                                ".scrollIntoView(new UiSelector().textContains(\"" + textToFind + "\"))"
+                )
+        );
+    }
+
     @SneakyThrows
     public void waitFor(int timeInmiliSeconds) throws Exception {
         try {
@@ -519,26 +531,23 @@ public class BaseScreen {
     public void scrollTillTopOfScreen() {
 
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
+        Dimension size = getDriver().manage().window().getSize();
 
-        boolean canScrollMore = true;
-        int maxScrolls = 10; // safety limit
-        int count = 0;
+        int maxSwipes = 6; // adjust if page is long
 
-        while (canScrollMore && count < maxScrolls) {
+        for (int i = 0; i < maxSwipes; i++) {
 
-            canScrollMore = (Boolean) js.executeScript(
-                    "mobile: scrollGesture",
+            js.executeScript(
+                    "mobile: swipeGesture",
                     ImmutableMap.of(
-                            "left", 100,
-                            "top", 100,
-                            "width", 800,
-                            "height", 1200,
-                            "direction", "up",
-                            "percent", 0.8
+                            "left", size.getWidth() / 2,
+                            "top", size.getHeight() / 4,
+                            "width", 0,
+                            "height", size.getHeight() / 2,
+                            "direction", "down",   // finger moves down → content moves up
+                            "percent", 1.0
                     )
             );
-
-            count++;
         }
     }
 

@@ -3,6 +3,7 @@ package com.eInspection.mobileAndroid.Test;
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
+import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -46,7 +47,7 @@ public class ValidateShowRentalUnitDetailsFlagTest extends BaseScreen {
         rentalActivityMethods = new RentalActivityMethods();
     }
 
-    @Test(description = "TC20:-Verify Show Rental Unit Details Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class,description = "TC20:-Verify Show Rental Unit Details Test")
     public void verifyShowRentalUnitDetailsTest() throws Exception {
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());

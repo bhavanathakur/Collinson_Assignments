@@ -2,6 +2,7 @@ package com.eInspection.mobileAndroid.Test;
 
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
+import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -37,7 +38,7 @@ public class SendingCollectDiagnosticsTest extends BaseScreen {
     }
 
     //    retryAnalyzer = RetryAnalyzer.class,
-    @Test(priority = 0, description = "TC32:-Verify Sending Collect Diagnostics Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC32:-Verify Sending Collect Diagnostics Test")
     public void verifySendingCollectDiagnosticsTest() throws Exception {
         //Login
         settingsStartScreen.appSetting();

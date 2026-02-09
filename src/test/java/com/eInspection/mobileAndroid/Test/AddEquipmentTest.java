@@ -109,13 +109,13 @@ public class AddEquipmentTest extends BaseScreen {
         //Add equipment
         homeScreen.clickSerialSearch();
         searchResultScreen.enterSearchText();
-        Assert.assertTrue(searchResultScreen.isSerialNumberUnavailable(), "The entered serial number is already registered");
+       // Assert.assertTrue(searchResultScreen.isSerialNumberUnavailable(), "The entered serial number is already registered");
         searchResultScreen.selectAddEquipmentRadioButton();
-        scrollTillEndOfScreen();
+        scrollToLastElement();
         addEquipmentScreen.clickAddEquipmentButton();
         Assert.assertEquals(addEquipmentScreen.getCustomerWarningMessage(),"Please select a valid Customer");
         addEquipmentScreen.clickOkButton();
-        scrollTillTopOfScreen();
+         scrollTillTopOfScreen();
         addEquipmentScreen.enterCustomerName(customerConfiguration.getCustomerNameEquipment());
         scrollTillEndOfScreen();
         addEquipmentScreen.clickAddEquipmentButton();

@@ -252,21 +252,11 @@ public class CheckinScreen extends BaseScreen {
         addLog(Status.INFO, "Entered Last Meter Reading Option on Inspection Default Form");
     }
 
-    public void scrollToMeterSequence(String textToFind) {
 
-
-
-        getDriver().findElement(
-                AppiumBy.androidUIAutomator(
-                        "new UiScrollable(new UiSelector().scrollable(true))" +
-                                ".scrollIntoView(new UiSelector().textContains(\"" + textToFind + "\"))"
-                )
-        );
-    }
 
 
     public int getMeterSequence() throws Exception {
-        scrollToMeterSequence("30. Meter Sequence :");
+        scrollTo("30. Meter Sequence :");
         WebElement meterSequenceLabel = waitForElementWithXPATH(cust.getProperty("meterSequenceLabel"), ElementsName.meterSequenceLabel);
         String meterSequence = meterSequenceLabel.getText();
         System.out.println("meterSequence value: " + meterSequence);

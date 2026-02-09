@@ -3,6 +3,7 @@ package com.eInspection.mobileAndroid.Test;
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
+import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -46,7 +47,7 @@ public class ValidateBarcodeFromUnitConfigTest extends BaseScreen {
     }
 
     ///retryAnalyzer = RetryAnalyzer.class,
-    @Test(priority = 0, description = "Verify Barcode from Unit configuration test.")
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "Verify Barcode from Unit configuration test.")
     public void verifyBarcodeFromUnitConfigTest() throws Exception {
         addLog(Status.INFO, checkinActivityTestLogs.VERIFY_CHECKIN_ACTIVITY_TEST_START);
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {

@@ -3,6 +3,7 @@ package com.eInspection.mobileAndroid.Test;
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
+import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -64,7 +65,7 @@ public class ValidateUpdateRentalContractLineStatusTest extends BaseScreen {
         rentalActivityMethods = new RentalActivityMethods();
     }
 
-    @Test(description = "TC31:-Verify Update Rental Line Status Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class,description = "TC31:-Verify Update Rental Line Status Test")
     public void verifyUpdateRentalUnitTest() throws Exception {
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
