@@ -16,7 +16,14 @@ public class ScanBarcodeScreen extends BaseScreen {
     }
 
     public void enterBarcodeNumber(String barcode_number) throws Exception {
-        WebElement barcodeNumberTextBox = waitForElementWithXPATH(cust.getProperty("barcodeNumberTextBox"), ElementsName.Barcode_scan_textbox);
+        WebElement barcodeNumberTextBox = waitForElementWithXPATH(cust.getProperty("barcodeValueElement"), ElementsName.Barcode_scan_textbox);
+        clickOn(barcodeNumberTextBox, ElementsName.Barcode_scan_textbox);
+        sendKeys(barcodeNumberTextBox, barcode_number, ElementsName.Barcode_scan_textbox);
+        addLog(Status.INFO, "Barcode number entered");
+    }
+
+    public void enterUpdatedBarcodeNumber(String barcode_number) throws Exception {
+        WebElement barcodeNumberTextBox = waitForElementWithID(cust.getProperty("barcodeNumberTextBox"), ElementsName.Barcode_scan_textbox);
         clickOn(barcodeNumberTextBox, ElementsName.Barcode_scan_textbox);
         sendKeys(barcodeNumberTextBox, barcode_number, ElementsName.Barcode_scan_textbox);
         addLog(Status.INFO, "Barcode number entered");
@@ -28,7 +35,7 @@ public class ScanBarcodeScreen extends BaseScreen {
         addLog(Status.INFO, "Clicked Go Button");
     }
 
-    public void clickCloseBtn() throws Exception {
+    public void clickGoButton() throws Exception {
         WebElement goBtn = waitForElementWithID(cust.getProperty("goBtn"), ElementsName.Barcode_scan_go_btn);
         clickOn(goBtn, ElementsName.Barcode_scan_go_btn);
         addLog(Status.INFO, "Clicked Go Button");

@@ -65,9 +65,9 @@ public class ValidateBarcodeFromUnitConfigTest extends BaseScreen {
             // scanBarcodeScreen.clickCloseBtn();
             String updatedBarcodeValue= scanBarcodeScreen.getNextBarcode(barcodeValue);
             System.out.println(updatedBarcodeValue);
-            scanBarcodeScreen.enterBarcodeNumber(updatedBarcodeValue);
+            scanBarcodeScreen.enterUpdatedBarcodeNumber(updatedBarcodeValue);
             getDriver().hideKeyboard();
-            scanBarcodeScreen.clickGoBtn();
+            scanBarcodeScreen.clickGoButton();
             scanBarcodeScreen.clickConfirmationPopupYesBtn();
             System.out.println("updatedBarcodeValue");
             String expectedMessage= "The Barcode # " + updatedBarcodeValue + " of the Unit # " + customerConfiguration.getUnitNumber() + " has been updated successfully.";

@@ -57,7 +57,7 @@ public class CreateRegenerateSOTest extends BaseScreen {
         addLog(Status.INFO, createRegenerateServiceOrderTestLogs.VERIFY_REGENERATE_SERVICE_ORDER_TEST_START);
         //Login
         settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         //CheckinActivity
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
@@ -68,7 +68,7 @@ public class CreateRegenerateSOTest extends BaseScreen {
             inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
             inspectionSelectFormScreen.clickInspectionDefaultForm();
             inspectionScreen.clickStartNewOption();
-            inspectionScreen.clickCoolingSystemOption();
+           // inspectionScreen.clickCoolingSystemOption();
             inspectionScreen.clickServiceableRadioButtonOption();
             inspectionScreen.clickSubmitButton();
             inspectionScreen.clickOkButton();
@@ -90,6 +90,6 @@ public class CreateRegenerateSOTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         quitDriver();
-        appiumService.stop();
+
     }
 }

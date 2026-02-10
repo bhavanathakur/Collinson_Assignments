@@ -27,7 +27,7 @@ public class CheckoutSelectFormScreen extends BaseScreen {
     }
 
     public void clickCheckoutDefaultForm() throws Exception {
-        WebElement checkoutDefaultForm = getDriver().findElement(AppiumBy.androidUIAutomator("new UiSelector().text(\"Checkout Default\").instance(0)"));
+        WebElement checkoutDefaultForm = getDriver().findElement(AppiumBy.androidUIAutomator("new UiSelector().text(\"Checkout_Default\")"));
         clickOn(checkoutDefaultForm, ElementsName.Checkout_Default_Form);
         addLog(Status.INFO, "Clicked on checkout default form");
     }

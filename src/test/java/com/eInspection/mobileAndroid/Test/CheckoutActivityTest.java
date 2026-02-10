@@ -99,9 +99,6 @@ public class CheckoutActivityTest extends BaseScreen {
             defaultFormScreen.clickOkButton();
             Assert.assertEquals(equipmentHistoryScreen.getEquipmentHistoryTitle(), prop.getProperty("equipment_history"));
             equipmentHistoryScreen.clickFirstRecordMenu();
-            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
-            waitFor(30000);
-            equipmentHistoryScreen.clickFirstRecordMenu();
             Thread.sleep(30000);
             equipmentHistoryScreen.clickDownloadPdf();
             waitFor(7000);

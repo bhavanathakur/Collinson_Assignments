@@ -55,7 +55,7 @@ public class DefaultFormScreen extends BaseScreen {
 
     public String getPurposeDropdownRentalValue() throws Exception {
         waitFor(2000);
-        scrollToTextPartialMatchWithTextInCenter("Purpose");
+       scrollTo("Purpose");
         WebElement purposeDropdownRentalValue = getDriver().findElement(By.id(cust.getProperty("purposeDropdownRentalValue")));
         return purposeDropdownRentalValue.getText();
     }

@@ -119,6 +119,6 @@ public class MeterUpdateWithoutSOTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         quitDriver();
-        appiumService.stop();
+
     }
 }
