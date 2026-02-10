@@ -46,14 +46,14 @@ public class AddEquipmentTest extends BaseScreen {
         loginTestLogs = new LogDescription().new LoginTestLogs();
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC02:-Verify Add new Equipment Test with barcode",enabled = false)
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC02:-Verify Add new Equipment Test with barcode")
     public void verifyAddEquipmentTest() throws Exception {
         addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_TEST_START);
         customerConfiguration.setSerialNumber();
         customerConfiguration.setCustomerUnitNumber();
         //Login
         settingsStartScreen.appSetting();
-        loginScreen.performLogin(customerConfiguration.getADLoginUsername(), customerConfiguration.getADLoginPassword());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         waitFor(8000);
         softAssert.assertEquals(homeScreen.getScreenTitle(), prop.getProperty("verify_home"));
         //Add equipment
@@ -72,7 +72,7 @@ public class AddEquipmentTest extends BaseScreen {
         addLog(Status.INFO, "Bar code number is: " + customerConfiguration.getBarcodeNumber());
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC03:-Verify add new equipment with random serial number test ",enabled = false)
+    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC03:-Verify add new equipment with random serial number test ")
     public void verifyAddEquipmentWithRandomSerialNumberTest() throws Exception {
         addLog(Status.INFO, addEquipmentTestLogs.VERIFY_ADD_EQUIPMENT_RANDOM_SERIAL_NUMBER_TEST_START);
         customerConfiguration.setRandomSerialNumber();

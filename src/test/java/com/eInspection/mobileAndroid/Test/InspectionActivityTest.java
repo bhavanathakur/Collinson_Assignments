@@ -56,7 +56,7 @@ public class InspectionActivityTest extends BaseScreen {
         searchResultScreen = new SearchResultScreen();
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC11:-Verify Inspection Activity Test")
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC11:-Verify Inspection Activity Test")
     public void verifyInspectionActivityTest() throws Exception {
         addLog(Status.INFO, inspectionActivityTestLogs.VERIFY_INSPECTION_ACTIVITY_TEST_START);
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {

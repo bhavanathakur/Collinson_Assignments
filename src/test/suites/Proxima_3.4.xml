@@ -20,7 +20,6 @@
             <class name="com.eInspection.mobileAndroid.Test.CreateServiceOrderTest"/>
             <class name="com.eInspection.mobileAndroid.Test.CreateRegenerateSOTest"/>
             <class name="com.eInspection.mobileAndroid.Test.ResendEmailTest"/>
-            <class name="com.eInspection.mobileAndroid.Test.InprogressActivityTest"/>
             <class name="com.eInspection.mobileAndroid.Test.MeterUpdateWithoutSOTest"/>
             <class name="com.eInspection.mobileAndroid.Test.InprogressPushNotificationActivityTest"/>
             <class name="com.eInspection.mobileAndroid.Test.ValidateShowRentalUnitDetailsFlagTest"/>

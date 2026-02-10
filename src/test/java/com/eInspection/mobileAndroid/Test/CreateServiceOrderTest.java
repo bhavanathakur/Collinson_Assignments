@@ -80,7 +80,6 @@ public class CreateServiceOrderTest extends BaseScreen {
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
       quitDriver();
-        appiumService.stop();
     }
 }
 
