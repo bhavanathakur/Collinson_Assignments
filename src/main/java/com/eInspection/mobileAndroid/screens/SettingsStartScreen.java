@@ -16,7 +16,7 @@ public class SettingsStartScreen extends BaseScreen {
     }
 
     public void clickSettingsBtn() throws Exception {
-        WebElement settingsBtn = waitForElementWithID("com.eemphasys.einspectionplus:id/btnYes", ElementsName.Settings_Btn);
+        WebElement settingsBtn = waitForElementWithID("com.eemphasys.einspectionpluscontainerapp:id/btnYes", ElementsName.Settings_Btn);
         clickOn(settingsBtn, ElementsName.Settings_Btn);
         addLog(Status.INFO, "Clicked Settings Button");
     }
@@ -28,7 +28,7 @@ public class SettingsStartScreen extends BaseScreen {
     }
 
     public void clickSaveSettingsBtn() throws Exception {
-        WebElement saveBtn = waitForElementWithXPATH("//android.widget.Button[@text='SAVE SETTINGS']", ElementsName.Save_Btn);
+        WebElement saveBtn = waitForElementWithXPATH("//android.widget.Button[@text=\"SAVE SETTINGS\"]", ElementsName.Save_Btn);
         clickOn(saveBtn, ElementsName.Save_Btn);
         addLog(Status.INFO, "Clicked Save Settings Button");
     }
@@ -41,7 +41,7 @@ public class SettingsStartScreen extends BaseScreen {
 
     public void clickPopupYesBtn() throws Exception {
         try {
-            WebElement popupYesBtn = waitForElementWithID("com.eemphasys.einspectionplus:id/btnYes", ElementsName.Popup_Yes_Btn);
+            WebElement popupYesBtn = waitForElementWithID("com.eemphasys.einspectionpluscontainerapp:id/btnYes", ElementsName.Popup_Yes_Btn);
             clickOn(popupYesBtn, ElementsName.Popup_Yes_Btn);
             addLog(Status.INFO, "Clicked Popup Yes Button");
         } catch (Exception e) {
@@ -56,13 +56,13 @@ public class SettingsStartScreen extends BaseScreen {
     }
 
     public void enterTenantCode(String tenant_code) throws Exception {
-        WebElement enterTenantCodeTextBox = waitForElementWithID("com.eemphasys.einspectionplus:id/etTenantCode", ElementsName.Enter_Tenant_Code_TextBox);
+        WebElement enterTenantCodeTextBox = waitForElementWithID("com.eemphasys.einspectionpluscontainerapp:id/etTenantCode", ElementsName.Enter_Tenant_Code_TextBox);
         sendKeys(enterTenantCodeTextBox, tenant_code, ElementsName.Enter_Tenant_Code_TextBox);
         addLog(Status.INFO, "Entered Tenant code");
     }
 
     public void enterServiceURL(String service_url) throws Exception {
-        WebElement enterServiceURLTextBox = waitForElementWithID("com.eemphasys.einspectionplus:id/etServiceUrl", ElementsName.Enter_Service_URL_TextBox);
+        WebElement enterServiceURLTextBox = waitForElementWithID("com.eemphasys.einspectionpluscontainerapp:id/etServiceUrl", ElementsName.Enter_Service_URL_TextBox);
         sendKeys(enterServiceURLTextBox, service_url, ElementsName.Enter_Service_URL_TextBox);
         addLog(Status.INFO, "Entered Service URL");
     }

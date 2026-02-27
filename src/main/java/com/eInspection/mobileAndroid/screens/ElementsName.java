@@ -262,4 +262,11 @@ public class ElementsName extends BaseScreen {
 
     public static String Next_Button = "Next Button on Azure Login page";
     public static String Restrict_Dialog="Restrict dialog on Linked Id";
+    public static String TextBox_Tab="TextBox Tab on Linked Id";
+    public static String Header_Expand_Button="Header Expand Button on Default Form screen";
+    public static String Attach_Media_Button="Attach Media Button on Default Form screen";
+    public static String My_Transactions_Tab="My Transactions Tab on Hamburger menu";
+    public static String Continue_Btn="Continue Button on My transactions screen";
+    public static String Vertical_Icon="Vertical Icon on My transactions screen";
+    public static String Delete_Btn="Delete Button on My transactions screen";
 }

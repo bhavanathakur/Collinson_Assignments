@@ -21,6 +21,14 @@ public class HamburgerMenuScreen extends BaseScreen {
         clickOn(addEquipmentTab, ElementsName.Add_Equipment_Tab);
     }
 
+    public void clickMyTransactionsTab() throws Exception {
+
+        WebElement myTransactionsTab = waitForElementWithID(cust.getProperty("myTransactionsTab"), ElementsName.My_Transactions_Tab);
+        clickOn(myTransactionsTab, ElementsName.My_Transactions_Tab);
+        addLog(Status.INFO, "Clicked on My Transactions Tab");
+    }
+
+
     public void clickInProgressTab() throws Exception {
         WebElement inProgressTab = waitForElementWithID(cust.getProperty("inProgressTab"), ElementsName.In_Progress_Tab);
         clickOn(inProgressTab, ElementsName.In_Progress_Tab);

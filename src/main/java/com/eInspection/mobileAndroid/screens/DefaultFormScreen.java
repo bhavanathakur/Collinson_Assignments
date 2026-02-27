@@ -27,7 +27,7 @@ public class DefaultFormScreen extends BaseScreen {
 
     public void clickSignatureTab() throws Exception {
         waitFor(10000);
-        scrollToText("Signatures");
+        scrollToText("Signature *");
         waitFor(5000);
         WebElement signatureTab = waitForElementWithXPATH(cust.getProperty("signatureTab"), ElementsName.Signature_Tab);
         clickOn(signatureTab, ElementsName.Signature_Tab);
@@ -43,6 +43,30 @@ public class DefaultFormScreen extends BaseScreen {
         clickOn(headerTab, ElementsName.Header_Tab);
         addLog(Status.INFO, "Clicked on Header Tab");
     }
+
+    public void clickTextBoxField() throws Exception {
+        WebElement textboxTab = waitForElementWithID(cust.getProperty("textBoxField"), ElementsName.TextBox_Tab);
+        clickOn(textboxTab, ElementsName.TextBox_Tab);
+        addLog(Status.INFO, "Clicked on TextBox Tab");
+    }
+
+
+
+    public void clickHeaderExpandButton() throws Exception {
+        waitFor(3000);
+        scrollTillEndOfScreen();
+        WebElement headerExpandButton = waitForElementWithXPATH(cust.getProperty("headerExpandButton"), ElementsName.Header_Expand_Button);
+        clickOn(headerExpandButton, ElementsName.Header_Expand_Button);
+        addLog(Status.INFO, "Clicked on Header Expand Button");
+    }
+
+    public void clickAttachMediaButton() throws Exception {
+        WebElement attachMediaButton = waitForElementWithID(cust.getProperty("attachMediaButton"), ElementsName.Attach_Media_Button);
+        clickOn(attachMediaButton, ElementsName.Attach_Media_Button);
+        addLog(Status.INFO, "Clicked on Attach Media Button");
+    }
+
+
 
     public void clickPurposeDropdown() throws Exception {
         waitFor(60000);
@@ -98,9 +122,9 @@ public class DefaultFormScreen extends BaseScreen {
         performSign();
         enterCustomerName("CustomerName");
         performSign();
-        clickCustomerTab();
+        clickYardName();
         performSign();
-        enterCustomerName("CustomerName");
+        enterYardName("YardName");
         performSign();
         clickSubmitSignatureButton();
     }

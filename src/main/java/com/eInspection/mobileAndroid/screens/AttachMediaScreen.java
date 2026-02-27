@@ -73,7 +73,20 @@ public class AttachMediaScreen extends BaseScreen {
         return syncedIcon.isDisplayed();
     }
 
+    public void uploadImageAndVideo() throws Exception {
+       clickImageTab();
+     clickGalleryIcon();
+     selectFile();
+     clickAddButton();
+     clickGalleryIcon();
+     selectFile();
+     clickAddButton();
+     clickVideoTab();
+     clickGalleryIcon();
+     selectFile();
+     clickAddButton();
 
+    }
 
     public void longPressSelectedFile(){
         WebElement videoFile = waitForElementWithXPATH(cust.getProperty("firstImage"), ElementsName.Selected_File);

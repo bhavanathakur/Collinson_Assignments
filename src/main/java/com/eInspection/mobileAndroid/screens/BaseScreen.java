@@ -69,7 +69,7 @@ public class BaseScreen {
                 customerName = System.getProperty("customer", prop.getProperty("customer"));
                 deviceName = System.getProperty("device", prop.getProperty("device"));
             } else {
-                customerName = "Proxima_3.3.1";
+                customerName = "Alpha_3.5";
                 deviceName = "Galaxy S23";
             }
         } catch (FileNotFoundException e) {
@@ -355,6 +355,20 @@ public class BaseScreen {
         }
     }
 
+
+
+    public void waitForPageLoadAndClick(By loaderLocator, WebElement elementToClick, int timeoutSeconds) {
+
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(timeoutSeconds));
+
+        try {
+            wait.until(ExpectedConditions.invisibilityOfElementLocated(loaderLocator));
+        } catch (Exception e) {
+            System.out.println("Loader not found or already disappeared");
+        }
+
+        wait.until(ExpectedConditions.elementToBeClickable(elementToClick)).click();
+    }
     // Method to tap on text
     public void tapOnText(WebElement driver, String text) {
         // Find the element with the specified text and perform a tap action
