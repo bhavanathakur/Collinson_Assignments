@@ -47,6 +47,11 @@ public class InspectionScreen extends BaseScreen {
         addLog(Status.INFO, "Clicked on header tab form");
     }
 
+    public void clickHeaderTabTwo() throws Exception {
+        WebElement headerTab = waitForElementWithXPATH(cust.getProperty("headerOptionTwo"), ElementsName.Click_Header_Tab);
+        clickOn(headerTab, ElementsName.Click_Header_Tab);
+        addLog(Status.INFO, "Clicked on header tab form");
+    }
 
 
     public void clickServiceableRadioButtonOption() throws Exception {
@@ -62,7 +67,13 @@ public class InspectionScreen extends BaseScreen {
     }
 
     public void clickOkButton() throws Exception {
-        WebElement submitButton = waitForElementWithXPATH(cust.getProperty("OkButton"), ElementsName.Ok_Button_Inspection_Form);
+        WebElement submitButton = waitForElementWithID(cust.getProperty("OkButton"), ElementsName.Ok_Button_Inspection_Form);
+        clickOn(submitButton, ElementsName.Ok_Button_Inspection_Form);
+        addLog(Status.INFO, "Clicked on Ok button");
+    }
+
+    public void clickOkBtn() throws Exception {
+        WebElement submitButton = waitForElementWithID(cust.getProperty("OkBtn"), ElementsName.Ok_Button_Inspection_Form);
         clickOn(submitButton, ElementsName.Ok_Button_Inspection_Form);
         addLog(Status.INFO, "Clicked on Ok button");
     }
@@ -126,11 +137,16 @@ public class InspectionScreen extends BaseScreen {
     }
 
     public boolean isServiceOrderSuccessMessageDisplayed() throws Exception {
-        WebElement successServiceOrderMessage = waitForElementWithXPATH(cust.getProperty("successServiceOrderMessage"), ElementsName.SuccessServiceOrderMessage);
-        addLog(Status.INFO, "Success Service order Popup is displayed");
-        return successServiceOrderMessage.isDisplayed();
+    waitFor(20000);
+        try {
+            WebElement ele = getDriver().findElement(By.xpath(
+                    cust.getProperty("successServiceOrderMessage")));
+            return ele.isDisplayed();
+        } catch (Exception e) {
+            addLog(Status.INFO, "Success service order message not displayed");
+            return false;
+        }
     }
-
     public String getServiceOrderNumber() throws Exception {
         waitFor(5000);
         WebElement successServiceOrderMessage = waitForElementWithXPATH(cust.getProperty("successServiceOrderMessage"), ElementsName.SuccessServiceOrderMessage);

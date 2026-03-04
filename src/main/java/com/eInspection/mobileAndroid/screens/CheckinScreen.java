@@ -54,7 +54,7 @@ public class CheckinScreen extends BaseScreen {
     }
 
     public void clickOkButton() throws Exception {
-        WebElement submitButton = waitForElementWithXPATH(cust.getProperty("OkButton"), ElementsName.Ok_Button_Inspection_Form);
+        WebElement submitButton = waitForElementWithID(cust.getProperty("OkButton"), ElementsName.Ok_Button_Inspection_Form);
         clickOn(submitButton, ElementsName.Ok_Button_Inspection_Form);
         addLog(Status.INFO, "Clicked on Ok button");
     }

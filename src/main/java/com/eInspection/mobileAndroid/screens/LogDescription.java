@@ -24,6 +24,9 @@ public class LogDescription {
     }
 
     public class CheckinActivityTestLogs {
+        public static final String DELETE_ACTIVITY_FORM_SUCCESSFUL ="Activity form deleted successfully";
+        public static final String DELETE_ACTIVITY_FORM_FAILED = "Failed to delete activity form";
+
         public final String VERIFY_CHECKIN_ACTIVITY_TEST_START = "Verify Checkin Activity Test started";
         public final String ACTIVITY_FORM_SUCCESSFUL = "Activity form submitted successfully";
         public final String ACTIVITY_FORM_FAILED = "Failed to submit activity";

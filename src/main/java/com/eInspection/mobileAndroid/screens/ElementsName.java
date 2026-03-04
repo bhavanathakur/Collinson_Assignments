@@ -269,4 +269,5 @@ public class ElementsName extends BaseScreen {
     public static String Continue_Btn="Continue Button on My transactions screen";
     public static String Vertical_Icon="Vertical Icon on My transactions screen";
     public static String Delete_Btn="Delete Button on My transactions screen";
+    public static String Transaction_Id="Transaction Id on My transactions screen";
 }

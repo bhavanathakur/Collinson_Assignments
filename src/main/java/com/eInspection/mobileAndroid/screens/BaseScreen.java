@@ -581,7 +581,42 @@ public class BaseScreen {
             addLog(Status.FAIL, "Test failed because actual value [" + actual + "] does not match expected value [" + expected + "]," + failMessage + "");
         }
     }
+    public WebElement waitForDisplayedElement(String locator, String elementName, String element) {
 
+        try {
+            WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(Constants.EXPLICIT_WAIT));
+            WebElement ele = null;
+
+            if (locator.equals("accessibility id")) {
+                ele = wait.until(ExpectedConditions.elementToBeClickable(AppiumBy.accessibilityId(element)));
+
+            } else if (locator.equals("iOSClassChain")) {
+                ele = wait.until(ExpectedConditions.visibilityOfElementLocated(AppiumBy.iOSClassChain(element)));
+
+            } else if (locator.equals("xpath")) {
+                ele = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(element)));
+
+            } else if (locator.equals("name")) {
+                ele = wait.until(ExpectedConditions.visibilityOfElementLocated(By.name(element)));
+
+            } else if (locator.equals("predicate string")) {
+                ele = wait.until(ExpectedConditions.visibilityOfElementLocated(AppiumBy.iOSNsPredicateString(element)));
+
+            } else if (locator.equals("Class name")) {
+                ele = wait.until(ExpectedConditions.visibilityOfElementLocated(AppiumBy.className(element)));
+            }
+
+            addLog(Status.PASS, elementName + " is displayed");
+            return ele;
+
+        } catch (TimeoutException e) {
+
+            addLog(Status.INFO, elementName + " is NOT displayed (timeout reached)");
+
+            // do not throw exception so execution continues
+            return null;
+        }
+    }
     public void scrollBySmallAmount() {
         ((JavascriptExecutor) getDriver()).executeScript(
                 "mobile: scrollGesture",

@@ -73,8 +73,8 @@ public class AttachMediaScreen extends BaseScreen {
         return syncedIcon.isDisplayed();
     }
 
-    public void uploadImageAndVideo() throws Exception {
-       clickImageTab();
+    public void uploadImageAndVideo() throws Exception{
+        clickImageTab();
      clickGalleryIcon();
      selectFile();
      clickAddButton();

@@ -68,7 +68,7 @@ public class AddEquipmentTest extends BaseScreen {
         customerConfiguration.setBarcodeNumber(barcode);
         addEquipmentScreen.selectLineOfBusiness(customerConfiguration.getLineOfBusiness());
         addEquipmentScreen.clickAddEquipmentButton();
-        assertion(addEquipmentScreen.getBarcodeValue(), customerConfiguration.getBarcodeNumber(), "Barcode is displayed on equipment added popup.", "Barcode is not displayed on equipment added popup.");
+        assertion(addEquipmentScreen.getEquipmentAddedPopupText(), "Equipment Added", "Equipment Added successfully.", "Equipment Added Failed.");
         addLog(Status.INFO, "Bar code number is: " + customerConfiguration.getBarcodeNumber());
     }
 

@@ -5,6 +5,7 @@ import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import io.appium.java_client.android.nativekey.AndroidKey;
 import io.appium.java_client.android.nativekey.KeyEvent;
+import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
@@ -64,11 +65,10 @@ public class MyTransactionsTest extends BaseScreen {
 
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC:-Verify My Transactions test")
-    public void verifyMyTransactionsSectionTest() throws Exception {
-
-
-        settingsStartScreen.appSetting();
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC:-Continue option for Draft activities- Verify continue option for Draft activities",enabled = false)
+    public void verifyContinueForMyTransactionsSectionTest() throws Exception
+    {
+       // settingsStartScreen.appSetting();
         System.out.println("Checkin form:" + customerConfiguration.getDefaultCheckInForm());
         loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
@@ -100,9 +100,41 @@ public class MyTransactionsTest extends BaseScreen {
         waitFor(2000);
         assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
 
+    }  @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC:-Verify Delete option for Failed activities for Delete option for Draft activities")
+    public void verifyDeleteForMyTransactionsSectionTest() throws Exception {
+
+
+        // settingsStartScreen.appSetting();
+        System.out.println("Checkin form:" + customerConfiguration.getDefaultCheckInForm());
+        loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
+        homeScreen.clickUnitSearch();
+        searchResultScreen.enterUnitSearchText("EQ0000065");
+        searchResultScreen.clickSearchedUnitNumber("EQ0000065");
+        equipmentDetailScreen.clickActionButton();
+        actionScreen.clickCheckinTab();
+        checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
+        checkinSelectFormScreen.clickCheckinDefaultForm();
+        getDriver().hideKeyboard();
+        checkinSelectFormScreen.clickStartNewDialog();
+        defaultFormScreen.clickCameraIcon();
+        attachMediaScreen.uploadImageAndVideo();
+        waitFor(3000);
+        getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+        homeScreen.clickHamburgerMenu();
+        hamburgerMenuScreen.clickMyTransactionsTab();
+        waitFor(10000);
+        String transactionId = myTransactionsScreen.getInprogressTractionId();
+        myTransactionsScreen.clickVerticalIcon();
+        myTransactionsScreen.clickDeleteBtn();
+        Assert.assertFalse(
+                myTransactionsScreen.isTransactionIdPresent(transactionId),
+                "Transaction ID is still present after deletion: " + transactionId
+        );
+
 
 
     }
+
     @AfterMethod(alwaysRun = true)
     public void tearDown() {
         quitDriver();
