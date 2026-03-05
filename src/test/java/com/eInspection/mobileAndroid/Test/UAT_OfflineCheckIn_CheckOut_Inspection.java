@@ -34,6 +34,7 @@ public class UAT_OfflineCheckIn_CheckOut_Inspection extends BaseScreen {
     EquipmentHistoryScreen equipmentHistoryScreen;
     SearchResultScreen searchResultScreen;
     InspectionSelectFormScreen inspectionSelectFormScreen;
+    CheckoutSelectFormScreen checkoutSelectFormScreen;
 
     public UAT_OfflineCheckIn_CheckOut_Inspection() {
         super();
@@ -61,10 +62,11 @@ public class UAT_OfflineCheckIn_CheckOut_Inspection extends BaseScreen {
         equipmentHistoryScreen = new EquipmentHistoryScreen();
         searchResultScreen = new SearchResultScreen();
         inspectionSelectFormScreen =new InspectionSelectFormScreen();
+        checkoutSelectFormScreen=new CheckoutSelectFormScreen();
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC05:-Verify Checkin Activity Test")
-    public void verifyCheckinActivityTest() throws Exception {
+    @Test(priority = 0, description = "TC05:-Verify Checkin Activity Test")
+    public void verifyOfflineCheckInCheckOutInspectionTest() throws Exception {
         addLog(Status.INFO, checkinActivityTestLogs.VERIFY_CHECKIN_ACTIVITY_TEST_START);
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             //Login
@@ -98,7 +100,7 @@ public class UAT_OfflineCheckIn_CheckOut_Inspection extends BaseScreen {
             defaultFormScreen.clickOkButton();
             waitFor(30000);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
-
+            addLog(Status.INFO, "Verify Inspection activity Test Started");
             //inspection activity
             equipmentDetailScreen.clickActionButton();
             actionScreen.clickInspectionTab();
@@ -125,8 +127,38 @@ public class UAT_OfflineCheckIn_CheckOut_Inspection extends BaseScreen {
             waitFor(2000);
             assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
             defaultFormScreen.clickOkButton();
+            waitFor(30000);
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+            addLog(Status.INFO, "Verify CheckOut activity Test Started");
 
-
+            //Checkout activity
+            equipmentDetailScreen.clickActionButton();
+            waitFor(2000);
+            actionScreen.clickCheckoutTab();
+            waitFor(2000);
+            checkoutSelectFormScreen.searchCheckoutDefaultForm(customerConfiguration.getDefaultCheckOutForm());
+            checkoutSelectFormScreen.clickCheckoutDefaultForm();
+            checkoutSelectFormScreen.clickStartNewDialog();
+            defaultFormScreen.clickCameraIcon();
+            attachMediaScreen.clickImageTab();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickAddButton();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickAddButton();
+            attachMediaScreen.clickVideoTab();
+            attachMediaScreen.clickGalleryIcon();
+            attachMediaScreen.selectFile();
+            attachMediaScreen.clickAddButton();
+            waitFor(3000);
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+            waitFor(3000);
+            defaultFormScreen.clickSignatureTab();
+            defaultFormScreen.performActivitySignature();
+            waitFor(2000);
+            assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
+            defaultFormScreen.clickOkButton();
         }
     }
 

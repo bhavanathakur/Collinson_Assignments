@@ -515,24 +515,25 @@ public class BaseScreen {
     public boolean isEndOfPage(String pageSource) {
         return pageSource.equals(getDriver().getPageSource());
     }
+
+
     public void scrollTillEndOfScreen() {
-        String previousPageSource = "";
-        String currentPageSource = getDriver().getPageSource();
 
-        while (!currentPageSource.equals(previousPageSource)) {
+        boolean canScrollMore = true;
 
-            previousPageSource = currentPageSource;
+        while (canScrollMore) {
 
-            ((JavascriptExecutor) getDriver()).executeScript("mobile: scrollGesture", ImmutableMap.of(
-                    "left", 100,
-                    "top", 400,
-                    "width", 300,
-                    "height", 600,
-                    "direction", "down",
-                    "percent", 0.85
-            ));
-
-            currentPageSource = getDriver().getPageSource();
+            canScrollMore = (Boolean) ((JavascriptExecutor) getDriver()).executeScript(
+                    "mobile: scrollGesture",
+                    ImmutableMap.of(
+                            "left", 100,
+                            "top", 100,
+                            "width", 800,
+                            "height", 1200,
+                            "direction", "down",
+                            "percent", 0.8
+                    )
+            );
         }
     }
 

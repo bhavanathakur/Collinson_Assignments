@@ -60,7 +60,7 @@ public class UAT_CreateServiceOrder_RegnerateServiceOrderTest extends BaseScreen
     }
 
     @Test(priority = 0, description = "Verify Create Service order and Regenerate Service Order Test")
-    public void verifyCreateServiceOrderTest() throws Exception {
+    public void verifyCreateAndRegenerateServiceOrderTest() throws Exception {
         addLog(Status.INFO, createServiceOrderTestLogs.VERIFY_SERVICE_ORDER_TEST_START);
         //Login
         settingsStartScreen.appSetting();
@@ -86,6 +86,7 @@ public class UAT_CreateServiceOrder_RegnerateServiceOrderTest extends BaseScreen
             inspectionScreen.clickOkButton();
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             //Regenerate Service Order
+            addLog(Status.INFO, "Verify Regenerate Service Order Test Started");
             equipmentDetailScreen.clickActionButton();
             actionScreen.clickInspectionTab();
             inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
