@@ -4,6 +4,8 @@ import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
+import io.appium.java_client.android.nativekey.AndroidKey;
+import io.appium.java_client.android.nativekey.KeyEvent;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
@@ -77,6 +79,16 @@ public class UAT_RentalUnit_VerifyPurposeTest extends BaseScreen {
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText(customerConfiguration.getRentalUnitNumber());
         searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getRentalUnitNumber());
+        equipmentDetailScreen.clickActionButton();
+        actionScreen.clickCheckinTab();
+        checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
+        checkinSelectFormScreen.clickCheckinDefaultForm();
+        getDriver().hideKeyboard();
+        checkinSelectFormScreen.clickStartNewDialog();
+        defaultFormScreen.clickLinkedIdHeader();
+        //defaultFormScreen.clickPurposeDropdown();
+        softAssertion(defaultFormScreen.getDemoRentalDropdownText(), prop.getProperty("demo_rental_dropdown"), "Passed, Demo/Rental dropdown text match", "Demo/Rental dropdown text mismatch.", softAssert);
+        getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
         scrollToLastElement();
         String initialRentalLineStatus = equipmentDetailScreen.getOwnershipStatus();
         System.out.println("Rental line status : " + initialRentalLineStatus);
@@ -104,7 +116,8 @@ public class UAT_RentalUnit_VerifyPurposeTest extends BaseScreen {
             String updatedRentalLineStatus = equipmentDetailScreen.getOwnershipStatus();
             System.out.println("Rental line status : " + updatedRentalLineStatus);
             scrollGesture("Model");
-            if (updatedRentalLineStatus.equals("Delivery")) {
+            if (updatedRentalLineStatus.equals("Delivery"))
+            {
                 addLog(Status.INFO, "Starting Check-in activity");
                 rentalActivityMethods.rentalCheckinActivity();
                 if ((customerConfiguration.updateRentContractLineToggle()).equals("OFF")) {
@@ -120,6 +133,7 @@ public class UAT_RentalUnit_VerifyPurposeTest extends BaseScreen {
                     System.out.println("Invalid flag provided from sheet");
                 }
             }
+
         }
 
 

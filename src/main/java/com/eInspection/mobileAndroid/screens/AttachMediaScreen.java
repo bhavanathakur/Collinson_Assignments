@@ -73,9 +73,72 @@ public class AttachMediaScreen extends BaseScreen {
         return syncedIcon.isDisplayed();
     }
 
+    public void verifyDismissButton() throws Exception {
+        try {
+            WebElement dismissButton = waitForElementWithXPATH(cust.getProperty("dismissButton"), ElementsName.Dismiss_Button);
+            clickOn(dismissButton, ElementsName.Dismiss_Button);
+            addLog(Status.INFO, "Clicked Dismiss Button");
+        } catch (NoSuchElementException e) {
+            addLog(Status.INFO, "Dismiss button not displayed. Element not found.");
+        } catch (Exception e) {
+            addLog(Status.INFO, "Dismiss button not displayed.");
+        }
+
+    }
+
+    public void clickCaptureVideoIcon(){
+
+
+        try {
+                WebElement captureVideoIcon = waitForElementWithID(cust.getProperty("captureVideo"), ElementsName.Capture_Video_Icon);
+                clickOn(captureVideoIcon, ElementsName.Capture_Video_Icon);
+                addLog(Status.INFO, "Clicked on Capture Video icon");
+            } catch (NoSuchElementException e) {
+                addLog(Status.INFO, "Capture Video icon not displayed. Element not found.");
+            } catch (Exception e) {
+                addLog(Status.INFO, "Capture Video icon not displayed.");
+            }
+    }
+
+
+    public void clickCaptureImageIcon() throws Exception {
+        WebElement captureImageIcon = waitForElementWithID(cust.getProperty("capturePhoto"), ElementsName.Capture_Image_Icon);
+        clickOn(captureImageIcon, ElementsName.Capture_Image_Icon);
+        addLog(Status.INFO, "Clicked on Capture Image icon");
+    }
+
+    public void clickFirstGeneralPhoto()
+    {
+        try {
+            WebElement firstGeneralPhoto = waitForElementWithID(cust.getProperty("firstGeneralPhoto"), ElementsName.First_General_Photo);
+            clickOn(firstGeneralPhoto, ElementsName.First_General_Photo);
+            addLog(Status.INFO, "Clicked on First General Photo");
+        } catch (NoSuchElementException e) {
+            addLog(Status.INFO, "First General Photo not displayed. Element not found.");
+        } catch (Exception e) {
+            addLog(Status.INFO, "First General Photo not displayed.");
+        }
+
+
+    }
+
+
+    public void clickCameraOption()
+    {
+        WebElement cameraOption = waitForElementWithID(cust.getProperty("cameraOption"), ElementsName.Capture_Image_Icon);
+        clickOn(cameraOption, ElementsName.Capture_Image_Icon);
+        addLog(Status.INFO, "Clicked on Capture Image icon");
+
+
+    }
+
+
+
+
     public void uploadImageAndVideo() throws Exception{
         clickImageTab();
      clickGalleryIcon();
+        verifyDismissButton();
      selectFile();
      clickAddButton();
      clickGalleryIcon();

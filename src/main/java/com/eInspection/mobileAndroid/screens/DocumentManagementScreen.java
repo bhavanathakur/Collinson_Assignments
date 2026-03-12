@@ -89,6 +89,17 @@ public class DocumentManagementScreen extends BaseScreen{
 
     }
 
+public boolean isPencilIconDisplayed(){
+
+    try {
+        WebElement pencilIconElement = waitForElementWithXPATH(cust.getProperty("editButton"), ElementsName.Pencil_Icon);
+        return pencilIconElement.isDisplayed();
+    } catch (TimeoutException | NoSuchElementException e) {
+        return false; // return false instead of throwing
+    }
+}
+
+
 //
 //
 //    public void selectRadioButton()

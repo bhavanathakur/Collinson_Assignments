@@ -52,7 +52,7 @@ public class SearchResultScreen extends BaseScreen {
     public List<String> getRecordsMatchesSimple(String prefix) throws Exception {
 
         // 1. Search the prefix
-        WebElement unitSearch = waitForElementWithID(cust.getProperty("search"),ElementsName.Unit_Search_Text);
+        WebElement unitSearch = waitForElementWithID(cust.getProperty("search"), ElementsName.Unit_Search_Text);
         clickOn(unitSearch, ElementsName.Unit_Search_Text);
 
         unitSearch.clear();
@@ -62,49 +62,44 @@ public class SearchResultScreen extends BaseScreen {
         Thread.sleep(1500);
 
 
-        List<WebElement> serialRows = getDriver().findElements(
-                AppiumBy.xpath("//*[contains(@text,'Serial # :')]")
+        List<WebElement> rows = getDriver().findElements(
+                AppiumBy.xpath("//*[contains(@text,'Serial #') or contains(@text,'Unit #')]")
         );
 
-        addLog(Status.INFO, "Visible Serial Rows: " + serialRows.size());
+        addLog(Status.INFO, "Visible Serial/Unit Rows: " + rows.size());
 
         List<String> matches = new ArrayList<>();
 
-        for (WebElement row : serialRows) {
-            String fullText = row.getText(); // e.g., "Serial # : CAT0012"
-            String serial = fullText.replace("Serial # :", "").trim();
+        for (WebElement row : rows) {
+            String fullText = row.getText();   // e.g. "Serial # : CAT0012" OR "Unit # : CAT0012"
 
-            if (serial.startsWith(prefix)) {
-                matches.add(serial);
+            String number = fullText
+                    .replace("Serial # :", "")
+                    .replace("Unit # :", "")
+                    .trim();
+
+            if (number.startsWith(prefix)) {
+                matches.add(number);
             }
         }
 
-        addLog(Status.INFO, "Matching serials: " + matches);
+        addLog(Status.INFO, "Matching numbers: " + matches);
         return matches;
     }
-
     public void clickOnMatchedRecord(String value) throws Exception {
 
-        String targetTextSerial = "Serial # : " + value;
-        String targetTextUnit = "Unit # : " + value;
-
-        System.out.println(targetTextSerial);
         addLog(Status.INFO, "Searching for record: " + value);
 
-        // XPath using text match for serial or unit
-        String xpath = "//*[contains(@text,'" + targetTextSerial + "') or contains(@text,'" + targetTextUnit + "')]";
+        String xpath = "//android.widget.TextView[contains(@text,'" + value + "')]";
 
         System.out.println(xpath);
-        // Wait for matching element
-        WebElement match = waitForElementWithXPATH(xpath, ElementsName.Searched_Unit_Number);
 
-        // Click on the card parent so whole row is selected
+        WebElement match = waitForElementWithXPATH(xpath, ElementsName.Searched_Unit_Number);
 
         clickOn(match, ElementsName.Searched_Unit_Number);
 
         addLog(Status.PASS, "Clicked on matching record: " + value);
     }
-
 
     public void enterUnitSearchText(String unitSearchText) throws Exception {
         WebElement unitSearch = waitForElementWithID(cust.getProperty("search"), ElementsName.Unit_Search_Text);

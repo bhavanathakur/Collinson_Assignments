@@ -3,7 +3,6 @@ package com.eInspection.mobileAndroid.Test;
 import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
-import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
 import io.appium.java_client.android.nativekey.AndroidKey;
 import io.appium.java_client.android.nativekey.KeyEvent;
 import org.testng.annotations.BeforeMethod;
@@ -14,7 +13,7 @@ import org.testng.asserts.SoftAssert;
 import java.lang.reflect.Method;
 
 @Listeners(ExtentReportListener.class)
-public class UAT_OfflineCheckIn_CheckOut_Inspection extends BaseScreen {
+public class UAT_CheckIn_CheckOut_Inspection extends BaseScreen {
 
     SettingsStartScreen settingsStartScreen;
     LoginScreen loginScreen;
@@ -36,7 +35,7 @@ public class UAT_OfflineCheckIn_CheckOut_Inspection extends BaseScreen {
     InspectionSelectFormScreen inspectionSelectFormScreen;
     CheckoutSelectFormScreen checkoutSelectFormScreen;
 
-    public UAT_OfflineCheckIn_CheckOut_Inspection() {
+    public UAT_CheckIn_CheckOut_Inspection() {
         super();
     }
 
@@ -70,7 +69,7 @@ public class UAT_OfflineCheckIn_CheckOut_Inspection extends BaseScreen {
         addLog(Status.INFO, checkinActivityTestLogs.VERIFY_CHECKIN_ACTIVITY_TEST_START);
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             //Login
-            settingsStartScreen.appSetting();
+        //    settingsStartScreen.appSetting();
             System.out.println("Checkin form:" + customerConfiguration.getDefaultCheckInForm());
             loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
             homeScreen.clickUnitSearch();
@@ -91,7 +90,6 @@ public class UAT_OfflineCheckIn_CheckOut_Inspection extends BaseScreen {
             defaultFormScreen.clickTextBoxField();
             defaultFormScreen.clickAttachMediaButton();
             attachMediaScreen.uploadImageAndVideo();
-            waitFor(3000);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();

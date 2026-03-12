@@ -30,6 +30,11 @@ public class HomeScreen extends BaseScreen {
         addLog(Status.INFO, "Clicked Unit Search tab");
     }
 
+    public void clickCustomerSearch() throws Exception {
+        WebElement customerSearchTab = waitForElementWithXPATH(cust.getProperty("customerSearchTab"), ElementsName.Customer_Search_Tab);
+        clickOn(customerSearchTab, ElementsName.Customer_Search_Tab);
+        addLog(Status.INFO, "Clicked Customer Search tab");
+    }
     public void clickBarcodeScan() throws Exception {
         WebElement barcodeScan = waitForElementWithXPATH(cust.getProperty("barcodeScan"), ElementsName.Barcode_Scan_tab);
         clickOn(barcodeScan, ElementsName.Barcode_Scan_tab);

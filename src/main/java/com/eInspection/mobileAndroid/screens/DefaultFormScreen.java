@@ -50,6 +50,13 @@ public class DefaultFormScreen extends BaseScreen {
         addLog(Status.INFO, "Clicked on TextBox Tab");
     }
 
+    public void clickExpandButton() throws Exception {
+        WebElement expandButton = waitForElementWithID(cust.getProperty("expandButton"), ElementsName.Header_Expand_Button);
+        clickOn(expandButton, ElementsName.Header_Expand_Button);
+        addLog(Status.INFO, "Clicked on Header Expand Button");
+    }
+
+
 
 
     public void clickHeaderExpandButton() throws Exception {
@@ -219,7 +226,7 @@ public class DefaultFormScreen extends BaseScreen {
 
     public void clickLinkedIdHeader() throws Exception {
         waitFor(2000);
-        scrollToText("Linked ID");
+        scrollTillEndOfScreen();
         WebElement linkedIdTab = waitForElementWithXPATH(cust.getProperty("linkedIdTab"), ElementsName.LinkedId_Tab);
         clickOn(linkedIdTab, ElementsName.LinkedId_Tab);
         addLog(Status.INFO, "Clicked on LinkedId Tab");
