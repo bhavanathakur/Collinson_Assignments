@@ -277,4 +277,12 @@ public class ElementsName extends BaseScreen {
     public static String First_General_Photo="First General Photo on Attach Media screen";
     public static String Pencil_Icon="Pencil Icon on Equipment Details screen";
     public static String Customer_Search_Tab="Customer Search Tab on Home Screen";
+    public static String Sync_Language_Button="Sync Language Button on General Settings screen";
+
+    public static String Notifications_Button="Notifications Button on General Settings screen";
+    public static String Location_Button="Location Button on General Settings screen";
+    public static String Offline_Mode_Button="Offline Mode Button on General Settings screen";
+    public static String Dark_Mode_Button="Dark Mode Button on General Settings screen";
+    public static String Rent_Ready_Value="Rent Ready Value on Equipment Details screen";
+    public static String Rent_Ready_Toggle="Rent Ready Toggle on Equipment Details screen";
 }

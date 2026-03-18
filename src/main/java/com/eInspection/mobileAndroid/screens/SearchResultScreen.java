@@ -48,7 +48,6 @@ public class SearchResultScreen extends BaseScreen {
         addLog(Status.INFO, "Clicked add New Equipment Radio Button.");
     }
 
-
     public List<String> getRecordsMatchesSimple(String prefix) throws Exception {
 
         // 1. Search the prefix
@@ -58,24 +57,26 @@ public class SearchResultScreen extends BaseScreen {
         unitSearch.clear();
         sendKeys(unitSearch, prefix, ElementsName.Unit_Search_Text);
         addLog(Status.INFO, "Typed prefix: " + prefix);
+
         getDriver().hideKeyboard();
         Thread.sleep(1500);
 
-
+        // Updated XPath
         List<WebElement> rows = getDriver().findElements(
-                AppiumBy.xpath("//*[contains(@text,'Serial #') or contains(@text,'Unit #')]")
+                AppiumBy.xpath("//*[contains(@text,'Serial #') or contains(@text,'Unit #') or contains(@text,'Customer ID')]")
         );
 
-        addLog(Status.INFO, "Visible Serial/Unit Rows: " + rows.size());
+        addLog(Status.INFO, "Visible Serial/Unit/Customer Rows: " + rows.size());
 
         List<String> matches = new ArrayList<>();
 
         for (WebElement row : rows) {
-            String fullText = row.getText();   // e.g. "Serial # : CAT0012" OR "Unit # : CAT0012"
+            String fullText = row.getText();
 
             String number = fullText
                     .replace("Serial # :", "")
                     .replace("Unit # :", "")
+                    .replace("Customer ID :", "")
                     .trim();
 
             if (number.startsWith(prefix)) {
@@ -86,11 +87,13 @@ public class SearchResultScreen extends BaseScreen {
         addLog(Status.INFO, "Matching numbers: " + matches);
         return matches;
     }
+
     public void clickOnMatchedRecord(String value) throws Exception {
 
         addLog(Status.INFO, "Searching for record: " + value);
 
-        String xpath = "//android.widget.TextView[contains(@text,'" + value + "')]";
+        String xpath = "//android.widget.TextView[contains(@text,'" + value + "') and " +
+                "(contains(@text,'Serial') or contains(@text,'Unit') or contains(@text,'Customer ID'))]";
 
         System.out.println(xpath);
 

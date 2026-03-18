@@ -36,6 +36,7 @@ public class UAT_RentalUnit_VerifyPurposeTest extends BaseScreen {
     CheckoutSelectFormScreen checkoutSelectFormScreen;
     RentalActivityMethods rentalActivityMethods;
     SoftAssert softAssert;
+    CycleCountScreen cycleCountScreen;
 
 
     public UAT_RentalUnit_VerifyPurposeTest() {
@@ -67,10 +68,11 @@ public class UAT_RentalUnit_VerifyPurposeTest extends BaseScreen {
         rentalActivityMethods = new RentalActivityMethods();
         softAssert = new SoftAssert();
         checkinActivityTestLogs = new LogDescription().new CheckinActivityTestLogs();
+        cycleCountScreen = new CycleCountScreen();
     }
 
     //    retryAnalyzer = RetryAnalyzer.class
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC26:-Verify Rental Unit Activity Test")
+    @Test(priority = 0, description = "TC26:-Verify Rental Unit Activity Test")
     public void verifyRentalUnit_VerifyPurposeTest() throws Exception {
 
         //Login
@@ -85,10 +87,14 @@ public class UAT_RentalUnit_VerifyPurposeTest extends BaseScreen {
         checkinSelectFormScreen.clickCheckinDefaultForm();
         getDriver().hideKeyboard();
         checkinSelectFormScreen.clickStartNewDialog();
-        defaultFormScreen.clickLinkedIdHeader();
-        //defaultFormScreen.clickPurposeDropdown();
+        defaultFormScreen.clickHeaderTab();
+        defaultFormScreen.clickPurposeDropdown();
         softAssertion(defaultFormScreen.getDemoRentalDropdownText(), prop.getProperty("demo_rental_dropdown"), "Passed, Demo/Rental dropdown text match", "Demo/Rental dropdown text mismatch.", softAssert);
         getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+        waitFor(5000);
+      cycleCountScreen.clickBackBtn();
+        waitFor(1500);
+        cycleCountScreen.clickBackBtn();
         scrollToLastElement();
         String initialRentalLineStatus = equipmentDetailScreen.getOwnershipStatus();
         System.out.println("Rental line status : " + initialRentalLineStatus);

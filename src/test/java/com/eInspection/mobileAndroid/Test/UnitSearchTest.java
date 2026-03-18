@@ -52,7 +52,7 @@ public class UnitSearchTest extends BaseScreen {
     public void verifyUnitSearchTest() throws Exception {
         ((JavascriptExecutor) getDriver()).executeScript("lambda-name= Validate the Unit# search criteria");
 
-      //  settingsStartScreen.appSetting();
+        //  settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
 
@@ -65,8 +65,7 @@ public class UnitSearchTest extends BaseScreen {
         } else {
             addLog(Status.INFO, "❌ E00000202 not found in list: " + units);
         }
-
-        }
+    }
 
 
     @AfterMethod(alwaysRun = true)

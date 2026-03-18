@@ -355,7 +355,51 @@ public class BaseScreen {
         }
     }
 
+    public boolean isElementPresent(String locatorType, String elementName, String locatorProperty) {
 
+        try {
+
+            String locator = cust.getProperty(locatorProperty);
+            WebElement element = null;
+
+            switch (locatorType.toLowerCase()) {
+
+                case "id":
+                    element = wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.id(locator)));
+                    break;
+
+                case "accessibilityid":
+                    element = wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.accessibilityId(locator)));
+                    break;
+
+                case "xpath":
+                    element = wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.xpath(locator)));
+                    break;
+
+                case "androiduiautomator":
+                    element = wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.androidUIAutomator(locator)));
+                    break;
+
+                case "classname":
+                    element = wait.until(ExpectedConditions.presenceOfElementLocated(AppiumBy.className(locator)));
+                    break;
+
+                default:
+                    addLog(Status.FAIL, "Unsupported locator type: " + locatorType);
+                    return false;
+            }
+
+            if (element.isDisplayed()) {
+                addLog(Status.PASS, elementName + " is displayed");
+                return true;
+            }
+
+        } catch (Exception e) {
+            addLog(Status.FAIL, elementName + " is not present");
+        }
+
+        return false;
+    }
 
     public void waitForPageLoadAndClick(By loaderLocator, WebElement elementToClick, int timeoutSeconds) {
 

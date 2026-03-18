@@ -107,6 +107,8 @@ public class UAT_ValidateDocumentManagement_BarcodeUpdate extends BaseScreen {
         SoftAssert softAssert1 = new SoftAssert();
         softAssert1.assertTrue(attachMediaScreen.verifySyncedIcon());
         waitFor(8000);
+
+        getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
         String barcodeValue=equipmentDetailScreen.getBarcodeValue();
         System.out.println("barcode: "+ barcodeValue);
         equipmentDetailScreen.clickBarcodeScanButton();

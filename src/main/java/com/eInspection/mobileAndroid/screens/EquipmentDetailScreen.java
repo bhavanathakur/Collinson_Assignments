@@ -27,6 +27,27 @@ public class EquipmentDetailScreen extends BaseScreen {
 
     }
 
+    public void switchRentReady() {
+        try {
+            WebElement offToggle = waitForElementWithID( cust.getProperty("offButton"),ElementsName.Rent_Ready_Toggle);
+            offToggle.click();
+            addLog(Status.INFO, "✅ Toggled Rent Ready to ON");
+            System.out.println("✅ Toggled Rent Ready to ON");
+        } catch (NoSuchElementException e) {
+            addLog(Status.INFO, "ℹ️ Rent Ready already ON");
+            System.out.println("✅ Toggled Rent Ready to ON");
+        }
+    }
+
+    public String getRentReadyValue(){
+
+        WebElement rentReadyElement= waitForElementWithID(cust.getProperty("rentReadyValue"), ElementsName.Rent_Ready_Value);
+        String rentReadyValue = rentReadyElement.getAttribute("checked");
+        System.out.println("Rent ready value is : " + rentReadyValue);
+        return  rentReadyValue;
+
+    }
+
     public String getBarcodeValue(){
         WebElement barcodeValue = waitForElementWithID(cust.getProperty("barcodeNumberTextBox"), ElementsName.Barcode_Code_Value);
         return  barcodeValue.getText();

@@ -15,7 +15,7 @@ public class HomeScreenSettings extends BaseScreen {
     }
 
     public void clickGeneralSettingsTab() throws Exception {
-        WebElement generalSettingsTab = waitForElementWithID(cust.getProperty("generalSettings"), ElementsName.General_Settings_Tab);
+        WebElement generalSettingsTab = waitForElementWithXPATH(cust.getProperty("generalSettingsOption"), ElementsName.General_Settings_Tab);
         clickOn(generalSettingsTab, ElementsName.General_Settings_Tab);
         addLog(Status.INFO, "Clicked  General Settings Tab");
     }
@@ -88,6 +88,29 @@ public class HomeScreenSettings extends BaseScreen {
         String successString = OfflineDataSyncMessage.getText();
         return successString;
     }
+
+
+
+    public boolean isSyncLanguageButtonPresent() {
+        return isElementPresent("xpath", ElementsName.Sync_Language_Button, "syncBtn");
+    }
+
+    public boolean isNotificationsButtonPresent() {
+        return isElementPresent("xpath", ElementsName.Notifications_Button, "notificationToggle");
+    }
+
+    public boolean isLocationButtonPresent() {
+        return isElementPresent("xpath", ElementsName.Location_Button, "locationToggle");
+    }
+
+    public boolean isOfflineModeButtonPresent() {
+        return isElementPresent("xpath", ElementsName.Offline_Mode_Button, "offlineModeToggleSettings");
+    }
+
+    public boolean isDarkModeButtonPresent() {
+        return isElementPresent("xpath", ElementsName.Dark_Mode_Button, "darkModeToggle");
+    }
+
 }
 
 

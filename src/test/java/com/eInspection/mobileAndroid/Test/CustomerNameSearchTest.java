@@ -64,8 +64,8 @@ public class CustomerNameSearchTest extends BaseScreen {
         List<String> units = searchResultScreen.getRecordsMatchesSimple("C0000000");
         System.out.println("Visible units: " + units);
 
-        if (units.contains("C00000001")) {
-            searchResultScreen.clickOnMatchedRecord("C00000001");
+        if (units.contains("C00000002")) {
+            searchResultScreen.clickOnMatchedRecord("C00000002");
         } else {
             addLog(Status.INFO, "❌ Record not found in list: " + units);
         }
