@@ -82,7 +82,7 @@ public class UAT_Unit_Customer_SerialSearchTest extends BaseScreen
         getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
         waitFor(1500);
         getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
-        
+
         homeScreen.clickCustomerSearch();
         List<String> customers = searchResultScreen.getRecordsMatchesSimple("C0000000");
         System.out.println("Visible units: " + units);
