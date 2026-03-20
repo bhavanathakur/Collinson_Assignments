@@ -36,7 +36,7 @@
                 <configuration>
                     <suiteXmlFiles>
 <!--                        <suiteXmlFile>${suiteFile}</suiteXmlFile>-->
-                        <suiteXmlFile>src/test/suites/${customerName}.xml</suiteXmlFile>
+                        <suiteXmlFile>src/test/java/suites/${suiteXmlFile}</suiteXmlFile>
                     </suiteXmlFiles>
                 </configuration>
             </plugin>
