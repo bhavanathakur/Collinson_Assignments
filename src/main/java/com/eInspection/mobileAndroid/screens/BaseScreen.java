@@ -2,6 +2,7 @@ package com.eInspection.mobileAndroid.screens;
 
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
+import com.eInspection.mobileAndroid.utils.AppleModelSplitter;
 import com.eInspection.mobileAndroid.utils.ExcelReader;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.google.common.collect.ImmutableMap;
@@ -45,7 +46,7 @@ public class BaseScreen {
     public static String deviceName;
     public static String customerName;
     public static String environment;
-    public static Boolean invokeByClient = false;
+    public static Boolean invokeByClient = true;
     public static String failureMessage;
     static ExcelReader reader;
     static WebDriverWait wait;
@@ -67,6 +68,7 @@ public class BaseScreen {
             cust.load(cu);
             if (invokeByClient) {
                 customerName = System.getProperty("customer", prop.getProperty("customer"));
+                deviceName = AppleModelSplitter.splitModelName(deviceName);
                 deviceName = System.getProperty("device", prop.getProperty("device"));
             } else {
                 customerName = "Alpha_3.5";

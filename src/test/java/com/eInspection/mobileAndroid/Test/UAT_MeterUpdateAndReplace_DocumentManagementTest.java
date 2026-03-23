@@ -60,8 +60,8 @@ public class UAT_MeterUpdateAndReplace_DocumentManagementTest extends BaseScreen
 
 
     @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC21:-Validate Meter Flag, update and replace meter value test")
-    public void verifyMeterUpdateTest() throws Exception {
-
+    public void verifyMeterUpdateTest() throws Exception
+    {
         loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
         searchResultScreen.enterUnitSearchText("EQ0000109");
