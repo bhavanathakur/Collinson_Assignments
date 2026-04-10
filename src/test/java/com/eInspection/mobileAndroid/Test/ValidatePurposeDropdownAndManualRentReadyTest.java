@@ -71,8 +71,8 @@ public class ValidatePurposeDropdownAndManualRentReadyTest extends BaseScreen {
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText("EQ0006697");
-        searchResultScreen.clickSearchedUnitNumber("EQ0006697");
+        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
+        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         equipmentDetailScreen.clickActionButton();
         //Check-in activity
         addLog(Status.INFO, "Starting Check-in activity");

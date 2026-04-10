@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="eInspectionAndroidTest">
+
+    <test name="eInspectionAndroidTest_Alpha_UAT.Test" group-by-instances="true">
+
+        <classes>
+            <class name="com.eInspection.mobileAndroid.Test.UAT_ServiceURL_Login_AddEquipmentTest"/>
+            <class name="com.eInspection.mobileAndroid.Test.UAT_Unit_Customer_SerialSearchTest"/>
+            <class name="com.eInspection.mobileAndroid.Test.UAT_CreateServiceOrder_RegnerateServiceOrderTest"/>
+            <class name="com.eInspection.mobileAndroid.Test.UAT_CheckIn_CheckOut_Inspection"/>
+            <class name="com.eInspection.mobileAndroid.Test.UAT_ValidateDocumentManagement_BarcodeUpdate"/>
+            <class name="com.eInspection.mobileAndroid.Test.UAT_RentalUnit_VerifyPurposeTest"/>
+            <class name="com.eInspection.mobileAndroid.Test.UAT_MeterUpdateAndReplace_DocumentManagementTest"/>
+            <class name="com.eInspection.mobileAndroid.Test.ValidatePurposeDropdownAndManualRentReadyTest"/>
+        </classes>
+    </test>
+</suite>

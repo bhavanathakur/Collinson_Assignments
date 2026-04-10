@@ -285,4 +285,19 @@ public class ElementsName extends BaseScreen {
     public static String Dark_Mode_Button="Dark Mode Button on General Settings screen";
     public static String Rent_Ready_Value="Rent Ready Value on Equipment Details screen";
     public static String Rent_Ready_Toggle="Rent Ready Toggle on Equipment Details screen";
+    public static String Enter_EmailId_TextBox="Enter Email Id TextBox on Reset Password Screen";
+    public static String Reset_Password_Button="Reset Password Button on Reset Password Screen";
+    public static String forgotPasswordAlertMessage="Forgot Password Message on Reset Password Screen";
+
+    public static String reset_Application_Settings_Btn="Reset Application Settings Button on General Settings screen";
+    public static String Reset_Application_Message="Reset Application Message on Application Settings screen";
+
+    public static String Reset_Button="Reset Button on Reset Application Settings popup";
+    public static String IDM_Filter="IDM Filter on My Transactions screen";
+    public static String Failed_Status="Failed Status on My Transactions screen";
+    public static String Draft_Status="Draft Status on My Transactions screen";
+    public static String Apply_Filter_Btn="Apply Filter Button on My Transactions screen";
+    public static String Yes_Button_For_Filter="Yes Button on Filter confirmation popup on My Transactions screen";
+    public static String Clear_Filter_Btn="Clear Filter Button on My Transactions screen";
+    public static String Activity_Status="Activity Status on My Transactions screen";
 }

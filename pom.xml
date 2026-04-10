@@ -35,8 +35,8 @@
 
                 <configuration>
                     <suiteXmlFiles>
-<!--                        <suiteXmlFile>${suiteFile}</suiteXmlFile>-->
-                        <suiteXmlFile>src/test/java/suites/${suiteXmlFile}</suiteXmlFile>
+                        <!--                        <suiteXmlFile>${suiteFile}</suiteXmlFile>-->
+                        <suiteXmlFile>src/test/java/suites/${suiteXmlFile}.xml</suiteXmlFile>
                     </suiteXmlFiles>
                 </configuration>
             </plugin>
@@ -139,7 +139,6 @@
         </dependency>
 
     </dependencies>
-
 
 
 </project>

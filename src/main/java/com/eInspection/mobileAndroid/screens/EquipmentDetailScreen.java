@@ -48,8 +48,8 @@ public class EquipmentDetailScreen extends BaseScreen {
 
     }
 
-    public String getBarcodeValue(){
-        scrollTillEndOfScreen();
+    public String getBarcodeValue() throws Exception {
+       scrollGesture("Barcode #");
         WebElement barcodeValue = waitForElementWithXPATH(cust.getProperty("barcodeNumberTextBox"), ElementsName.Barcode_Code_Value);
         return  barcodeValue.getText();
 

@@ -65,7 +65,7 @@ public class MyTransactionsTest extends BaseScreen {
 
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC:-Continue option for Draft activities- Verify continue option for Draft activities",enabled = false)
+    @Test(retryAnalyzer = RetryAnalyzer.class,priority = 0, description = "TC:-Continue option for Draft activities- Verify continue option for Draft activities")
     public void verifyContinueForMyTransactionsSectionTest() throws Exception
     {
        // settingsStartScreen.appSetting();
@@ -78,6 +78,7 @@ public class MyTransactionsTest extends BaseScreen {
         actionScreen.clickCheckinTab();
         checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
         checkinSelectFormScreen.clickCheckinDefaultForm();
+        waitFor(2000);
         getDriver().hideKeyboard();
         checkinSelectFormScreen.clickStartNewDialog();
         defaultFormScreen.clickCameraIcon();
@@ -87,6 +88,11 @@ public class MyTransactionsTest extends BaseScreen {
         homeScreen.clickHamburgerMenu();
         hamburgerMenuScreen.clickMyTransactionsTab();
         waitFor(4000);
+        myTransactionsScreen.clickIdmFilter();
+        myTransactionsScreen.clickActivityStatus();
+        myTransactionsScreen.clickDraftStatus();
+        myTransactionsScreen.clickApplyFilter();
+        waitFor(5000);
         myTransactionsScreen.clickVerticalIcon();
          myTransactionsScreen.clickContinueBtn();
         defaultFormScreen.clickHeaderExpandButton();
@@ -126,6 +132,7 @@ public class MyTransactionsTest extends BaseScreen {
         String transactionId = myTransactionsScreen.getInprogressTractionId();
         myTransactionsScreen.clickVerticalIcon();
         myTransactionsScreen.clickDeleteBtn();
+        waitFor(4000);
         Assert.assertFalse(
                 myTransactionsScreen.isTransactionIdPresent(transactionId),
                 "Transaction ID is still present after deletion: " + transactionId

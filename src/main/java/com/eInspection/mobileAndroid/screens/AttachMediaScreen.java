@@ -1,12 +1,17 @@
 package com.eInspection.mobileAndroid.screens;
 
 import com.aventstack.extentreports.Status;
+import io.appium.java_client.AppiumBy;
 import io.appium.java_client.pagefactory.AppiumFieldDecorator;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class AttachMediaScreen extends BaseScreen {
     public AttachMediaScreen() {
@@ -74,9 +79,13 @@ public class AttachMediaScreen extends BaseScreen {
     }
 
     public void verifyDismissButton() throws Exception {
+        String locator = "//android.widget.TextView[@text='Dismiss']";
         try {
-            WebElement dismissButton = waitForElementWithXPATH(cust.getProperty("dismissButton"), ElementsName.Dismiss_Button);
-            clickOn(dismissButton, ElementsName.Dismiss_Button);
+            WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+            WebElement dismissButton = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                    AppiumBy.xpath(locator)
+            ));
+            dismissButton.click();
             addLog(Status.INFO, "Clicked Dismiss Button");
         } catch (NoSuchElementException e) {
             addLog(Status.INFO, "Dismiss button not displayed. Element not found.");
@@ -138,6 +147,7 @@ public class AttachMediaScreen extends BaseScreen {
     public void uploadImageAndVideo() throws Exception{
         clickImageTab();
      clickGalleryIcon();
+     waitFor(5000);
         verifyDismissButton();
      selectFile();
      clickAddButton();
@@ -153,7 +163,6 @@ public class AttachMediaScreen extends BaseScreen {
 
     public void longPressSelectedFile(){
         WebElement videoFile = waitForElementWithXPATH(cust.getProperty("firstImage"), ElementsName.Selected_File);
-
         longPressAction(videoFile);
 
     }

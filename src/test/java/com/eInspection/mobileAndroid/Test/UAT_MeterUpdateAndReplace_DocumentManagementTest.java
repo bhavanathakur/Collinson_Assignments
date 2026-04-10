@@ -60,7 +60,7 @@ public class UAT_MeterUpdateAndReplace_DocumentManagementTest extends BaseScreen
 
 
     @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC21:-Validate Meter Flag, update and replace meter value test")
-    public void verifyMeterUpdateTest() throws Exception
+    public void verifyMeterUpdateAndReplaceTest() throws Exception
     {
         loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
@@ -81,16 +81,11 @@ public class UAT_MeterUpdateAndReplace_DocumentManagementTest extends BaseScreen
                 attachMediaScreen.uploadImageAndVideo();
                 waitFor(7000);
                 getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
-                defaultFormScreen.clickHeaderExpandButton();
-                defaultFormScreen.clickTextBoxField();
-                defaultFormScreen.clickAttachMediaButton();
-                attachMediaScreen.uploadImageAndVideo();
-                getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
                 waitFor(3000);
                 defaultFormScreen.clickSignatureTab();
                 defaultFormScreen.performActivitySignature();
                 waitFor(2000);
-                softAssertion(checkinScreen.getMeterReadingUpdatedSuccessMessage(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update",softAssert);
+                assertion(checkinScreen.getMeterReadingUpdatedSuccessMessage(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update");
             } else if (customerConfiguration.meterUpdateToggle().equals("OFF")) {
                 addLog(Status.PASS, "Meter Update is OFF");
                 softAssertion(String.valueOf(!checkinScreen.checkMeterReadingIsDisplayed()), "true", "Passed, Meter reading is not displayed", "Failed, Meter reading is displayed", softAssert);
@@ -98,45 +93,55 @@ public class UAT_MeterUpdateAndReplace_DocumentManagementTest extends BaseScreen
                 addLog(Status.INFO, "No flag is provided from sheet");
             }
         }
+            defaultFormScreen.clickOkButton();
+        waitFor(5000);
         getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
-        if (customerConfiguration.meterUpdateToggle().equals("ON")) {
-        checkinScreen.clickMeterReadingOption();
-        System.out.println("last meter value: " + inspectionScreen.getLastMeterReadingValue());
-        checkinScreen.clickYesForMeterReadingOption(inspectionScreen.getLastMeterReadingValue());
-        String meterReading = checkinScreen.getLastMeterReading();
-        checkinScreen.enterLastMeterReading(meterReading, checkinScreen.getLastMeterReadingValue());
-        scrollUpAfterExitFromField();
-        System.out.println("meter sequence is:  " + checkinScreen.getMeterSequence());
-        int meterSequence = checkinScreen.getMeterSequence();
-        defaultFormScreen.clickCameraIcon();
-        attachMediaScreen.uploadImageAndVideo();
-        waitFor(7000);
-        getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
-        waitFor(3000);
-        defaultFormScreen.clickSignatureTab();
-        defaultFormScreen.performActivitySignature();
-        waitFor(2000);
-        softAssertion(checkinScreen.getMeterReadingUpdatedSuccessMessage(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update", softAssert);
-        checkinScreen.clickOkButtonForNoActivity();
         waitFor(10000);
-        getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
-        equipmentDetailScreen.clickActionButton();
-        actionScreen.clickCheckinTab();
-        checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
-        checkinSelectFormScreen.clickCheckinDefaultForm();
-        checkinScreen.clickStartNewOption();
-        checkinScreen.clickMeterReadingOption();
-        checkinScreen.scrollToMeterReading();
-        int newMeterReadingSequence = checkinScreen.getMeterSequence();
-        softAssert.assertTrue(newMeterReadingSequence > meterSequence,
-                meterUpdateAndReplaceTestLogs.METER_REPLACE_SUCCESSFUL);
-    } else if (customerConfiguration.meterUpdateToggle().equals("OFF")) {
-        addLog(Status.PASS, "Meter Update is OFF");
-        softAssertion(String.valueOf(!checkinScreen.checkMeterReadingIsDisplayed()), "true", "Passed, Meter reading is not displayed", "Failed, Meter reading is displayed", softAssert);
-    } else {
-        addLog(Status.INFO, "No flag is provided from sheet");
-    }
-
+        if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
+            equipmentDetailScreen.clickActionButton();
+            actionScreen.clickCheckinTab();
+            checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
+            checkinSelectFormScreen.clickCheckinDefaultForm();
+            checkinSelectFormScreen.clickStartNewDialog();
+            if (customerConfiguration.meterUpdateToggle().equals("ON")) {
+                checkinScreen.clickMeterReadingOption();
+                waitFor(4000);
+                System.out.println("last meter value: " + inspectionScreen.getLastMeterReadingValue());
+                checkinScreen.clickYesForMeterReadingOption(inspectionScreen.getLastMeterReadingValue());
+                String meterReading = checkinScreen.getLastMeterReading();
+                checkinScreen.enterLastMeterReading(meterReading, checkinScreen.getLastMeterReadingValue());
+                scrollUpAfterExitFromField();
+                System.out.println("meter sequence is:  " + checkinScreen.getMeterSequence());
+                int meterSequence = checkinScreen.getMeterSequence();
+                defaultFormScreen.clickCameraIcon();
+                attachMediaScreen.uploadImageAndVideo();
+                waitFor(7000);
+                getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+                waitFor(3000);
+                defaultFormScreen.clickSignatureTab();
+                defaultFormScreen.performActivitySignature();
+                waitFor(2000);
+                softAssertion(checkinScreen.getMeterReadingUpdatedSuccessMessage(), "Meter reading updated successfully", "Meter reading updated successfully", "Meter reading failed to update", softAssert);
+                checkinScreen.clickOkButtonForNoActivity();
+                waitFor(10000);
+                getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+                equipmentDetailScreen.clickActionButton();
+                actionScreen.clickCheckinTab();
+                checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
+                checkinSelectFormScreen.clickCheckinDefaultForm();
+                checkinScreen.clickStartNewOption();
+                checkinScreen.clickMeterReadingOption();
+                checkinScreen.scrollToMeterReading();
+                int newMeterReadingSequence = checkinScreen.getMeterSequence();
+                assertTrue(newMeterReadingSequence > meterSequence,
+                        meterUpdateAndReplaceTestLogs.METER_REPLACE_SUCCESSFUL, meterUpdateAndReplaceTestLogs.METER_REPLACE_FAILED);
+            } else if (customerConfiguration.meterUpdateToggle().equals("OFF")) {
+                addLog(Status.PASS, "Meter Update is OFF");
+                softAssertion(String.valueOf(!checkinScreen.checkMeterReadingIsDisplayed()), "true", "Passed, Meter reading is not displayed", "Failed, Meter reading is displayed", softAssert);
+            } else {
+                addLog(Status.INFO, "No flag is provided from sheet");
+            }
+        }
         softAssert.assertAll();
 
     }

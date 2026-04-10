@@ -50,7 +50,7 @@ public class CreateServiceOrderTest extends BaseScreen {
         inspectionSelectFormScreen = new InspectionSelectFormScreen();
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC12:-Verify Create Service order Test")
+    @Test(priority = 0, description = "TC12:-Verify Create Service order Test")
     public void verifyCreateServiceOrderTest() throws Exception {
         addLog(Status.INFO, createServiceOrderTestLogs.VERIFY_SERVICE_ORDER_TEST_START);
         //Login
@@ -62,12 +62,15 @@ public class CreateServiceOrderTest extends BaseScreen {
         equipmentDetailScreen.clickActionButton();
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             actionScreen.clickInspectionTab();
-            inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getServiceOrderForm());
-            inspectionSelectFormScreen.clickInspectionDefaultForm(customerConfiguration.getServiceOrderForm());
+//            inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getServiceOrderForm());
+//            inspectionSelectFormScreen.clickInspectionDefaultForm(customerConfiguration.getServiceOrderForm());
             inspectionScreen.clickStartNewOption();
           //  inspectionScreen.clickCoolingSystemOption();
-            inspectionScreen.clickHeaderTab();
+            getDriver().hideKeyboard();
+            inspectionScreen.clickCoolingSystemOption();
             inspectionScreen.clickServiceableRadioButtonOption();
+            defaultFormScreen.clickSignatureTab();
+            defaultFormScreen.performActivitySignature();
             inspectionScreen.clickSubmitButton();
             inspectionScreen.clickYesButtonForServiceOrder();
 //            Assert.assertTrue(inspectionScreen.isServiceOrderSuccessMessageDisplayed(), "Success service order message is displayed");

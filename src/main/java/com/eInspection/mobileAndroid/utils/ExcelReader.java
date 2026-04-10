@@ -9,6 +9,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.util.Calendar;
 
+
 public class ExcelReader {
 
     public String path;
@@ -22,20 +23,27 @@ public class ExcelReader {
     //  private String data;
 
 
-    public ExcelReader(String path) {
+    public ExcelReader(String path,String sheetName) {
 
         this.path = path;
-        try {
-            fis = new FileInputStream(path);
+        try (FileInputStream fis = new FileInputStream(path)) {
             workbook = new XSSFWorkbook(fis);
-            sheet = workbook.getSheetAt(0);
-            fis.close();
-            DataFormatter formatter = new DataFormatter();
-            String cellValue = formatter.formatCellValue(cell);
+
+            sheet = workbook.getSheet(sheetName);
+            System.out.println("Sheet name  : " + sheet.getSheetName());
+            System.out.println("Sheet index : " + workbook.getSheetIndex(sheet));
+
+            if (sheet == null) {
+                throw new RuntimeException(
+                        "Sheet '" + sheetName + "' not found in Excel file"
+                );
+            }
+
+//            System.out.println("Loaded Excel sheet name  : " + sheet.getSheetName());
+//            System.out.println("Loaded Excel sheet index : " + workbook.getSheetIndex(sheet));
 
         } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            throw new RuntimeException("Failed to load Excel file", e);
         }
     }
     // returns the row count in a sheet

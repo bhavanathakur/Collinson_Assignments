@@ -196,6 +196,7 @@ public class CheckinScreen extends BaseScreen {
     }
 
     public String getCurrentMeterReading() throws Exception {
+        scrollTillEndOfScreen();
         String updatedValue = String.valueOf(getMeterReadingUpdatedValue(cust.getProperty("currentMeterReadingOption")));
         return updatedValue;
     }
@@ -236,7 +237,7 @@ public class CheckinScreen extends BaseScreen {
     }
 
     public void scrollToMeterReading() throws Exception {
-        scrollGesture("Current Meter Reading");
+        scrollGesture("28. Meter Sequence :");
     }
 
     public void enterLastMeterReading(String meterReading, String lastMeterReading) throws Exception {
@@ -256,7 +257,7 @@ public class CheckinScreen extends BaseScreen {
 
 
     public int getMeterSequence() throws Exception {
-        scrollTo("30. Meter Sequence :");
+       // scrollTo("30. Meter Sequence :");
         WebElement meterSequenceLabel = waitForElementWithXPATH(cust.getProperty("meterSequenceLabel"), ElementsName.meterSequenceLabel);
         String meterSequence = meterSequenceLabel.getText();
         System.out.println("meterSequence value: " + meterSequence);

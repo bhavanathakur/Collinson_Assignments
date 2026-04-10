@@ -76,15 +76,15 @@ public class UAT_ValidateDocumentManagement_BarcodeUpdate extends BaseScreen {
     //    retryAnalyzer = RetryAnalyzer.class
     @Test(priority = 0, description = "TC26:-Verify Document Management-Barcode Update Test")
     public void verifyDocumentManagement_BarcodeUpdate() throws Exception {
-        settingsStartScreen.appSetting();
+      //  settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         waitFor(8000);
         assertion(homeScreen.getScreenTitle(), prop.getProperty("verify_home"), loginTestLogs.LOGIN_SUCCESSFUL, loginTestLogs.LOGIN_FAILED);
         // homeScreen.clickHamburgerMenu();
         waitFor(10000);
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText("EQ0000045");
-        searchResultScreen.clickSearchedUnitNumber("EQ0000045");
+        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
+        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
         equipmentDetailScreen.clickDocumentManagement();
         waitFor(6000);
         //   documentManagementScreen.clickIDMFilter();
@@ -98,6 +98,8 @@ public class UAT_ValidateDocumentManagement_BarcodeUpdate extends BaseScreen {
         waitFor(6000);
         attachMediaScreen.clickGalleryIcon();
         waitFor(6000);
+        attachMediaScreen.verifyDismissButton();
+        waitFor(2000);
         attachMediaScreen.selectFile();
         attachMediaScreen.clickAddButton();
         waitFor(2000);
@@ -109,6 +111,7 @@ public class UAT_ValidateDocumentManagement_BarcodeUpdate extends BaseScreen {
         waitFor(8000);
 
         getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+
         String barcodeValue=equipmentDetailScreen.getBarcodeValue();
         System.out.println("barcode: "+ barcodeValue);
         equipmentDetailScreen.clickBarcodeScanButton();
@@ -118,6 +121,8 @@ public class UAT_ValidateDocumentManagement_BarcodeUpdate extends BaseScreen {
         String updatedBarcodeValue= scanBarcodeScreen.getNextBarcode(barcodeValue);
         System.out.println(updatedBarcodeValue);
         scanBarcodeScreen.enterBarcodeNumber(updatedBarcodeValue);
+        getDriver().hideKeyboard();
+        waitFor(2000);
         scanBarcodeScreen.clickGoBtn();
         scanBarcodeScreen.clickConfirmationPopupYesBtn();
         System.out.println("updatedBarcodeValue");

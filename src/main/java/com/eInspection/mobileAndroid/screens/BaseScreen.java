@@ -46,7 +46,7 @@ public class BaseScreen {
     public static String deviceName;
     public static String customerName;
     public static String environment;
-    public static Boolean invokeByClient = true;
+    public static Boolean invokeByClient = false;
     public static String failureMessage;
     static ExcelReader reader;
     static WebDriverWait wait;
@@ -115,9 +115,9 @@ public class BaseScreen {
         options.setPlatformName("Android");
         options.setAutomationName("UiAutomator2");
         options.setDeviceName(deviceName);          // From Jenkins / config
-        options.setPlatformVersion("13"); // Example: "13"
+        options.setPlatformVersion("15"); // Example: "13"
         options.setApp(APP_URL);                    // lt://APPxxxxx
-        options.setCapability("appWaitPackage", "com.eemphasys.einspectionplus");
+        options.setCapability("appWaitPackage", "com.eemphasys.einspectionpluscontainerapp");
         options.setCapability("appWaitActivity",
                 "com.eemphasys.einspectionplus.view.activity.Login");
         options.setCapability("noReset", false);
@@ -215,40 +215,8 @@ public class BaseScreen {
         }
     }
 
-    public void scrollToTextPartialMatch(String partialText) {
-        try {
-            getDriver().findElement(AppiumBy.androidUIAutomator(
-                    "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().textContains(\"" + partialText + "\"));"));
-        } catch (Exception e) {
-            throw e;
-        }
-    }
 
-    public void scrollToTextPartialMatchWithTextInCenter(String partialText) {
-        try {
-            // Scroll to the element with partial text
-            getDriver().findElement(AppiumBy.androidUIAutomator(
-                    "new UiScrollable(new UiSelector().scrollable(true)).scrollIntoView(new UiSelector().textContains(\"" + partialText + "\"));"
-            ));
-//            waitFor(1000);
-            // Center the text in the viewport
-            int screenHeight = getDriver().manage().window().getSize().height;
-            int screenWidth = getDriver().manage().window().getSize().width;
-            // Perform a small scroll down to bring the element closer to the center
-            TouchAction action = new TouchAction(getDriver());
-            action
-                    .press(PointOption.point(screenWidth / 2, screenHeight / 2)) // Start from the center
-                    .waitAction(WaitOptions.waitOptions(Duration.ofMillis(200))) // Smooth transition
-                    .moveTo(PointOption.point(screenWidth / 2, screenHeight / 2 - 200)) // Move down by 50 pixels
-                    .release()
-                    .perform();
-        } catch (RuntimeException e) {
-            System.err.println("Error while scrolling to text: " + partialText);
-            e.printStackTrace();
-//            throw new RuntimeException("Failed to scroll to the partial text: " + partialText, e);
-            System.out.println("Failed to scroll to the partial text: " + partialText);
-        }
-    }
+
 
     @SneakyThrows
     public void scrollGesture(String text) throws Exception {

@@ -4,6 +4,8 @@ import com.aventstack.extentreports.Status;
 import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import com.eInspection.mobileAndroid.utils.RetryAnalyzer;
+import io.appium.java_client.android.nativekey.AndroidKey;
+import io.appium.java_client.android.nativekey.KeyEvent;
 import org.openqa.selenium.JavascriptExecutor;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
@@ -86,6 +88,8 @@ public class ManualRentReadyTest extends BaseScreen {
             waitFor(6000);
             attachMediaScreen.uploadImageAndVideo();
             waitFor(3000);
+            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
+            waitFor(2000);
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
             Thread.sleep(40000);

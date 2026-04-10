@@ -59,6 +59,57 @@ public void clickContinueBtn() throws Exception {
         addLog(Status.INFO, "Clicked on delete button");
     }
 
+    public void clickIdmFilter() throws Exception {
+        WebElement idmFilter = waitForElementWithID(cust.getProperty("idmFilter"), ElementsName.IDM_Filter);
+        clickOn(idmFilter, ElementsName.IDM_Filter);
+        addLog(Status.INFO, "Clicked on IDM filter");
+    }
+
+    public void clickFailedStatus() throws Exception {
+        WebElement failedStatus = waitForElementWithXPATH(cust.getProperty("failedStatus"), ElementsName.Failed_Status);
+        clickOn(failedStatus, ElementsName.Failed_Status);
+        addLog(Status.INFO, "Clicked on Failed status");
+    }
+
+    public void clickDraftStatus() throws Exception {
+        WebElement draftStatus = waitForElementWithXPATH(cust.getProperty("draftStatus"), ElementsName.Draft_Status);
+        clickOn(draftStatus, ElementsName.Draft_Status);
+        addLog(Status.INFO, "Clicked on Draft status");
+
+    }
+
+    public void clickApplyFilter() throws Exception {
+        WebElement applyFilterBtn = waitForElementWithXPATH(cust.getProperty("applyFilterBtn"), ElementsName.Apply_Filter_Btn);
+        clickOn(applyFilterBtn, ElementsName.Apply_Filter_Btn);
+        addLog(Status.INFO, "Clicked on Apply Filter button");
+    }
+
+    public void clickYesBtnForFilter() throws Exception {
+        try {
+            WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+            WebElement yesButtonForFilter = wait.until
+                    (ExpectedConditions.visibilityOfElementLocated(
+                            By.xpath(cust.getProperty("yesButtonForFilter"))));
+
+            yesButtonForFilter.click();
+            addLog(Status.INFO, "✅ Clicked Yes Button.");
+        } catch (Exception e) {
+            System.out.println("Yes button is not displayed: " + e.getMessage());
+            addLog(Status.INFO, "Continuing without clicking Yes Button.");
+        }
+    }
+
+    public void clickClearFilter() throws Exception {
+        WebElement clearFilterBtn = waitForElementWithXPATH(cust.getProperty("clearAlBtn"), ElementsName.Clear_Filter_Btn);
+        clickOn(clearFilterBtn, ElementsName.Clear_Filter_Btn);
+        addLog(Status.INFO, "Clicked on Clear Filter button");
+    }
+
+    public void clickActivityStatus() throws Exception {
+        WebElement activityStatus = waitForElementWithXPATH(cust.getProperty("activityStatus"), ElementsName.Activity_Status);
+        clickOn(activityStatus, ElementsName.Activity_Status);
+        addLog(Status.INFO, "Clicked on Activity status");
+    }
 
 
 

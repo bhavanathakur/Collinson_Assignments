@@ -27,13 +27,7 @@ public class Constants extends BaseScreen {
         }
     }
 
-    public static String getCustomerDetailsFile() {
-        if (invokeByClient) {
-            return "./Excels" + File.separator + "eInspectionAndroidPlus_Customer_Details.xlsx";
-        } else {
-            return "./Excels" + File.separator + "eInspectionAndroidPlus_Customer_Details.xlsx";
-        }
-    }
+
 
     public static String getEmailUsername() {
         if (invokeByClient) {
@@ -52,10 +46,18 @@ public class Constants extends BaseScreen {
     }
 
 
+    public static String getCustomerDetailsFile() {
+        if (invokeByClient) {
+//            return "E:" + File.separator + "EETRoot" + File.separator + "Automation" + File.separator + "Project" + File.separator + "eServiceTechiOS" + File.separator + "eServiceTech_Customer_Details.xlsx";
+            return "C:" + File.separator + "EETRoot" + File.separator + "Automation" + File.separator + "Project" + File.separator + "eInspectioniOS" + File.separator + "eInspectioniOSPlus_Customer_Details.xlsx";
+        } else {
+            return "./Excels" + File.separator + "eInspectionAndroidPlus_Customer_Details.xlsx";
+        }
+    }
     public static String getRecepientList() {
         if (invokeByClient) {
-           // return "nmasekar@e-emphasys.com,akshay@mobiuso.com,agangan@vitaledge.com,spathare@e-emphasys.com,rani@mobiuso.com,sagar@mobiuso.com,lsabat@e-emphasys.com,rjoseph@e-emphasys.com,admello@e-emphasys.com";
-            return "bhavana.thakur@mobiuso.com";
+            return "nmasekar@e-emphasys.com, smarge@vitaledge.com, sshrirame@vitaledge.com,bhavana.thakur@mobiuso.com";
+           // return "bhavana.thakur@mobiuso.com";
         } else {
             return "bhavana.thakur@mobiuso.com";
         }

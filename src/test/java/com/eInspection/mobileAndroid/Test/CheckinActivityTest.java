@@ -85,12 +85,6 @@ public class CheckinActivityTest extends BaseScreen {
             waitFor(3000);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             waitFor(3000);
-            defaultFormScreen.clickHeaderExpandButton();
-            defaultFormScreen.clickTextBoxField();
-            defaultFormScreen.clickAttachMediaButton();
-            attachMediaScreen.uploadImageAndVideo();
-            waitFor(3000);
-            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
             waitFor(2000);

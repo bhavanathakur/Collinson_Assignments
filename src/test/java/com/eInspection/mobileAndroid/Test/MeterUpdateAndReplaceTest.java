@@ -57,15 +57,15 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         attachMediaScreen=new AttachMediaScreen();
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 0, description = "TC21:-Validate Meter Flag, update and replace meter value test",enabled = false)
+    @Test( priority = 0, description = "TC21:-Validate Meter Flag, update and replace meter value test",enabled = false)
     public void verifyMeterUpdateTest() throws Exception {
         addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
         //Login
-        settingsStartScreen.appSetting();
+      //  settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText("EQ0016322");
-        searchResultScreen.clickSearchedUnitNumber("EQ0016322");
+        searchResultScreen.enterUnitSearchText("EQ0000109");
+        searchResultScreen.clickSearchedUnitNumber("EQ0000109");
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             equipmentDetailScreen.clickActionButton();
             actionScreen.clickCheckinTab();
@@ -78,17 +78,7 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
                 String meterReading = checkinScreen.getCurrentMeterReading();
                 checkinScreen.enterCurrentMeterReading(meterReading);
                 defaultFormScreen.clickCameraIcon();
-                attachMediaScreen.clickImageTab();
-                attachMediaScreen.clickGalleryIcon();
-                attachMediaScreen.selectFile();
-                attachMediaScreen.clickAddButton();
-                attachMediaScreen.clickGalleryIcon();
-                attachMediaScreen.selectFile();
-                attachMediaScreen.clickAddButton();
-                attachMediaScreen.clickVideoTab();
-                attachMediaScreen.clickGalleryIcon();
-                attachMediaScreen.selectFile();
-                attachMediaScreen.clickAddButton();
+                attachMediaScreen.uploadImageAndVideo();
                 waitFor(7000);
                 getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
                 waitFor(3000);
@@ -105,15 +95,15 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
         }
     }
 
-    @Test(retryAnalyzer = RetryAnalyzer.class, priority = 1, description = "TC22:-Validate Meter Replace Test")
+    @Test(priority = 1, description = "TC22:-Validate Meter Replace Test")
     public void verifyMeterReplaceTest() throws Exception {
         addLog(Status.INFO, meterUpdateAndReplaceTestLogs.VERIFY_METER_UPDATE_REPLACE_TEST_START);
         //Login
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText("EQ0016322");
-        searchResultScreen.clickSearchedUnitNumber("EQ0016322");
+        searchResultScreen.enterUnitSearchText("EQ0000109");
+        searchResultScreen.clickSearchedUnitNumber("EQ0000109");
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             equipmentDetailScreen.clickActionButton();
             actionScreen.clickCheckinTab();
@@ -122,11 +112,12 @@ public class MeterUpdateAndReplaceTest extends BaseScreen {
             checkinSelectFormScreen.clickStartNewDialog();
             if (customerConfiguration.meterUpdateToggle().equals("ON")) {
                 checkinScreen.clickMeterReadingOption();
+                waitFor(4000);
                 System.out.println("last meter value: " + inspectionScreen.getLastMeterReadingValue());
                 checkinScreen.clickYesForMeterReadingOption(inspectionScreen.getLastMeterReadingValue());
                 String meterReading = checkinScreen.getLastMeterReading();
                 checkinScreen.enterLastMeterReading(meterReading, checkinScreen.getLastMeterReadingValue());
-                scrollUpAfterExitFromField();
+                scrollToText("28. Meter Sequence");
                 System.out.println("meter sequence is:  " + checkinScreen.getMeterSequence());
                 int meterSequence = checkinScreen.getMeterSequence();
                 defaultFormScreen.clickCameraIcon();

@@ -74,8 +74,8 @@ public class UAT_Unit_Customer_SerialSearchTest extends BaseScreen
         System.out.println("Visible Records: " + records);
 
         System.out.println("serial no: "+customerConfiguration.getSerialNumber());
-        if (records.contains("CAT0012")) {
-            searchResultScreen.clickOnMatchedRecord("CAT0012");
+        if (records.contains(customerConfiguration.getSerialNumber())) {
+            searchResultScreen.clickOnMatchedRecord(customerConfiguration.getSerialNumber());
         } else {
             addLog(Status.INFO, "not found in list: " + records);
         }

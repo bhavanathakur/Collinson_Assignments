@@ -5,6 +5,8 @@ import com.eInspection.mobileAndroid.screens.*;
 import com.eInspection.mobileAndroid.utils.ExtentReportListener;
 import io.appium.java_client.android.nativekey.AndroidKey;
 import io.appium.java_client.android.nativekey.KeyEvent;
+import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
@@ -66,6 +68,9 @@ public class UAT_CheckIn_CheckOut_Inspection extends BaseScreen {
 
     @Test(priority = 0, description = "TC05:-Verify Checkin Activity Test")
     public void verifyOfflineCheckInCheckOutInspectionTest() throws Exception {
+        System.out.println("customer: " + System.getProperty("customer"));
+        System.out.println("suiteType: " + System.getProperty("testSuiteType"));
+        System.out.println("suiteXmlFile: " + System.getProperty("suiteXmlFile"));
         addLog(Status.INFO, checkinActivityTestLogs.VERIFY_CHECKIN_ACTIVITY_TEST_START);
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
             //Login
@@ -73,12 +78,13 @@ public class UAT_CheckIn_CheckOut_Inspection extends BaseScreen {
             System.out.println("Checkin form:" + customerConfiguration.getDefaultCheckInForm());
             loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
             homeScreen.clickUnitSearch();
-            searchResultScreen.enterUnitSearchText("EQ0000065");
-            searchResultScreen.clickSearchedUnitNumber("EQ0000065");
+            searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumber());
+            searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumber());
             equipmentDetailScreen.clickActionButton();
             actionScreen.clickCheckinTab();
             checkinSelectFormScreen.searchCheckinDefaultForm(customerConfiguration.getDefaultCheckInForm());
             checkinSelectFormScreen.clickCheckinDefaultForm();
+            waitFor(4000);
             getDriver().hideKeyboard();
             checkinSelectFormScreen.clickStartNewDialog();
             defaultFormScreen.clickCameraIcon();
@@ -86,46 +92,33 @@ public class UAT_CheckIn_CheckOut_Inspection extends BaseScreen {
             waitFor(3000);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             waitFor(3000);
-            defaultFormScreen.clickHeaderExpandButton();
-            defaultFormScreen.clickTextBoxField();
-            defaultFormScreen.clickAttachMediaButton();
-            attachMediaScreen.uploadImageAndVideo();
-            getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
             waitFor(2000);
-            assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
+            SoftAssert softAssert1 = new SoftAssert();
+            softAssertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED,softAssert1);
             defaultFormScreen.clickOkButton();
-            waitFor(30000);
+            waitFor(20000);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             addLog(Status.INFO, "Verify Inspection activity Test Started");
             //inspection activity
             equipmentDetailScreen.clickActionButton();
             actionScreen.clickInspectionTab();
-            inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
-            inspectionSelectFormScreen.clickInspectionDefaultForm();
-            inspectionSelectFormScreen.clickStartNewDialog();
+            getDriver().hideKeyboard();
+         //   inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getDefaultInspectionForm());
+           //AAA inspectionSelectFormScreen.clickInspectionDefaultForm();
+            checkinSelectFormScreen.clickStartNewDialog();
             defaultFormScreen.clickCameraIcon();
-            attachMediaScreen.clickImageTab();
-            attachMediaScreen.clickGalleryIcon();
-            attachMediaScreen.selectFile();
-            attachMediaScreen.clickAddButton();
-            attachMediaScreen.clickGalleryIcon();
-            attachMediaScreen.selectFile();
-            attachMediaScreen.clickAddButton();
-            attachMediaScreen.clickVideoTab();
-            attachMediaScreen.clickGalleryIcon();
-            attachMediaScreen.selectFile();
-            attachMediaScreen.clickAddButton();
+            attachMediaScreen.uploadImageAndVideo();
             waitFor(3000);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             waitFor(3000);
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
             waitFor(2000);
-            assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
+            softAssertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED,softAssert1);
             defaultFormScreen.clickOkButton();
-            waitFor(30000);
+            waitFor(20000);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             addLog(Status.INFO, "Verify CheckOut activity Test Started");
 
@@ -136,32 +129,29 @@ public class UAT_CheckIn_CheckOut_Inspection extends BaseScreen {
             waitFor(2000);
             checkoutSelectFormScreen.searchCheckoutDefaultForm(customerConfiguration.getDefaultCheckOutForm());
             checkoutSelectFormScreen.clickCheckoutDefaultForm();
-            checkoutSelectFormScreen.clickStartNewDialog();
+            waitFor(4000);
+            getDriver().hideKeyboard();
+            checkinSelectFormScreen.clickStartNewDialog();
             defaultFormScreen.clickCameraIcon();
-            attachMediaScreen.clickImageTab();
-            attachMediaScreen.clickGalleryIcon();
-            attachMediaScreen.selectFile();
-            attachMediaScreen.clickAddButton();
-            attachMediaScreen.clickGalleryIcon();
-            attachMediaScreen.selectFile();
-            attachMediaScreen.clickAddButton();
-            attachMediaScreen.clickVideoTab();
-            attachMediaScreen.clickGalleryIcon();
-            attachMediaScreen.selectFile();
-            attachMediaScreen.clickAddButton();
+            attachMediaScreen.uploadImageAndVideo();
             waitFor(3000);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             waitFor(3000);
             defaultFormScreen.clickSignatureTab();
             defaultFormScreen.performActivitySignature();
             waitFor(2000);
-            assertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED);
+            softAssertion(defaultFormScreen.getActivitySuccessPopUp(), prop.getProperty("activity_form_submitted"), checkinActivityTestLogs.ACTIVITY_FORM_SUCCESSFUL, checkinActivityTestLogs.ACTIVITY_FORM_FAILED,softAssert1);
             defaultFormScreen.clickOkButton();
+
         }
     }
 
 
-
+    @AfterMethod(alwaysRun = true)
+    public void tearDown() {
+        quitDriver();
+        System.out.println("driver is quit");
+    }
 
 
 

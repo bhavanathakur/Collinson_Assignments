@@ -25,7 +25,7 @@ public class LoginScreen extends BaseScreen {
     }
 
     public void clickSignInBtn() throws Exception {
-        WebElement signInBtn = waitForElementWithID("com.eemphasys.einspectionpluscontainerapp:id/signInBtn", ElementsName.SignIn_Btn);
+        WebElement signInBtn = waitForElementWithID(cust.getProperty("signInBtn"), ElementsName.SignIn_Btn);
         clickOn(signInBtn, ElementsName.SignIn_Btn);
         addLog(Status.INFO, "Clicked SignIn button");
     }
@@ -81,13 +81,13 @@ public class LoginScreen extends BaseScreen {
 
     public void enterUsername(String username) throws Exception {
        //com.eemphasys.einspectionpluscontainerappcontainerapp:id/username
-        WebElement enterUsernameTextBox = waitForElementWithID("com.eemphasys.einspectionpluscontainerapp:id/username", ElementsName.Enter_Username_TextBox);
+        WebElement enterUsernameTextBox = waitForElementWithID(cust.getProperty("username"), ElementsName.Enter_Username_TextBox);
         sendKeys(enterUsernameTextBox, username, ElementsName.Enter_Username_TextBox);
         addLog(Status.INFO, "Entered Enter Username");
     }
 
     public void enterPassword(String password) throws Exception {
-        WebElement enterPasswordTextBox = waitForElementWithID("com.eemphasys.einspectionpluscontainerapp:id/password", ElementsName.Enter_Password_TextBox);
+        WebElement enterPasswordTextBox = waitForElementWithID(cust.getProperty("password"), ElementsName.Enter_Password_TextBox);
         sendKeys(enterPasswordTextBox, password, ElementsName.Enter_Password_TextBox);
         addLog(Status.INFO, "Entered Password");
 

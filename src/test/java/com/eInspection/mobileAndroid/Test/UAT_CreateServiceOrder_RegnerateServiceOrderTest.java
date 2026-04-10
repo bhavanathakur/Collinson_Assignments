@@ -66,24 +66,30 @@ public class UAT_CreateServiceOrder_RegnerateServiceOrderTest extends BaseScreen
         settingsStartScreen.appSetting();
         loginScreen.performLogin(customerConfiguration.getLoginUsername(), customerConfiguration.getLoginPassword());
         homeScreen.clickUnitSearch();
-        searchResultScreen.enterUnitSearchText("EQ0000065");
-        searchResultScreen.clickSearchedUnitNumber("EQ0000065");
+        searchResultScreen.enterUnitSearchText(customerConfiguration.getUnitNumberForSO());
+        searchResultScreen.clickSearchedUnitNumber(customerConfiguration.getUnitNumberForSO());
+        equipmentDetailScreen.clickActionButton();
         equipmentDetailScreen.clickActionButton();
         if (Boolean.parseBoolean(customerConfiguration.getDefaultFormPresentStatus())) {
-            actionScreen.clickCheckinTab();
-            inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getServiceOrderForm());
-            inspectionSelectFormScreen.clickInspectionDefaultForm(customerConfiguration.getServiceOrderForm());
+            actionScreen.clickInspectionTab();
+//            inspectionSelectFormScreen.searchInspectionDefaultForm(customerConfiguration.getServiceOrderForm());
+//            inspectionSelectFormScreen.clickInspectionDefaultForm(customerConfiguration.getServiceOrderForm());
             inspectionScreen.clickStartNewOption();
             //  inspectionScreen.clickCoolingSystemOption();
-            inspectionScreen.clickHeaderTabTwo();
+            getDriver().hideKeyboard();
+            inspectionScreen.clickCoolingSystemOption();
             inspectionScreen.clickServiceableRadioButtonOption();
+            defaultFormScreen.clickSignatureTab();
+            defaultFormScreen.performActivitySignature();
             inspectionScreen.clickSubmitButton();
-            //inspectionScreen.clickYesButtonForServiceOrder();
+            inspectionScreen.clickYesButtonForServiceOrder();
+//            Assert.assertTrue(inspectionScreen.isServiceOrderSuccessMessageDisplayed(), "Success service order message is displayed");
             SoftAssert softAssert = new SoftAssert();
             softAssert.assertTrue(inspectionScreen.isServiceOrderSuccessMessageDisplayed(),"Service order created successfully: " + customerConfiguration.getServiceOrder());
            // inspectionScreen.getServiceOrderNumber();
          //   customerConfiguration.setServiceOrder(inspectionScreen.getServiceOrderNumber());
             inspectionScreen.clickOkButton();
+            waitFor(30000);
             getDriver().pressKey(new KeyEvent(AndroidKey.BACK));
             //Regenerate Service Order
             addLog(Status.INFO, "Verify Regenerate Service Order Test Started");

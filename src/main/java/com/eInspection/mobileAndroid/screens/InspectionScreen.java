@@ -212,7 +212,7 @@ public class InspectionScreen extends BaseScreen {
     }
 
     public String getLastMeterReadingValue() throws Exception {
-        scrollGesture("Last Meter Reading");
+        scrollTo("Last Meter Reading");
         WebElement currentMeterReadingOption =waitForElementWithXPATH(cust.getProperty("currentMeterReadingOption"), ElementsName.currentMeterReadingOption);
         String meterLastMeterReading = currentMeterReadingOption.getText();
         return meterLastMeterReading;

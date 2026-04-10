@@ -52,11 +52,11 @@ public class CustomerConfiguration extends BaseScreen {
     static String azure_username;
     static String azure_password;
     static String serviceOrderForm;
-
+    static String sheetName=prop.getProperty("sheetName");
 
 
     public CustomerConfiguration() {
-        reader = new ExcelReader(Constants.getCustomerDetailsFile());
+        reader = new ExcelReader(Constants.getCustomerDetailsFile(),sheetName);
         System.out.println("File read");
     }
 
@@ -184,7 +184,7 @@ public class CustomerConfiguration extends BaseScreen {
     }
 
     public String getUnitNumberForSO() {
-        this.unitNumberSO = reader.getCellData(customerName, "unit_number_regenerateSO", 2);
+        this.unitNumberSO = reader.getCellData(customerName, "unit_number_SO*", 2);
         return unitNumberSO;
     }
 

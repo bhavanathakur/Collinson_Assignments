@@ -51,6 +51,22 @@ public class HomeScreenSettings extends BaseScreen {
         addLog(Status.INFO, "Clicked Save Settings Button");
     }
 
+    public void clickResetApplicationSettingsBtn() throws Exception {
+        WebElement saveBtn = waitForElementWithXPATH(cust.getProperty("resetApplication"), ElementsName.reset_Application_Settings_Btn);
+        clickOn(saveBtn, ElementsName.reset_Application_Settings_Btn);
+        addLog(Status.INFO, "Clicked Reset Application Settings Button");
+    }
+
+    public boolean isResetApplicationMessagePresent() {
+        return isElementPresent("xpath", ElementsName.Reset_Application_Message, "resetAppPopupMessage");
+    }
+
+    public boolean isResetButtonPresent() {
+        return isElementPresent("xpath", ElementsName.Reset_Button, "resetAppButton");
+    }
+
+
+
     public void clickPopupYesBtn() throws Exception {
         try {
             WebElement popupYesBtn = waitForElementWithID("com.eemphasys.einspectionplus:id/btnYes", ElementsName.Popup_Yes_Btn);
